@@ -1,9 +1,11 @@
-# Build output and local toolchain
+# Build output, local toolchain, and upstream vendor clones
 build/toolchain/
 build/obj/
 build/doomgeneric.elf
-build/risc-v-wow-emu/tests/
-build/wow-doom-within/media/
+build/wow-doom-within/
+build/risc-v-wow-emu/
+build/_vendor_compare/
+
 # Packaging output
 dist/
 *.zip

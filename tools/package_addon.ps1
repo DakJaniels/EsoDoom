@@ -76,8 +76,8 @@ foreach ($relativePath in $runtimeFiles) {
 }
 
 $licenseFiles = @(
-    @{ Source = "build\wow-doom-within\LICENSE"; Destination = "LICENSE" },
-    @{ Source = "build\risc-v-wow-emu\LICENCE"; Destination = "LICENCE.risc-v-wow-emu" }
+    @{ Source = "LICENSE"; Destination = "LICENSE" },
+    @{ Source = "licenses\LICENCE.risc-v-wow-emu"; Destination = "LICENCE.risc-v-wow-emu" }
 )
 
 foreach ($licenseFile in $licenseFiles) {
