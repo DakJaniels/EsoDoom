@@ -60,4 +60,4 @@ The RISC-V toolchain is not stored in the repository. `.\tools\install_toolchain
 .\tools\package_addon.ps1
 ```
 
-GitHub Actions runs the same rebuild and writes `dist\EsoDoom-<version>.zip` as a workflow artifact. Pushing a `v*` tag that matches `## Version` in `EsoDoom.addon` also attaches that zip to the GitHub release.
+GitHub Actions runs the same rebuild when a `v*` tag is pushed. The tag must match `## Version` in `EsoDoom.addon`. The workflow writes `dist\EsoDoom-<version>.zip` as an artifact and attaches that zip to the GitHub release.
