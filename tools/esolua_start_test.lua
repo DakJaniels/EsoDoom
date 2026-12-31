@@ -152,6 +152,9 @@ local function CreateMockControl(controlName)
     function mockControl:SetHidden(hidden)
         self.hidden = hidden
     end
+    function mockControl:IsControlHidden()
+        return self.hidden
+    end
     function mockControl:SetMouseEnabled() end
     function mockControl:SetMovable() end
     function mockControl:SetClampedToScreen() end
@@ -175,6 +178,18 @@ WINDOW_MANAGER =
 {
     CreateControl = function(_, controlName, parentControl, controlType)
         return CreateMockControl(controlName)
+    end,
+}
+
+TOPLEVEL_LOCKS_UI_MODE = true
+SCENE_MANAGER =
+{
+    RegisterTopLevel = function() end,
+    ShowTopLevel = function(_, topLevel)
+        topLevel:SetHidden(false)
+    end,
+    HideTopLevel = function(_, topLevel)
+        topLevel:SetHidden(true)
     end,
 }
 

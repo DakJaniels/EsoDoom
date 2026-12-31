@@ -26,7 +26,26 @@ The first load can take a while because the Doom image and AOT chunk are large.
 - `/esodoom start interpreter` — boot Doom with the interpreter
 - `/esodoom stop` — stop and hide the window
 
-Click the Doom window so it can receive keys. Use UI mouse mode. Controls match the WoW port: WASD / arrows, Ctrl fire, Space use, Shift run, Esc.
+Click the Doom window so it can receive keys. Starting Doom opens the window in ESO UI mode, which shows the cursor.
+
+## Controls
+
+| Action | Keys |
+| --- | --- |
+| Move forward | `W` or Up arrow |
+| Move backward | `S` or Down arrow |
+| Turn left | `A` or Left arrow |
+| Turn right | `D` or Right arrow |
+| Run | Hold `Shift` |
+| Fire | `Ctrl` or left mouse button |
+| Use / open | `Space` |
+| Strafe | Hold right mouse button, then move the mouse or use `A` / `D` |
+| Move forward with mouse | Middle mouse button |
+| Look / turn with mouse | Move the cursor over the Doom screen |
+| Weapons | `1` through `8` |
+| Menu | `Esc` |
+| Menu select | `Enter` |
+| Confirm / cancel prompts | `Y` / `N` |
 
 This build embeds the Doom shareware IWAD. Sound is disabled, matching the WoW port.
 
