@@ -53,9 +53,11 @@ This build embeds the Doom shareware IWAD. Sound is disabled, matching the WoW p
 
 EsoDoom does not own [tna0y/wow-doom-within](https://github.com/tna0y/wow-doom-within) or [vladvis/risc-v-wow-emu](https://github.com/vladvis/risc-v-wow-emu). `.\tools\fetch_vendor.ps1` clones those upstream repositories into `build\` and copies the Doom sources plus the EsoDoom port files from `native\doomgeneric\` into `build\doom-src\`.
 
-The RISC-V toolchain is not stored in the repository. Place `xpack-riscv-none-elf-gcc-15.2.0-1` under `build\toolchain\`, then from PowerShell:
+The RISC-V toolchain is not stored in the repository. `.\tools\install_toolchain.ps1` downloads `xpack-riscv-none-elf-gcc-15.2.0-1` into `build\toolchain\`. Then from PowerShell:
 
 ```
 .\tools\build_doom.ps1
 .\tools\package_addon.ps1
 ```
+
+GitHub Actions runs the same rebuild and writes `dist\EsoDoom-<version>.zip` as a workflow artifact. Pushing a `v*` tag that matches `## Version` in `EsoDoom.addon` also attaches that zip to the GitHub release.

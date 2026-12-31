@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Python build dependencies
+        run: python -m pip install jinja2 pyelftools
+
+      - name: Rebuild Doom and package the addon
+        shell: pwsh
+        run: |
+          ./tools/build_doom.ps1
+          ./tools/package_addon.ps1
+
+      - name: Upload addon package
+        uses: actions/upload-artifact@v4
+        with:
+          name: EsoDoom
+          path: dist/EsoDoom-*.zip
+
+      - name: Publish tagged release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $manifestText = Get-Content -Path "EsoDoom.addon" -Raw
+          $versionMatch = [regex]::Match($manifestText, "(?m)^## Version:\s*(\S+)\s*$")
+          if (-not $versionMatch.Success) {
+            throw "EsoDoom.addon is missing ## Version."
+          }
+          $addonVersion = $versionMatch.Groups[1].Value
+          $tagVersion = $TAG -replace "^v", ""
+          if ($tagVersion -ne $addonVersion) {
+            throw "Tag $TAG does not match addon version $addonVersion."
+          }
+          $zipPath = "dist/EsoDoom-$addonVersion.zip"
+          gh release view $TAG --json tagName
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $TAG --verify-tag --generate-notes
+          }
+          gh release upload $TAG $zipPath --clobber

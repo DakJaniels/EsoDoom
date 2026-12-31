@@ -11,7 +11,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOOM_DIR = ROOT / "build" / "doom-src"
 TOOLCHAIN_BIN = ROOT / "build" / "toolchain" / "xpack-riscv-none-elf-gcc-15.2.0-1" / "bin"
-GCC = TOOLCHAIN_BIN / "riscv-none-elf-gcc.exe"
+GCC_NAME = "riscv-none-elf-gcc.exe" if os.name == "nt" else "riscv-none-elf-gcc"
+GCC = TOOLCHAIN_BIN / GCC_NAME
 OBJDIR = ROOT / "build" / "obj"
 OUTPUT = ROOT / "build" / "doomgeneric.elf"
 EMU_TOOLS = ROOT / "build" / "risc-v-wow-emu" / "tools"
