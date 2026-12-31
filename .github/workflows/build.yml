@@ -52,13 +52,14 @@ jobs:
             throw "EsoDoom.addon is missing ## Version."
           }
           $addonVersion = $versionMatch.Groups[1].Value
-          $tagVersion = $TAG -replace "^v", ""
+          $tagName = $env:TAG
+          $tagVersion = $tagName -replace "^v", ""
           if ($tagVersion -ne $addonVersion) {
-            throw "Tag $TAG does not match addon version $addonVersion."
+            throw "Tag $tagName does not match addon version $addonVersion."
           }
           $zipPath = "dist/EsoDoom-$addonVersion.zip"
-          gh release view $TAG --json tagName
+          gh release view $tagName --json tagName
           if ($LASTEXITCODE -ne 0) {
-            gh release create $TAG --verify-tag --generate-notes
+            gh release create $tagName --verify-tag --generate-notes
           }
-          gh release upload $TAG $zipPath --clobber
+          gh release upload $tagName $zipPath --clobber
