@@ -2,11 +2,11 @@
 $ErrorActionPreference = "Stop"
 
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
-$toolchainRoot = Join-Path $repositoryRoot "build\toolchain"
+$toolchainRoot = Join-Path (Join-Path $repositoryRoot "build") "toolchain"
 $toolchainVersion = "15.2.0-1"
 $toolchainDirectory = Join-Path $toolchainRoot "xpack-riscv-none-elf-gcc-$toolchainVersion"
 $compilerName = if ($IsWindows -or $env:OS -eq "Windows_NT") { "riscv-none-elf-gcc.exe" } else { "riscv-none-elf-gcc" }
-$compilerPath = Join-Path $toolchainDirectory "bin\$compilerName"
+$compilerPath = Join-Path (Join-Path $toolchainDirectory "bin") $compilerName
 
 if (Test-Path $compilerPath) {
     Write-Output "Toolchain already installed: $compilerPath"

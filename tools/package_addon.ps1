@@ -16,6 +16,21 @@ function Get-AddonVersion {
     return $versionMatch.Groups[1].Value
 }
 
+function Join-RelativePath {
+    param(
+        [string] $RootPath,
+        [string] $RelativePath
+    )
+
+    $joinedPath = $RootPath
+    foreach ($pathPart in ($RelativePath -split "[\\/]")) {
+        if ($pathPart -ne "") {
+            $joinedPath = Join-Path $joinedPath $pathPart
+        }
+    }
+    return $joinedPath
+}
+
 function Get-AddonRuntimeFiles {
     $runtimeFiles = New-Object System.Collections.Generic.List[string]
     $runtimeFiles.Add("EsoDoom.addon")
@@ -49,7 +64,7 @@ $runtimeFiles = Get-AddonRuntimeFiles
 $missingFiles = @()
 
 foreach ($relativePath in $runtimeFiles) {
-    $sourcePath = Join-Path $repositoryRoot ($relativePath -replace "/", "\")
+    $sourcePath = Join-RelativePath -RootPath $repositoryRoot -RelativePath $relativePath
     if (-not (Test-Path $sourcePath)) {
         $missingFiles += $relativePath
     }
@@ -66,8 +81,8 @@ if (Test-Path $distributionRoot) {
 New-Item -Path $packageRoot -ItemType Directory | Out-Null
 
 foreach ($relativePath in $runtimeFiles) {
-    $sourcePath = Join-Path $repositoryRoot ($relativePath -replace "/", "\")
-    $destinationPath = Join-Path $packageRoot ($relativePath -replace "/", "\")
+    $sourcePath = Join-RelativePath -RootPath $repositoryRoot -RelativePath $relativePath
+    $destinationPath = Join-RelativePath -RootPath $packageRoot -RelativePath $relativePath
     $destinationDirectory = Split-Path -Parent $destinationPath
     if (-not (Test-Path $destinationDirectory)) {
         New-Item -Path $destinationDirectory -ItemType Directory | Out-Null
@@ -77,11 +92,11 @@ foreach ($relativePath in $runtimeFiles) {
 
 $licenseFiles = @(
     @{ Source = "LICENSE"; Destination = "LICENSE" },
-    @{ Source = "licenses\LICENCE.risc-v-wow-emu"; Destination = "LICENCE.risc-v-wow-emu" }
+    @{ Source = "licenses/LICENCE.risc-v-wow-emu"; Destination = "LICENCE.risc-v-wow-emu" }
 )
 
 foreach ($licenseFile in $licenseFiles) {
-    $sourcePath = Join-Path $repositoryRoot $licenseFile.Source
+    $sourcePath = Join-RelativePath -RootPath $repositoryRoot -RelativePath $licenseFile.Source
     if (Test-Path $sourcePath) {
         Copy-Item -Path $sourcePath -Destination (Join-Path $packageRoot $licenseFile.Destination) -Force
     }

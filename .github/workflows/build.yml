@@ -29,7 +29,9 @@ jobs:
         shell: pwsh
         run: |
           ./tools/build_doom.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./tools/package_addon.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload addon package
         uses: actions/upload-artifact@v4

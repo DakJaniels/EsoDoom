@@ -7,7 +7,7 @@ $buildRoot = Join-Path $repositoryRoot "build"
 $doomVendorRoot = Join-Path $buildRoot "wow-doom-within"
 $emulatorVendorRoot = Join-Path $buildRoot "risc-v-wow-emu"
 $doomSourceRoot = Join-Path $buildRoot "doom-src"
-$nativeDoomRoot = Join-Path $repositoryRoot "native\doomgeneric"
+$nativeDoomRoot = Join-Path (Join-Path $repositoryRoot "native") "doomgeneric"
 
 function Get-VendorClone {
     param(
