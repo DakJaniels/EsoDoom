@@ -4,6 +4,7 @@ build/obj/
 build/doomgeneric.elf
 build/wow-doom-within/
 build/risc-v-wow-emu/
+build/doom-src/
 build/_vendor_compare/
 
 # Packaging output

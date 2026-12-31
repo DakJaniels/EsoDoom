@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DOOM_DIR = ROOT / "build" / "wow-doom-within" / "doomgeneric"
+DOOM_DIR = ROOT / "build" / "doom-src"
 TOOLCHAIN_BIN = ROOT / "build" / "toolchain" / "xpack-riscv-none-elf-gcc-15.2.0-1" / "bin"
 GCC = TOOLCHAIN_BIN / "riscv-none-elf-gcc.exe"
 OBJDIR = ROOT / "build" / "obj"
