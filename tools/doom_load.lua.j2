@@ -1,0 +1,22 @@
+{% for i in range(chunks_len) %}
+function EsoDoom.LoadDoomChunk{{ i }}(cpu)
+    local memorySections = {
+    {% for address, value in chunks[i].items() %}
+        [{{ address | hex }}] = {{ value | hex }},{% endfor %}
+    }
+    cpu:SetMemory(cpu, memorySections)
+end
+{% endfor %}
+
+function EsoDoom.InitDoom(cpu)
+    cpu.entrypoint = {{ entrypoint | hex }}
+    cpu.stack_pointer = {{ stack_pointer | hex }}
+    cpu.heap_start = {{ heap_start | hex }}
+    cpu:StoreRegister(2, {{ stack_pointer | hex }})
+    cpu.memory:InitMemoryRange(0x7ee00000, 0x7ff00004)
+end
+
+EsoDoom.DoomLoadFuncs = {
+    {% for i in range(chunks_len) %}[{{ i + 1 }}] = EsoDoom.LoadDoomChunk{{ i }},
+    {% endfor %}
+}

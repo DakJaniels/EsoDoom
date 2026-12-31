@@ -1,0 +1,317 @@
+EsoDoom = EsoDoom or {}
+
+function EsoDoom.HandleEcall(gameState)
+    return function(cpu, syscallNumber)
+        local registers = cpu.registers
+        if cpu.memory.readDword(EsoDoom.SAVE_GAME_DIRECTORY_POINTER_ADDRESS) == 0 then
+            EsoDoom.InitializeGuestSaveGameDirectory(cpu)
+        end
+        if syscallNumber == 93 then
+            cpu.is_running = 0
+            cpu.exit_code = registers[10]
+            EsoDoom.Print("EXIT(" .. tostring(cpu.exit_code) .. ")")
+            gameState:Stop()
+        elseif syscallNumber == 64 then
+            local fileDescriptor = registers[10]
+            local bufferAddress = registers[11]
+            local byteCount = registers[12]
+            if fileDescriptor == 1 or fileDescriptor == 2 then
+                local readByte = cpu.memory.readByte
+                local outputCharacters = {}
+                for byteIndex = 0, byteCount - 1 do
+                    outputCharacters[#outputCharacters + 1] = string.char(readByte(bufferAddress + byteIndex))
+                end
+                EsoDoom.Print(table.concat(outputCharacters))
+                cpu:StoreRegister(10, byteCount)
+                cpu.is_running = 0
+                zo_callLater(function()
+                    RVEMU_Resume(cpu)
+                end, 0)
+            else
+                cpu:StoreRegister(10, EsoDoom.WriteVirtualFile(cpu, fileDescriptor, bufferAddress, byteCount))
+            end
+        elseif syscallNumber == 101 then
+            EsoDoom.ShowWindow()
+        elseif syscallNumber == 102 then
+            local framebufferAddress = registers[10]
+            cpu.is_running = 0
+            local function FinishFrame()
+                if not gameState.isRunning then
+                    return
+                end
+                gameState:UpdateFrameStats()
+                gameState:CollectGarbageIfDue()
+                zo_callLater(function()
+                    RVEMU_Resume(cpu)
+                end, 0)
+            end
+            local function BlitFrame()
+                if not gameState.hasPrintedFirstFrame then
+                    gameState.hasPrintedFirstFrame = true
+                    EsoDoom.Print(GetString(SI_ESODOOM_FIRST_FRAME))
+                end
+                EsoDoom.RenderFramebufferSliced(FinishFrame, false, 0, false)
+            end
+            if not gameState.usedLuaDrawSyscalls and framebufferAddress and framebufferAddress ~= 0 then
+                EsoDoom.CopyMemoryToFramebufferSliced(cpu, framebufferAddress, function()
+                    gameState.usedLuaDrawSyscalls = false
+                    BlitFrame()
+                end)
+            else
+                gameState.usedLuaDrawSyscalls = false
+                BlitFrame()
+            end
+        elseif syscallNumber == 103 then
+            local keyIdentifier = registers[10]
+            cpu:StoreRegister(10, EsoDoom.ConsumeKeyPressed(keyIdentifier))
+        elseif syscallNumber == 112 then
+            cpu:StoreRegister(10, EsoDoom.ConsumeMouseDeltaX())
+        elseif syscallNumber == 113 then
+            cpu:StoreRegister(10, EsoDoom.ConsumeMouseDeltaY())
+        elseif syscallNumber == 114 then
+            cpu:StoreRegister(10, EsoDoom.GetMouseButtons())
+        elseif syscallNumber == 104 then
+            local sleepMilliseconds = registers[10] or 0
+            cpu.is_running = 0
+            zo_callLater(function()
+                RVEMU_Resume(cpu)
+            end, sleepMilliseconds)
+        elseif syscallNumber == 105 then
+            local destinationAddress = registers[10]
+            local colormapAddress = registers[11]
+            local sourceAddress = registers[12]
+            local frac = registers[13]
+            local fracStep = registers[14]
+            local pixelCount = registers[15]
+            local framebufferBase = registers[16]
+            local framebuffer = gameState.framebuffer
+            local readByte = cpu.memory.readByte
+            for _ = pixelCount, 0, -1 do
+                local sourceIndex = math.floor(frac / 65536) % 128
+                local colormapIndex = readByte(sourceAddress + sourceIndex)
+                local pixelValue = readByte(colormapAddress + colormapIndex)
+                framebuffer[destinationAddress - framebufferBase] = pixelValue
+                destinationAddress = destinationAddress + 320
+                frac = frac + fracStep
+            end
+            gameState.usedLuaDrawSyscalls = true
+        elseif syscallNumber == 106 then
+            local destinationAddress = registers[10]
+            local colormapAddress = registers[11]
+            local sourceAddress = registers[12]
+            local position = registers[13]
+            local step = registers[14]
+            local pixelCount = registers[15]
+            local framebufferBase = registers[16]
+            local framebuffer = gameState.framebuffer
+            local readByte = cpu.memory.readByte
+            for _ = 0, pixelCount do
+                local shifted = math.floor(position / 16)
+                local yTemp = (math.floor(shifted / 64) % 64) * 64
+                local xTemp = math.floor(position / 67108864) % 64
+                local spot = yTemp + xTemp
+                local sourceValue = readByte(sourceAddress + spot)
+                local pixelValue = readByte(colormapAddress + sourceValue)
+                framebuffer[destinationAddress - framebufferBase] = pixelValue
+                destinationAddress = destinationAddress + 1
+                position = position + step
+            end
+            gameState.usedLuaDrawSyscalls = true
+        elseif syscallNumber == 107 then
+            local columnIndex = registers[10]
+            local isScreenBuffer = registers[11]
+            local destinationTop = registers[13]
+            local patchAddress = registers[16]
+            local framebufferBase = registers[31]
+            local framebuffer = gameState.framebuffer
+            local writeByte = cpu.memory.writeByte
+            local readByte = cpu.memory.readByte
+            local readWord = cpu.memory.readWord
+            local readDword = cpu.memory.readDword
+            local screenWidth = 320
+            local patchWidth = readWord(patchAddress)
+            local columnOffsetBase = patchAddress + 8
+            while columnIndex < patchWidth do
+                local columnAddress = patchAddress + readDword(columnOffsetBase + columnIndex * 4)
+                if isScreenBuffer == 1 then
+                    while readByte(columnAddress) ~= 0xFF do
+                        local sourceAddress = columnAddress + 3
+                        local topDelta = readByte(columnAddress)
+                        local destinationAddress = destinationTop + topDelta * screenWidth
+                        local runCount = readByte(columnAddress + 1)
+                        local framebufferIndex = destinationAddress - framebufferBase
+                        while runCount > 0 do
+                            framebuffer[framebufferIndex] = readByte(sourceAddress)
+                            framebufferIndex = framebufferIndex + screenWidth
+                            sourceAddress = sourceAddress + 1
+                            runCount = runCount - 1
+                        end
+                        columnAddress = columnAddress + readByte(columnAddress + 1) + 4
+                    end
+                else
+                    while readByte(columnAddress) ~= 0xFF do
+                        local sourceAddress = columnAddress + 3
+                        local topDelta = readByte(columnAddress)
+                        local destinationAddress = destinationTop + topDelta * screenWidth
+                        local runCount = readByte(columnAddress + 1)
+                        while runCount > 0 do
+                            writeByte(destinationAddress, readByte(sourceAddress))
+                            destinationAddress = destinationAddress + screenWidth
+                            sourceAddress = sourceAddress + 1
+                            runCount = runCount - 1
+                        end
+                        columnAddress = columnAddress + readByte(columnAddress + 1) + 4
+                    end
+                end
+                columnIndex = columnIndex + 1
+                destinationTop = destinationTop + 1
+            end
+            if isScreenBuffer == 1 then
+                gameState.usedLuaDrawSyscalls = true
+            end
+        elseif syscallNumber == 108 then
+            local sourceX = registers[10]
+            local sourceY = registers[11]
+            local sourceAddress = registers[12]
+            local copyWidth = registers[13]
+            local copyHeight = registers[14]
+            local destinationX = registers[15]
+            local destinationY = registers[16]
+            local framebuffer = gameState.framebuffer
+            local readByte = cpu.memory.readByte
+            local source = sourceAddress + 320 * sourceY + sourceX
+            local destination = 320 * destinationY + destinationX
+            for _ = 0, copyHeight - 1 do
+                for columnOffset = 0, copyWidth - 1 do
+                    framebuffer[destination + columnOffset] = readByte(source + columnOffset)
+                end
+                source = source + 320
+                destination = destination + 320
+            end
+            gameState.usedLuaDrawSyscalls = true
+        elseif syscallNumber == 109 then
+            local pixelX = registers[10]
+            local pixelY = registers[11]
+            local paletteIndex = registers[12]
+            gameState.framebuffer[pixelX + pixelY * 320] = paletteIndex
+            gameState.usedLuaDrawSyscalls = true
+        elseif syscallNumber == 110 then
+            local minX = registers[10]
+            local maxX = registers[11]
+            local minY = registers[12]
+            local maxY = registers[13]
+            local paletteIndex = registers[14]
+            for pixelY = minY, maxY do
+                for pixelX = minX, maxX do
+                    gameState.framebuffer[pixelX + pixelY * 320] = paletteIndex
+                end
+            end
+            gameState.usedLuaDrawSyscalls = true
+        elseif syscallNumber == 111 then
+            local writeByte = cpu.memory.writeByte
+            local writeWord = cpu.memory.writeWord
+            local writeDword = cpu.memory.writeDword
+            local readByte = cpu.memory.readByte
+            local readWord = cpu.memory.readWord
+            local readDword = cpu.memory.readDword
+            local destinationAddress = registers[10]
+            local sourceAddress = registers[11]
+            local byteCount = registers[12]
+            registers[10] = destinationAddress
+            if byteCount == 0 then
+                return
+            end
+            while sourceAddress % 4 ~= 0 do
+                writeByte(destinationAddress, readByte(sourceAddress))
+                destinationAddress = destinationAddress + 1
+                sourceAddress = sourceAddress + 1
+                byteCount = byteCount - 1
+                if byteCount == 0 then
+                    return
+                end
+            end
+            if destinationAddress % 4 == 0 then
+                while byteCount >= 16 do
+                    writeDword(destinationAddress, readDword(sourceAddress))
+                    writeDword(destinationAddress + 4, readDword(sourceAddress + 4))
+                    writeDword(destinationAddress + 8, readDword(sourceAddress + 8))
+                    writeDword(destinationAddress + 12, readDword(sourceAddress + 12))
+                    destinationAddress = destinationAddress + 16
+                    sourceAddress = sourceAddress + 16
+                    byteCount = byteCount - 16
+                end
+                if byteCount >= 8 then
+                    writeDword(destinationAddress, readDword(sourceAddress))
+                    writeDword(destinationAddress + 4, readDword(sourceAddress + 4))
+                    destinationAddress = destinationAddress + 8
+                    sourceAddress = sourceAddress + 8
+                    byteCount = byteCount - 8
+                end
+                if byteCount >= 4 then
+                    writeDword(destinationAddress, readDword(sourceAddress))
+                    destinationAddress = destinationAddress + 4
+                    sourceAddress = sourceAddress + 4
+                    byteCount = byteCount - 4
+                end
+                if byteCount >= 2 then
+                    writeWord(destinationAddress, readWord(sourceAddress))
+                    destinationAddress = destinationAddress + 2
+                    sourceAddress = sourceAddress + 2
+                    byteCount = byteCount - 2
+                end
+                if byteCount >= 1 then
+                    writeByte(destinationAddress, readByte(sourceAddress))
+                end
+            else
+                while byteCount > 0 do
+                    writeByte(destinationAddress, readByte(sourceAddress))
+                    destinationAddress = destinationAddress + 1
+                    sourceAddress = sourceAddress + 1
+                    byteCount = byteCount - 1
+                end
+            end
+        elseif syscallNumber == 214 then
+            local requestedAddress = registers[10]
+            if requestedAddress == 0 then
+                cpu:StoreRegister(10, cpu.heap_start)
+            else
+                for memoryAddress = cpu.heap_start, requestedAddress, 4 do
+                    cpu.memory:Set(memoryAddress, 0)
+                end
+                cpu:StoreRegister(10, requestedAddress)
+                cpu.heap_start = requestedAddress
+            end
+        elseif syscallNumber == 403 then
+            local structAddress = registers[11]
+            local gameTimeMilliseconds = GetGameTimeMilliseconds()
+            local seconds = math.floor(gameTimeMilliseconds / 1000)
+            local nanoseconds = (gameTimeMilliseconds % 1000) * 1000000
+            cpu.memory.writeDword(structAddress, seconds)
+            cpu.memory.writeDword(structAddress + 8, EsoDoom.BitAnd(nanoseconds, 0xFFFFFFFF))
+        elseif syscallNumber == 57 then
+            cpu:StoreRegister(10, EsoDoom.CloseVirtualFile(registers[10]))
+        elseif syscallNumber == 62 then
+            cpu:StoreRegister(10, EsoDoom.SeekVirtualFile(registers[10], registers[11], registers[12]))
+        elseif syscallNumber == 63 then
+            cpu:StoreRegister(10, EsoDoom.ReadVirtualFile(cpu, registers[10], registers[11], registers[12]))
+        elseif syscallNumber == 80 then
+            cpu:StoreRegister(10, EsoDoom.StatVirtualFile(cpu, registers[10], registers[11]))
+        elseif syscallNumber == 1024 then
+            local pathText = EsoDoom.ReadGuestCString(cpu, registers[10])
+            cpu:StoreRegister(10, EsoDoom.OpenVirtualFile(pathText, registers[11]))
+        elseif syscallNumber == 1025 then
+            local oldPathText = EsoDoom.ReadGuestCString(cpu, registers[10])
+            local newPathText = EsoDoom.ReadGuestCString(cpu, registers[11])
+            cpu:StoreRegister(10, EsoDoom.LinkVirtualFile(oldPathText, newPathText))
+        elseif syscallNumber == 1026 then
+            local pathText = EsoDoom.ReadGuestCString(cpu, registers[10])
+            cpu:StoreRegister(10, EsoDoom.UnlinkVirtualFile(pathText))
+        else
+            EsoDoom.reportedUnhandledSyscalls = EsoDoom.reportedUnhandledSyscalls or {}
+            if not EsoDoom.reportedUnhandledSyscalls[syscallNumber] then
+                EsoDoom.reportedUnhandledSyscalls[syscallNumber] = true
+                EsoDoom.Print("Unhandled syscall " .. tostring(syscallNumber))
+            end
+        end
+    end
+end

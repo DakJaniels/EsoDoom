@@ -1,0 +1,40 @@
+# EsoDoom
+
+PC addon that runs real Doom inside Elder Scrolls Online, using the same approach as the WoW Doom projects: doomgeneric compiled to RISC-V, executed by a Lua emulator, drawn into an ESO window.
+
+## Install
+
+Package the addon, then copy `dist\EsoDoom` to `Documents\Elder Scrolls Online\live\AddOns\EsoDoom`. Enable **EsoDoom** in the AddOns list, then reload the UI.
+
+```
+.\tools\package_addon.ps1
+```
+
+The package contains only the files listed in `EsoDoom.addon`, the language files, and the Doom / emulator licenses.
+
+The first load can take a while because the Doom image and AOT chunk are large.
+
+## Commands
+
+- `/esodoom bench` — canvas renderer timing
+- `/esodoom bench texture` — 320x200 texture-grid timing
+- `/esodoom bench composite` — texture-composite timing
+- `/esodoom cpu` — Lua work budget probe
+- `/esodoom keys` — keyboard capture probe
+- `/esodoom test` — RV32 test pattern
+- `/esodoom start` — boot Doom with AOT
+- `/esodoom start interpreter` — boot Doom with the interpreter
+- `/esodoom stop` — stop and hide the window
+
+Click the Doom window so it can receive keys. Use UI mouse mode. Controls match the WoW port: WASD / arrows, Ctrl fire, Space use, Shift run, Esc.
+
+This build embeds the Doom shareware IWAD. Sound is disabled, matching the WoW port.
+
+## Rebuild
+
+The RISC-V toolchain is not stored in the repository. Place `xpack-riscv-none-elf-gcc-15.2.0-1` under `build\toolchain\`, then from PowerShell:
+
+```
+.\tools\build_doom.ps1
+.\tools\package_addon.ps1
+```

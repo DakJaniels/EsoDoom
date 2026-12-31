@@ -1,0 +1,22 @@
+<GuiXml>
+    <Controls>
+        <TopLevelControl name="EsoDoomWindow" hidden="true" mouseEnabled="true" keyboardEnabled="true" movable="true" clampedToScreen="true">
+            <Dimensions x="680" y="460" />
+            <Anchor point="CENTER" relativeTo="GuiRoot" />
+            <OnKeyDown>
+                EsoDoom.OnDoomKeyDown(key)
+            </OnKeyDown>
+            <OnKeyUp>
+                EsoDoom.OnDoomKeyUp(key)
+            </OnKeyUp>
+            <Controls>
+                <Button name="$(parent)Close" inherits="ZO_CloseButton">
+                    <Anchor point="TOPRIGHT" offsetX="-6" offsetY="6" />
+                    <OnClicked>
+                        EsoDoom.Stop()
+                    </OnClicked>
+                </Button>
+            </Controls>
+        </TopLevelControl>
+    </Controls>
+</GuiXml>

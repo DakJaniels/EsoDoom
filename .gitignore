@@ -1,0 +1,18 @@
+# Build output and local toolchain
+build/toolchain/
+build/obj/
+build/doomgeneric.elf
+build/risc-v-wow-emu/tests/
+build/wow-doom-within/media/
+# Packaging output
+dist/
+*.zip
+
+# Python / editor
+**/__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# Local test leftovers
+*.log
