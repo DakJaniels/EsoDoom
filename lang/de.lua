@@ -1,5 +1,5 @@
 ZO_CreateStringId("SI_ESODOOM_LOADED", "EsoDoom geladen. Verwende /esodoom help.")
-ZO_CreateStringId("SI_ESODOOM_HELP", "Befehle: bench, bench texture, bench composite, cpu, keys, test, start, start interpreter, stop")
+ZO_CreateStringId("SI_ESODOOM_HELP", "Befehle: bench, cpu, keys, test, start, start interpreter, stop")
 ZO_CreateStringId("SI_ESODOOM_DOOM_NOT_BUILT", "Das Doom-Abbild ist noch nicht gebaut. Fuehre tools/build_doom.ps1 aus und lade die UI neu.")
 ZO_CreateStringId("SI_ESODOOM_LOAD_START", "Doom-Laden wird gestartet.")
 ZO_CreateStringId("SI_ESODOOM_LOAD_RENDERER", "Renderer wird erstellt.")
@@ -18,5 +18,6 @@ ZO_CreateStringId("SI_ESODOOM_LOAD_TEXTURE_ROWS", "Erstelle Texturzeilen <<1>>-<
 ZO_CreateStringId("SI_ESODOOM_LOAD_BLIT_ROWS", "Zeichne Framebuffer-Zeilen <<1>>-<<2>> von <<3>>.")
 ZO_CreateStringId("SI_ESODOOM_LOAD_BLIT_SKIPPED", "Zeilen-Canvases bleiben blau bis zum ersten Doom-Frame.")
 ZO_CreateStringId("SI_ESODOOM_LOAD_CANVAS_ROWS", "Erstelle Canvas-Zeilen <<1>>-<<2>> von <<3>>.")
+ZO_CreateStringId("SI_ESODOOM_LOAD_CANVAS_READY", "Canvas-Renderer bereit.")
 ZO_CreateStringId("SI_ESODOOM_FIRST_FRAME", "Doom hat den ersten Frame gesendet.")
 ZO_CreateStringId("SI_ESODOOM_DRAW_FIRST_FRAME", "Zeichne den ersten Doom-Frame.")

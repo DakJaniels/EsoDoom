@@ -147,6 +147,7 @@ local function CreateMockControl(controlName)
     function mockControl:SetColor() end
     function mockControl:SetHorizontalAlignment() end
     function mockControl:SetAnchor() end
+    function mockControl:ClearAnchors() end
     function mockControl:SetDimensions() end
     function mockControl:SetText() end
     function mockControl:SetHidden(hidden)
@@ -414,6 +415,7 @@ if EsoDoom.framebuffer ~= nil then
     end
 end
 print("First frame horizontal spans: " .. spanCount)
+print("Last span count: " .. tostring(EsoDoom.lastCanvasDirtySpanCount))
 local framebufferHash = 0
 if EsoDoom.framebuffer ~= nil then
     for pixelIndex = 0, EsoDoom.SCREEN_WIDTH * EsoDoom.SCREEN_HEIGHT - 1 do
@@ -427,8 +429,8 @@ local requiredFragments =
     "Starting Doom load.",
     "Creating renderer.",
     "Renderer ready: canvas",
-    "Creating canvas rows",
-    "Row canvases cleared to blue until the first Doom frame.",
+    "Canvas renderer ready.",
+    "Canvas cleared to blue until the first Doom frame.",
     "Doom submitted the first frame.",
     "Drawing the first Doom frame.",
     "Initializing emulator.",

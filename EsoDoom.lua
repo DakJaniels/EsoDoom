@@ -1,12 +1,15 @@
 EsoDoom = EsoDoom or {}
 
 EsoDoom.name = "EsoDoom"
-EsoDoom.CPU_SLICE_SECONDS = 0.008
+EsoDoom.CPU_SLICE_SECONDS = 0.016
+EsoDoom.CPU_SLICE_MILLISECONDS = 48
 EsoDoom.LOAD_STEP_DELAY_MILLISECONDS = 20
 EsoDoom.MEMORY_NODE_HINT = 100000
-EsoDoom.AOT_BLOCKS_PER_SLICE = 2000
+EsoDoom.AOT_BLOCKS_PER_SLICE = 96000
+EsoDoom.AOT_TIME_CHECK_INTERVAL = 256
 EsoDoom.INTERPRETER_STEPS_PER_SLICE = 4000
 EsoDoom.CANVAS_ROWS_PER_CREATE_SLICE = 10
+EsoDoom.BLIT_RECTS_PER_SLICE = 400
 EsoDoom.BLIT_SLICE_BUDGET_MILLISECONDS = 8
 EsoDoom.BLIT_SLICE_DELAY_MILLISECONDS = 0
 EsoDoom.BLIT_ROWS_PER_SLICE = 4
@@ -18,6 +21,43 @@ EsoDoom.gameState = nil
 function EsoDoom.CollectGarbage()
     collectgarbage("collect")
     collectgarbage("collect")
+end
+
+function EsoDoom.StepGarbageCollect()
+    collectgarbage("step")
+end
+
+function EsoDoom.ResetCpuTiming()
+    EsoDoom.cpuWorkMillisecondsTotal = 0
+    EsoDoom.cpuWaitMillisecondsTotal = 0
+    EsoDoom.cpuWaitStartMilliseconds = nil
+    EsoDoom.cpuSliceStartMilliseconds = nil
+end
+
+function EsoDoom.AddCpuWorkMilliseconds(workMilliseconds)
+    EsoDoom.cpuWorkMillisecondsTotal = (EsoDoom.cpuWorkMillisecondsTotal or 0) + workMilliseconds
+end
+
+function EsoDoom.BeginCpuSliceWork()
+    EsoDoom.cpuSliceStartMilliseconds = GetGameTimeMilliseconds()
+end
+
+function EsoDoom.FinishCpuSliceWork()
+    if EsoDoom.cpuSliceStartMilliseconds ~= nil then
+        EsoDoom.AddCpuWorkMilliseconds(GetGameTimeMilliseconds() - EsoDoom.cpuSliceStartMilliseconds)
+        EsoDoom.cpuSliceStartMilliseconds = nil
+    end
+end
+
+function EsoDoom.BeginCpuWait()
+    EsoDoom.cpuWaitStartMilliseconds = GetGameTimeMilliseconds()
+end
+
+function EsoDoom.EndCpuWait()
+    if EsoDoom.cpuWaitStartMilliseconds ~= nil then
+        EsoDoom.cpuWaitMillisecondsTotal = (EsoDoom.cpuWaitMillisecondsTotal or 0) + (GetGameTimeMilliseconds() - EsoDoom.cpuWaitStartMilliseconds)
+        EsoDoom.cpuWaitStartMilliseconds = nil
+    end
 end
 
 function EsoDoom.Print(message)
@@ -71,12 +111,8 @@ local function OnSlashCommand(argumentText)
 
     if commandText == "" or commandText == "help" then
         PrintHelp()
-    elseif commandText == "bench" or commandText == "bench canvas" then
-        EsoDoom.RunRendererBench("canvas")
-    elseif commandText == "bench texture" then
-        EsoDoom.RunRendererBench("texture")
-    elseif commandText == "bench composite" then
-        EsoDoom.RunRendererBench("composite")
+    elseif commandText == "bench" then
+        EsoDoom.RunRendererBench()
     elseif commandText == "cpu" then
         EsoDoom.RunCpuBudgetProbe()
     elseif commandText == "keys" then

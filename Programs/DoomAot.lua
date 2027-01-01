@@ -49,8 +49,15 @@ EsoDoom.DoomAotChunk = function(bootState, memTable, ecallBridge, fpuBridge)
     local function run()
         sync_in()
         local blocksThisSlice = 0
+        EsoDoom.BeginCpuSliceWork()
+        local sliceStartMilliseconds = EsoDoom.cpuSliceStartMilliseconds
+        local timeCheckInterval = EsoDoom.AOT_TIME_CHECK_INTERVAL or 256
+        local sliceBudgetMilliseconds = EsoDoom.CPU_SLICE_MILLISECONDS or 48
+        local blockLimit = EsoDoom.AOT_BLOCKS_PER_SLICE or 96000
+        local aotBlocks = EsoDoom.AotBlocks
+        local getGameTimeMilliseconds = GetGameTimeMilliseconds
         while bootState.is_running == 1 do
-            local blockFunction = EsoDoom.AotBlocks[state.pc]
+            local blockFunction = aotBlocks[state.pc]
             if blockFunction then
                 blockFunction(state)
             else
@@ -59,9 +66,16 @@ EsoDoom.DoomAotChunk = function(bootState, memTable, ecallBridge, fpuBridge)
                 sync_in()
             end
             blocksThisSlice = blocksThisSlice + 1
-            if blocksThisSlice >= (EsoDoom.AOT_BLOCKS_PER_SLICE or 2000) then
+            local sliceExpired = blocksThisSlice >= blockLimit
+            if not sliceExpired and (blocksThisSlice % timeCheckInterval) == 0 then
+                sliceExpired = (getGameTimeMilliseconds() - sliceStartMilliseconds) >= sliceBudgetMilliseconds
+            end
+            if sliceExpired then
                 sync_out()
                 bootState.is_running = 0
+                EsoDoom.cpuSliceCount = (EsoDoom.cpuSliceCount or 0) + 1
+                EsoDoom.FinishCpuSliceWork()
+                EsoDoom.BeginCpuWait()
                 zo_callLater(function()
                     RVEMU_Resume(bootState)
                 end, 0)
@@ -70,6 +84,7 @@ EsoDoom.DoomAotChunk = function(bootState, memTable, ecallBridge, fpuBridge)
         -- ECALL handlers can stop the CPU mid-slice. Persist PC/registers
         -- before returning so resume does not replay the same syscall.
         sync_out()
+        EsoDoom.FinishCpuSliceWork()
     end
 
     return {

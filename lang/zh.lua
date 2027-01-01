@@ -1,5 +1,5 @@
 ZO_CreateStringId("SI_ESODOOM_LOADED", "EsoDoom 已加载。请使用 /esodoom help。")
-ZO_CreateStringId("SI_ESODOOM_HELP", "命令：bench, bench texture, bench composite, cpu, keys, test, start, start interpreter, stop")
+ZO_CreateStringId("SI_ESODOOM_HELP", "命令：bench, cpu, keys, test, start, start interpreter, stop")
 ZO_CreateStringId("SI_ESODOOM_DOOM_NOT_BUILT", "Doom 镜像尚未构建。请运行 tools/build_doom.ps1，然后重新加载界面。")
 ZO_CreateStringId("SI_ESODOOM_LOAD_START", "开始加载 Doom。")
 ZO_CreateStringId("SI_ESODOOM_LOAD_RENDERER", "正在创建渲染器。")
@@ -18,5 +18,6 @@ ZO_CreateStringId("SI_ESODOOM_LOAD_TEXTURE_ROWS", "正在创建纹理行 <<1>>-<
 ZO_CreateStringId("SI_ESODOOM_LOAD_BLIT_ROWS", "正在绘制帧缓冲行 <<1>>-<<2>> / <<3>>。")
 ZO_CreateStringId("SI_ESODOOM_LOAD_BLIT_SKIPPED", "行画布保持蓝色，直到第一帧 Doom 画面。")
 ZO_CreateStringId("SI_ESODOOM_LOAD_CANVAS_ROWS", "正在创建画布行 <<1>>-<<2>> / <<3>>。")
+ZO_CreateStringId("SI_ESODOOM_LOAD_CANVAS_READY", "画布渲染器已就绪。")
 ZO_CreateStringId("SI_ESODOOM_FIRST_FRAME", "Doom 已提交第一帧。")
 ZO_CreateStringId("SI_ESODOOM_DRAW_FIRST_FRAME", "正在绘制第一帧 Doom 画面。")

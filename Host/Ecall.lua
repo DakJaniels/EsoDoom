@@ -24,9 +24,7 @@ function EsoDoom.HandleEcall(gameState)
                 EsoDoom.Print(table.concat(outputCharacters))
                 cpu:StoreRegister(10, byteCount)
                 cpu.is_running = 0
-                zo_callLater(function()
-                    RVEMU_Resume(cpu)
-                end, 0)
+                EsoDoom.ResumeCpuSoon(cpu, 0)
             else
                 cpu:StoreRegister(10, EsoDoom.WriteVirtualFile(cpu, fileDescriptor, bufferAddress, byteCount))
             end
@@ -35,25 +33,45 @@ function EsoDoom.HandleEcall(gameState)
         elseif syscallNumber == 102 then
             local framebufferAddress = registers[10]
             cpu.is_running = 0
+            EsoDoom.FinishCpuSliceWork()
+            local frameSyscallMilliseconds = GetGameTimeMilliseconds()
+            if gameState.lastCpuResumeMilliseconds ~= nil then
+                gameState.lastCpuMilliseconds = frameSyscallMilliseconds - gameState.lastCpuResumeMilliseconds
+                gameState.cpuMillisecondsTotal = (gameState.cpuMillisecondsTotal or 0) + gameState.lastCpuMilliseconds
+            end
+            gameState.cpuSliceTotal = (gameState.cpuSliceTotal or 0) + (EsoDoom.cpuSliceCount or 0)
+            gameState.cpuWorkMillisecondsTotal = (gameState.cpuWorkMillisecondsTotal or 0) + (EsoDoom.cpuWorkMillisecondsTotal or 0)
+            gameState.cpuWaitMillisecondsTotal = (gameState.cpuWaitMillisecondsTotal or 0) + (EsoDoom.cpuWaitMillisecondsTotal or 0)
+            gameState.sleepSyscallTotal = (gameState.sleepSyscallTotal or 0) + (gameState.sleepSyscallCount or 0)
+            gameState.sleepSyscallCount = 0
+            EsoDoom.cpuSliceCount = 0
+            EsoDoom.ResetCpuTiming()
             local function FinishFrame()
                 if not gameState.isRunning then
                     return
                 end
                 gameState:UpdateFrameStats()
                 gameState:CollectGarbageIfDue()
-                zo_callLater(function()
-                    RVEMU_Resume(cpu)
-                end, 0)
+                gameState.lastCpuResumeMilliseconds = GetGameTimeMilliseconds()
+                EsoDoom.ResumeCpuSoon(cpu, 0)
             end
             local function BlitFrame()
                 if not gameState.hasPrintedFirstFrame then
                     gameState.hasPrintedFirstFrame = true
                     EsoDoom.Print(GetString(SI_ESODOOM_FIRST_FRAME))
                 end
-                EsoDoom.RenderFramebufferSliced(FinishFrame, false, 0, false)
+                local blitStartMilliseconds = GetGameTimeMilliseconds()
+                EsoDoom.RenderFramebufferSliced(function()
+                    gameState.lastBlitMilliseconds = GetGameTimeMilliseconds() - blitStartMilliseconds
+                    gameState.blitMillisecondsTotal = (gameState.blitMillisecondsTotal or 0) + gameState.lastBlitMilliseconds
+                    FinishFrame()
+                end, false, 0, false)
             end
             if not gameState.usedLuaDrawSyscalls and framebufferAddress and framebufferAddress ~= 0 then
+                local copyStartMilliseconds = GetGameTimeMilliseconds()
                 EsoDoom.CopyMemoryToFramebufferSliced(cpu, framebufferAddress, function()
+                    gameState.lastCopyMilliseconds = GetGameTimeMilliseconds() - copyStartMilliseconds
+                    gameState.copyMillisecondsTotal = (gameState.copyMillisecondsTotal or 0) + gameState.lastCopyMilliseconds
                     gameState.usedLuaDrawSyscalls = false
                     BlitFrame()
                 end)
@@ -73,9 +91,8 @@ function EsoDoom.HandleEcall(gameState)
         elseif syscallNumber == 104 then
             local sleepMilliseconds = registers[10] or 0
             cpu.is_running = 0
-            zo_callLater(function()
-                RVEMU_Resume(cpu)
-            end, sleepMilliseconds)
+            gameState.sleepSyscallCount = (gameState.sleepSyscallCount or 0) + 1
+            EsoDoom.ResumeCpuSoon(cpu, math.max(sleepMilliseconds, 1))
         elseif syscallNumber == 105 then
             local destinationAddress = registers[10]
             local colormapAddress = registers[11]

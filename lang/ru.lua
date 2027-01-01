@@ -1,5 +1,5 @@
 ZO_CreateStringId("SI_ESODOOM_LOADED", "EsoDoom загружен. Используйте /esodoom help.")
-ZO_CreateStringId("SI_ESODOOM_HELP", "Команды: bench, bench texture, bench composite, cpu, keys, test, start, start interpreter, stop")
+ZO_CreateStringId("SI_ESODOOM_HELP", "Команды: bench, cpu, keys, test, start, start interpreter, stop")
 ZO_CreateStringId("SI_ESODOOM_DOOM_NOT_BUILT", "Образ Doom ещё не собран. Запустите tools/build_doom.ps1 и перезагрузите интерфейс.")
 ZO_CreateStringId("SI_ESODOOM_LOAD_START", "Начинается загрузка Doom.")
 ZO_CreateStringId("SI_ESODOOM_LOAD_RENDERER", "Создание отрисовщика.")
@@ -18,5 +18,6 @@ ZO_CreateStringId("SI_ESODOOM_LOAD_TEXTURE_ROWS", "Создание строк �
 ZO_CreateStringId("SI_ESODOOM_LOAD_BLIT_ROWS", "Отрисовка строк буфера кадра <<1>>-<<2>> из <<3>>.")
 ZO_CreateStringId("SI_ESODOOM_LOAD_BLIT_SKIPPED", "Холсты строк синие до первого кадра Doom.")
 ZO_CreateStringId("SI_ESODOOM_LOAD_CANVAS_ROWS", "Создание строк холста <<1>>-<<2>> из <<3>>.")
+ZO_CreateStringId("SI_ESODOOM_LOAD_CANVAS_READY", "Холстовый отрисовщик готов.")
 ZO_CreateStringId("SI_ESODOOM_FIRST_FRAME", "Doom отправил первый кадр.")
 ZO_CreateStringId("SI_ESODOOM_DRAW_FIRST_FRAME", "Отрисовка первого кадра Doom.")

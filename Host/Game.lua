@@ -19,7 +19,7 @@ function EsoDoom.CreateGameState()
     function gameState:CollectGarbageIfDue()
         local currentMilliseconds = GetGameTimeMilliseconds()
         if currentMilliseconds - self.lastGarbageCollectMilliseconds >= EsoDoom.GARBAGE_COLLECT_INTERVAL_MILLISECONDS then
-            EsoDoom.CollectGarbage()
+            EsoDoom.StepGarbageCollect()
             self.lastGarbageCollectMilliseconds = currentMilliseconds
         end
     end
@@ -34,13 +34,37 @@ function EsoDoom.CreateGameState()
                 averageFps = self.frameCount / elapsedSeconds
             end
             EsoDoom.CollectGarbage()
+            local intervalSeconds = (currentMilliseconds - self.lastStatsMilliseconds) / 1000
+            local intervalFrames = self.frameCount - (self.lastStatsFrameCount or 0)
+            local intervalFps = 0
+            if intervalSeconds > 0 then
+                intervalFps = intervalFrames / intervalSeconds
+            end
+            local countedFrames = math.max(intervalFrames, 1)
             EsoDoom.Print(string.format(
-                "frames=%d elapsed=%.2fs averageFps=%.3f luaHeapMb=%.1f",
+                "frames=%d elapsed=%.2fs averageFps=%.3f intervalFps=%.3f copyMs=%.1f blitMs=%.1f cpuMs=%.1f cpuWorkMs=%.1f cpuWaitMs=%.1f slices=%.1f sleeps=%.1f rects=%d luaHeapMb=%.1f",
                 self.frameCount,
                 elapsedSeconds,
                 averageFps,
+                intervalFps,
+                (self.copyMillisecondsTotal or 0) / countedFrames,
+                (self.blitMillisecondsTotal or 0) / countedFrames,
+                (self.cpuMillisecondsTotal or 0) / countedFrames,
+                (self.cpuWorkMillisecondsTotal or 0) / countedFrames,
+                (self.cpuWaitMillisecondsTotal or 0) / countedFrames,
+                (self.cpuSliceTotal or 0) / countedFrames,
+                (self.sleepSyscallTotal or 0) / countedFrames,
+                EsoDoom.lastCanvasDirtySpanCount or 0,
                 collectgarbage("count") / 1024
             ))
+            self.lastStatsFrameCount = self.frameCount
+            self.copyMillisecondsTotal = 0
+            self.blitMillisecondsTotal = 0
+            self.cpuMillisecondsTotal = 0
+            self.cpuWorkMillisecondsTotal = 0
+            self.cpuWaitMillisecondsTotal = 0
+            self.cpuSliceTotal = 0
+            self.sleepSyscallTotal = 0
             self.lastStatsMilliseconds = currentMilliseconds
             self.lastGarbageCollectMilliseconds = currentMilliseconds
         end
@@ -64,7 +88,7 @@ function EsoDoom.CreateGameState()
         zo_callLater(function()
             if self.isRunning and self.cpu then
                 self.frameStartMilliseconds = GetGameTimeMilliseconds()
-                self.cpu:Run()
+                RVEMU_Resume(self.cpu)
             end
         end, EsoDoom.LOAD_STEP_DELAY_MILLISECONDS)
     end
@@ -108,11 +132,11 @@ function EsoDoom.CreateGameState()
             return
         end
         EsoDoom.Print(GetString(SI_ESODOOM_LOAD_RENDERER))
-        EsoDoom.BeginCreateRenderer(function(rendererName)
+        EsoDoom.BeginCreateRenderer(function()
             if not self.isRunning then
                 return
             end
-            EsoDoom.Print(zo_strformat(GetString(SI_ESODOOM_LOAD_RENDERER_READY), tostring(rendererName)))
+            EsoDoom.Print(zo_strformat(GetString(SI_ESODOOM_LOAD_RENDERER_READY), "canvas"))
             EsoDoom.Print(GetString(SI_ESODOOM_LOAD_BLIT_SKIPPED))
             EsoDoom.SetStatusText(GetString(SI_ESODOOM_LOAD_BLIT_SKIPPED))
             self.framebuffer = EsoDoom.framebuffer
@@ -138,9 +162,21 @@ function EsoDoom.CreateGameState()
         self.isRunning = true
         self.isLoading = true
         self.frameCount = 0
+        self.lastStatsFrameCount = 0
         self.frameStartMilliseconds = GetGameTimeMilliseconds()
         self.lastStatsMilliseconds = self.frameStartMilliseconds
         self.lastGarbageCollectMilliseconds = self.frameStartMilliseconds
+        self.lastCpuResumeMilliseconds = self.frameStartMilliseconds
+        self.copyMillisecondsTotal = 0
+        self.blitMillisecondsTotal = 0
+        self.cpuMillisecondsTotal = 0
+        self.cpuWorkMillisecondsTotal = 0
+        self.cpuWaitMillisecondsTotal = 0
+        self.cpuSliceTotal = 0
+        self.sleepSyscallTotal = 0
+        self.sleepSyscallCount = 0
+        EsoDoom.cpuSliceCount = 0
+        EsoDoom.ResetCpuTiming()
         self.loadFunctions = loadFunctions
         self.initFunction = initFunction
         self.useAot = useAot and true or false
@@ -164,6 +200,7 @@ function EsoDoom.CreateGameState()
         EsoDoom.HideWindow()
         EsoDoom.StopMouseCapture()
         EsoDoom.keyboardProbeActive = false
+        EsoDoom.CollectGarbage()
         EsoDoom.Print(GetString(SI_ESODOOM_LOAD_STOPPED))
     end
 

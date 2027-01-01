@@ -26,6 +26,9 @@ BLOCK_PATTERN = re.compile(
 )
 
 
+WRAP_PATTERN = re.compile(r"^(.* = )(.+) % 0x100000000(.*)$")
+
+
 def rewrite_block_body(body: str) -> str:
     body = REGISTER_PATTERN.sub(r"S.R\1", body)
     body = re.sub(r"\bpc\b", "S.pc", body)
@@ -36,7 +39,14 @@ def rewrite_block_body(body: str) -> str:
     body = re.sub(r"\bsync_out\b", "S.sync_out", body)
     body = re.sub(r"\bsync_in\b", "S.sync_in", body)
     body = re.sub(r"\bbootState\b", "S.bootState", body)
-    return body
+    rewritten_lines = []
+    for line in body.splitlines():
+        match = WRAP_PATTERN.match(line)
+        if match:
+            rewritten_lines.append(f"{match.group(1)}BitAnd({match.group(2)}, 0xFFFFFFFF){match.group(3)}")
+        else:
+            rewritten_lines.append(line)
+    return "\n".join(rewritten_lines)
 
 
 def write_runtime(entrypoint_hex: str) -> None:
@@ -168,7 +178,8 @@ def main() -> None:
         "-- Split AOT blocks for ESO Lua source size limits.\n",
         "EsoDoom = EsoDoom or {}\n",
         "EsoDoom.AotBlocks = EsoDoom.AotBlocks or {}\n",
-        "EsoDoom.AotBlockInsnCounts = EsoDoom.AotBlockInsnCounts or {}\n\n",
+        "EsoDoom.AotBlockInsnCounts = EsoDoom.AotBlockInsnCounts or {}\n",
+        "local BitAnd = BitAnd\n\n",
     ]
     chunk_size = sum(len(part) for part in chunk_parts)
 
@@ -181,7 +192,8 @@ def main() -> None:
             "-- Split AOT blocks for ESO Lua source size limits.\n",
             "EsoDoom = EsoDoom or {}\n",
             "EsoDoom.AotBlocks = EsoDoom.AotBlocks or {}\n",
-            "EsoDoom.AotBlockInsnCounts = EsoDoom.AotBlockInsnCounts or {}\n\n",
+            "EsoDoom.AotBlockInsnCounts = EsoDoom.AotBlockInsnCounts or {}\n",
+            "local BitAnd = BitAnd\n\n",
         ]
         chunk_size = sum(len(part) for part in chunk_parts)
 

@@ -3,10 +3,36 @@
 -- @param CPU The CPU object to resume.
 function RVEMU_Resume(CPU)
     --EsoDoom.Print("resume", CPU.counter)
-    if CPU.is_stopped ~= 1 then
+    if CPU.is_stopped == 1 then
+        return
+    end
+    EsoDoom.EndCpuWait()
+    CPU.hostRunActive = true
+    while CPU.is_stopped ~= 1 do
+        CPU.pendingImmediateResume = false
         CPU.is_running = 1
         CPU:Run()
+        if not CPU.pendingImmediateResume then
+            break
+        end
     end
+    CPU.hostRunActive = false
+end
+
+function EsoDoom.ResumeCpuSoon(cpu, delayMilliseconds)
+    delayMilliseconds = delayMilliseconds or 0
+    if delayMilliseconds <= 0 and cpu.hostRunActive then
+        cpu.pendingImmediateResume = true
+        return
+    end
+    if delayMilliseconds <= 0 and not cpu.hostRunActive then
+        RVEMU_Resume(cpu)
+        return
+    end
+    EsoDoom.BeginCpuWait()
+    zo_callLater(function()
+        RVEMU_Resume(cpu)
+    end, delayMilliseconds)
 end
 
 -- Initializes and returns a RISC-V core object.

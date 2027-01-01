@@ -14,37 +14,32 @@ local function MeasureMilliseconds(callback)
     return GetGameTimeMilliseconds() - startMilliseconds
 end
 
-function EsoDoom.RunRendererBench(rendererName)
+function EsoDoom.RunRendererBench()
     EsoDoom.ShowWindow()
-    if rendererName == "texture" or rendererName == "composite" then
-        EsoDoom.Print("Texture and composite backends create 64000 surfaces and stall the client. Using canvas.")
-        rendererName = "canvas"
-    end
-    if EsoDoom.rendererName ~= nil and EsoDoom.rendererName ~= rendererName then
-        EsoDoom.Print("Renderer already created as " .. EsoDoom.rendererName .. ". Reload UI to bench a different backend.")
-        rendererName = EsoDoom.rendererName
-    end
 
     local createMilliseconds = MeasureMilliseconds(function()
-        EsoDoom.CreateRenderer(rendererName)
+        EsoDoom.CreateRenderer()
     end)
 
     FillTestFramebuffer()
     local fullBlitMilliseconds = MeasureMilliseconds(function()
         EsoDoom.RenderFramebuffer(true)
     end)
+    local fullDirtySpanCount = EsoDoom.lastCanvasDirtySpanCount or 0
 
     EsoDoom.framebuffer[0] = (EsoDoom.framebuffer[0] + 1) % 256
     local dirtyBlitMilliseconds = MeasureMilliseconds(function()
         EsoDoom.RenderFramebuffer(false)
     end)
+    local dirtySpanCount = EsoDoom.lastCanvasDirtySpanCount or 0
 
     EsoDoom.Print(string.format(
-        "bench renderer=%s createMs=%d fullBlitMs=%d dirtyBlitMs=%d frameDeltaMs=%d",
-        tostring(EsoDoom.rendererName),
+        "bench renderer=canvas createMs=%d fullBlitMs=%d dirtyBlitMs=%d fullDirtySpans=%d dirtySpans=%d frameDeltaMs=%d",
         createMilliseconds,
         fullBlitMilliseconds,
         dirtyBlitMilliseconds,
+        fullDirtySpanCount,
+        dirtySpanCount,
         GetFrameDeltaTimeMilliseconds()
     ))
 end

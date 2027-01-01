@@ -19,6 +19,10 @@ for paletteIndex = 0, 255 do
     paletteBlueFloat[paletteIndex] = paletteEntry.blue / 255
 end
 
+EsoDoom.paletteRedFloat = paletteRedFloat
+EsoDoom.paletteGreenFloat = paletteGreenFloat
+EsoDoom.paletteBlueFloat = paletteBlueFloat
+
 function EsoDoom.GetPaletteColor(paletteIndex)
     local resolvedIndex = paletteIndex or 0
     if paletteRed[resolvedIndex] == nil then
