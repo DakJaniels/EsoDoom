@@ -1,4 +1,4 @@
--- ESOLua check for visible-cursor Doom mouse look.
+-- ESOLua check for visible-cursor Doom mouse sampling and fire buttons.
 
 EsoDoom = EsoDoom or {}
 

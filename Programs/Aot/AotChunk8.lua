@@ -4,6 +4,2379 @@ EsoDoom.AotBlocks = EsoDoom.AotBlocks or {}
 EsoDoom.AotBlockInsnCounts = EsoDoom.AotBlockInsnCounts or {}
 local BitAnd = BitAnd
 
+EsoDoom.AotBlocks[0x2d134] = function(S)
+        -- 0x0002d134 LW
+        S.R12 = S.mem[(S.R15 + (8))] or 0
+        -- 0x0002d138 LW
+        S.R13 = S.mem[(S.R15 + (20))] or 0
+        -- 0x0002d13c SW
+        S.mem[(S.R8 + (268))] = S.R15
+        -- 0x0002d140 SW
+        S.mem[(S.R8 + (272))] = S.R12
+        -- 0x0002d144 SLLI
+        S.R16 = BitAnd((S.R13 * 65536), 0xFFFFFFFF)
+        -- 0x0002d148 BEQ
+        if S.R13 == S.R0 then S.pc = 0x2d15c else S.pc = 0x2d14c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d134] = 6
+
+EsoDoom.AotBlocks[0x2d14c] = function(S)
+        -- 0x0002d14c LW
+        S.R13 = S.mem[(S.R15 + (24))] or 0
+        -- 0x0002d150 SW
+        S.mem[(S.R8 + (276))] = S.R16
+        -- 0x0002d154 SLLI
+        S.R13 = BitAnd((S.R13 * 65536), 0xFFFFFFFF)
+        -- 0x0002d158 SW
+        S.mem[(S.R8 + (280))] = S.R13
+        -- 0x0002d15c LW
+        S.R14 = S.mem[(S.R14 + (12))] or 0
+        -- 0x0002d160 BEQ
+        if S.R14 == S.R0 then S.pc = 0x2d174 else S.pc = 0x2d164 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d14c] = 6
+
+EsoDoom.AotBlocks[0x2d15c] = function(S)
+        -- 0x0002d15c LW
+        S.R14 = S.mem[(S.R14 + (12))] or 0
+        -- 0x0002d160 BEQ
+        if S.R14 == S.R0 then S.pc = 0x2d174 else S.pc = 0x2d164 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d15c] = 2
+
+EsoDoom.AotBlocks[0x2d164] = function(S)
+        -- 0x0002d164 JALR
+        do local t = S.R14 + (0); S.R1 = 0x2d168; S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d164] = 1
+
+EsoDoom.AotBlocks[0x2d174] = function(S)
+        -- 0x0002d174 LW
+        S.R13 = S.mem[(S.R15 + (16))] or 0
+        -- 0x0002d178 BNE
+        if S.R12 ~= S.R0 then S.pc = 0x2d1a0 else S.pc = 0x2d17c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d174] = 2
+
+EsoDoom.AotBlocks[0x2d17c] = function(S)
+        -- 0x0002d17c SLLI
+        S.R14 = BitAnd((S.R13 * 8), 0xFFFFFFFF)
+        -- 0x0002d180 SUB
+        S.R15 = BitAnd((S.R14 - S.R13), 0xFFFFFFFF)
+        -- 0x0002d184 SLLI
+        S.R15 = BitAnd((S.R15 * 4), 0xFFFFFFFF)
+        -- 0x0002d188 ADD
+        S.R15 = BitAnd((S.R18 + S.R15), 0xFFFFFFFF)
+        -- 0x0002d18c ADDI
+        S.R11 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
+        -- 0x0002d190 ADDI
+        S.R10 = BitAnd((S.R8 + (0)), 0xFFFFFFFF)
+        -- 0x0002d194 ADDI
+        S.R14 = BitAnd((S.R15 + (0)), 0xFFFFFFFF)
+        -- 0x0002d198 BNE
+        if S.R13 ~= S.R0 then S.pc = 0x2d134 else S.pc = 0x2d19c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d17c] = 8
+
+EsoDoom.AotBlocks[0x2d19c] = function(S)
+        -- 0x0002d19c SW
+        S.mem[(S.R8 + (268))] = S.R0
+        -- 0x0002d1a0 LW
+        S.R9 = S.mem[(S.R8 + (0))] or 0
+        -- 0x0002d1a4 LUI
+        S.R12 = 0x4000000
+        -- 0x0002d1a8 LW
+        S.R15 = S.mem[(S.R9 + (32))] or 0
+        -- 0x0002d1ac ADDI
+        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
+        -- 0x0002d1b0 ADDI
+        S.R11 = BitAnd((S.R15 + (0)), 0xFFFFFFFF)
+        -- 0x0002d1b4 ADDI
+        S.R19 = BitAnd((S.R15 + (0)), 0xFFFFFFFF)
+        -- 0x0002d1b8 JAL
+        S.R1 = 0x2d1bc
+        S.pc = 0x282e4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d19c] = 8
+
+EsoDoom.AotBlocks[0x2d1a0] = function(S)
+        -- 0x0002d1a0 LW
+        S.R9 = S.mem[(S.R8 + (0))] or 0
+        -- 0x0002d1a4 LUI
+        S.R12 = 0x4000000
+        -- 0x0002d1a8 LW
+        S.R15 = S.mem[(S.R9 + (32))] or 0
+        -- 0x0002d1ac ADDI
+        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
+        -- 0x0002d1b0 ADDI
+        S.R11 = BitAnd((S.R15 + (0)), 0xFFFFFFFF)
+        -- 0x0002d1b4 ADDI
+        S.R19 = BitAnd((S.R15 + (0)), 0xFFFFFFFF)
+        -- 0x0002d1b8 JAL
+        S.R1 = 0x2d1bc
+        S.pc = 0x282e4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d1a0] = 7
+
+EsoDoom.AotBlocks[0x2d1bc] = function(S)
+        -- 0x0002d1bc LW
+        S.R14 = S.mem[(S.R3 + (-396))] or 0
+        -- 0x0002d1c0 SW
+        S.mem[(S.R3 + (-292))] = S.R10
+        -- 0x0002d1c4 BEQ
+        if S.R14 == S.R0 then S.pc = 0x2d25c else S.pc = 0x2d1c8 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d1bc] = 3
+
+EsoDoom.AotBlocks[0x2d1c8] = function(S)
+        -- 0x0002d1c8 LW
+        S.R9 = S.mem[(S.R8 + (0))] or 0
+        -- 0x0002d1cc LW
+        S.R8 = S.mem[(S.R8 + (208))] or 0
+        -- 0x0002d1d0 JAL
+        S.R1 = 0x2d1d4
+        S.pc = 0x1f608
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d1c8] = 3
+
+EsoDoom.AotBlocks[0x2d1d4] = function(S)
+        -- 0x0002d1d4 LUI
+        S.R15 = 0x55555000
+        -- 0x0002d1d8 ADDI
+        S.R15 = BitAnd((S.R15 + (1366)), 0xFFFFFFFF)
+        -- 0x0002d1dc MULH
+        do local a = S.R10; local b = S.R15
+          if a >= 0x80000000 then a = a - 0x100000000 end
+          if b >= 0x80000000 then b = b - 0x100000000 end
+          local p = a * b
+          if p < 0 then p = p + 1 end
+          S.R15 = math.floor(p / 0x100000000) end
+        -- 0x0002d1e0 SRAI
+        S.R14 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R10, 31), 0xFFFFFFFF)
+        -- 0x0002d1e4 LW
+        S.R11 = S.mem[(S.R9 + (32))] or 0
+        -- 0x0002d1e8 SUB
+        S.R15 = BitAnd((S.R15 - S.R14), 0xFFFFFFFF)
+        -- 0x0002d1ec SLLI
+        S.R14 = BitAnd((S.R15 * 2), 0xFFFFFFFF)
+        -- 0x0002d1f0 ADD
+        S.R15 = BitAnd((S.R14 + S.R15), 0xFFFFFFFF)
+        -- 0x0002d1f4 SUB
+        S.R10 = BitAnd((S.R10 - S.R15), 0xFFFFFFFF)
+        -- 0x0002d1f8 ADDI
+        S.R10 = BitAnd((S.R10 + (1)), 0xFFFFFFFF)
+        -- 0x0002d1fc SLLI
+        S.R14 = BitAnd((S.R10 * 4), 0xFFFFFFFF)
+        -- 0x0002d200 ADD
+        S.R14 = BitAnd((S.R14 + S.R10), 0xFFFFFFFF)
+        -- 0x0002d204 BNE
+        if S.R8 ~= S.R0 then S.pc = 0x2d230 else S.pc = 0x2d208 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d1d4] = 13
+
+EsoDoom.AotBlocks[0x2d208] = function(S)
+        -- 0x0002d208 LW
+        S.R8 = S.mem[(S.R2 + (40))] or 0
+        -- 0x0002d20c LW
+        S.R13 = S.mem[(S.R3 + (-292))] or 0
+        -- 0x0002d210 LW
+        S.R19 = S.mem[(S.R2 + (28))] or 0
+        -- 0x0002d214 LW
+        S.R18 = S.mem[(S.R2 + (32))] or 0
+        -- 0x0002d218 LW
+        S.R1 = S.mem[(S.R2 + (44))] or 0
+        -- 0x0002d21c ADDI
+        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
+        -- 0x0002d220 LW
+        S.R9 = S.mem[(S.R2 + (36))] or 0
+        -- 0x0002d224 LUI
+        S.R12 = 0x8000000
+        -- 0x0002d228 ADDI
+        S.R2 = BitAnd((S.R2 + (48)), 0xFFFFFFFF)
+        -- 0x0002d22c JAL
+        S.pc = 0x283c4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d208] = 10
+
+EsoDoom.AotBlocks[0x2d230] = function(S)
+        -- 0x0002d230 SW
+        S.mem[(S.R2 + (12))] = S.R11
+        -- 0x0002d234 SW
+        S.mem[(S.R2 + (8))] = S.R14
+        -- 0x0002d238 JAL
+        S.R1 = 0x2d23c
+        S.pc = 0x1f608
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d230] = 3
+
+EsoDoom.AotBlocks[0x2d23c] = function(S)
+        -- 0x0002d23c ADDI
+        S.R8 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
+        -- 0x0002d240 JAL
+        S.R1 = 0x2d244
+        S.pc = 0x1f608
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d23c] = 2
+
+EsoDoom.AotBlocks[0x2d244] = function(S)
+        -- 0x0002d244 LW
+        S.R11 = S.mem[(S.R2 + (12))] or 0
+        -- 0x0002d248 SUB
+        S.R8 = BitAnd((S.R8 - S.R10), 0xFFFFFFFF)
+        -- 0x0002d24c SLLI
+        S.R8 = BitAnd((S.R8 * 262144), 0xFFFFFFFF)
+        -- 0x0002d250 LW
+        S.R14 = S.mem[(S.R2 + (8))] or 0
+        -- 0x0002d254 ADD
+        S.R11 = BitAnd((S.R11 + S.R8), 0xFFFFFFFF)
+        -- 0x0002d258 JAL
+        S.pc = 0x2d208
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d244] = 6
+
+EsoDoom.AotBlocks[0x2d25c] = function(S)
+        -- 0x0002d25c LUI
+        S.R12 = 0x4000000
+        -- 0x0002d260 ADD
+        S.R11 = BitAnd((S.R19 + S.R12), 0xFFFFFFFF)
+        -- 0x0002d264 ADDI
+        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
+        -- 0x0002d268 JAL
+        S.R1 = 0x2d26c
+        S.pc = 0x282e4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d25c] = 4
+
+EsoDoom.AotBlocks[0x2d26c] = function(S)
+        -- 0x0002d26c LW
+        S.R15 = S.mem[(S.R3 + (-396))] or 0
+        -- 0x0002d270 SW
+        S.mem[(S.R3 + (-292))] = S.R10
+        -- 0x0002d274 LUI
+        S.R12 = 0x4000000
+        -- 0x0002d278 BNE
+        if S.R15 ~= S.R0 then S.pc = 0x2d1c8 else S.pc = 0x2d27c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d26c] = 4
+
+EsoDoom.AotBlocks[0x2d27c] = function(S)
+        -- 0x0002d27c SUB
+        S.R11 = BitAnd((S.R19 - S.R12), 0xFFFFFFFF)
+        -- 0x0002d280 ADDI
+        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
+        -- 0x0002d284 JAL
+        S.R1 = 0x2d288
+        S.pc = 0x282e4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d27c] = 3
+
+EsoDoom.AotBlocks[0x2d288] = function(S)
+        -- 0x0002d288 SW
+        S.mem[(S.R3 + (-292))] = S.R10
+        -- 0x0002d28c JAL
+        S.pc = 0x2d1c8
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d288] = 2
+
+EsoDoom.AotBlocks[0x2d290] = function(S)
+        -- 0x0002d290 SW
+        S.mem[(S.R10 + (240))] = S.R0
+        -- 0x0002d294 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d290] = 2
+
+EsoDoom.AotBlocks[0x2d298] = function(S)
+        -- 0x0002d298 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d29c SW
+        S.mem[(S.R10 + (240))] = S.R15
+        -- 0x0002d2a0 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d298] = 3
+
+EsoDoom.AotBlocks[0x2d2a4] = function(S)
+        -- 0x0002d2a4 ADDI
+        S.R15 = BitAnd((S.R0 + (2)), 0xFFFFFFFF)
+        -- 0x0002d2a8 SW
+        S.mem[(S.R10 + (240))] = S.R15
+        -- 0x0002d2ac JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d2a4] = 3
+
+EsoDoom.AotBlocks[0x2d2b0] = function(S)
+        -- 0x0002d2b0 ADDI
+        S.R2 = BitAnd((S.R2 + (-48)), 0xFFFFFFFF)
+        -- 0x0002d2b4 SW
+        S.mem[(S.R2 + (20))] = S.R21
+        -- 0x0002d2b8 SW
+        S.mem[(S.R2 + (16))] = S.R22
+        -- 0x0002d2bc LUI
+        S.R21 = 0x40000000
+        -- 0x0002d2c0 LUI
+        S.R22 = 0x199a000
+        -- 0x0002d2c4 SW
+        S.mem[(S.R2 + (32))] = S.R18
+        -- 0x0002d2c8 SW
+        S.mem[(S.R2 + (28))] = S.R19
+        -- 0x0002d2cc SW
+        S.mem[(S.R2 + (24))] = S.R20
+        -- 0x0002d2d0 SW
+        S.mem[(S.R2 + (12))] = S.R23
+        -- 0x0002d2d4 SW
+        S.mem[(S.R2 + (44))] = S.R1
+        -- 0x0002d2d8 SW
+        S.mem[(S.R2 + (40))] = S.R8
+        -- 0x0002d2dc SW
+        S.mem[(S.R2 + (36))] = S.R9
+        -- 0x0002d2e0 ADDI
+        S.R19 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
+        -- 0x0002d2e4 ADDI
+        S.R22 = BitAnd((S.R22 + (-1639)), 0xFFFFFFFF)
+        -- 0x0002d2e8 ADDI
+        S.R21 = BitAnd((S.R21 + (-24)), 0xFFFFFFFF)
+        -- 0x0002d2ec ADDI
+        S.R18 = BitAnd((S.R0 + (0)), 0xFFFFFFFF)
+        -- 0x0002d2f0 LUI
+        S.R23 = 0xe0000000
+        -- 0x0002d2f4 JAL
+        S.pc = 0x2d300
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d2b0] = 18
+
+EsoDoom.AotBlocks[0x2d2f8] = function(S)
+        -- 0x0002d2f8 ADD
+        S.R18 = BitAnd((S.R18 + S.R22), 0xFFFFFFFF)
+        -- 0x0002d2fc BEQ
+        if S.R18 == S.R21 then S.pc = 0x2d37c else S.pc = 0x2d300 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d2f8] = 2
+
+EsoDoom.AotBlocks[0x2d300] = function(S)
+        -- 0x0002d300 LW
+        S.R11 = S.mem[(S.R19 + (32))] or 0
+        -- 0x0002d304 LW
+        S.R10 = S.mem[(S.R19 + (120))] or 0
+        -- 0x0002d308 LUI
+        S.R12 = 0x4000000
+        -- 0x0002d30c ADD
+        S.R11 = BitAnd((S.R11 + S.R23), 0xFFFFFFFF)
+        -- 0x0002d310 ADD
+        S.R11 = BitAnd((S.R11 + S.R18), 0xFFFFFFFF)
+        -- 0x0002d314 JAL
+        S.R1 = 0x2d318
+        S.pc = 0x282e4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d300] = 6
+
+EsoDoom.AotBlocks[0x2d318] = function(S)
+        -- 0x0002d318 LW
+        S.R15 = S.mem[(S.R3 + (-396))] or 0
+        -- 0x0002d31c BEQ
+        if S.R15 == S.R0 then S.pc = 0x2d2f8 else S.pc = 0x2d320 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d318] = 2
+
+EsoDoom.AotBlocks[0x2d320] = function(S)
+        -- 0x0002d320 LW
+        S.R14 = S.mem[(S.R15 + (68))] or 0
+        -- 0x0002d324 LW
+        S.R12 = S.mem[(S.R15 + (20))] or 0
+        -- 0x0002d328 LW
+        S.R11 = S.mem[(S.R15 + (16))] or 0
+        -- 0x0002d32c LW
+        S.R10 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d330 SRAI
+        S.R14 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R14, 2), 0xFFFFFFFF)
+        -- 0x0002d334 ADD
+        S.R12 = BitAnd((S.R14 + S.R12), 0xFFFFFFFF)
+        -- 0x0002d338 ADDI
+        S.R13 = BitAnd((S.R0 + (42)), 0xFFFFFFFF)
+        -- 0x0002d33c JAL
+        S.R1 = 0x2d340
+        S.pc = 0x29a38
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d320] = 8
+
+EsoDoom.AotBlocks[0x2d340] = function(S)
+        -- 0x0002d340 ADDI
+        S.R8 = BitAnd((S.R0 + (15)), 0xFFFFFFFF)
+        -- 0x0002d344 ADDI
+        S.R9 = BitAnd((S.R0 + (0)), 0xFFFFFFFF)
+        -- 0x0002d348 JAL
+        S.R1 = 0x2d34c
+        S.pc = 0x1f608
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d340] = 3
+
+EsoDoom.AotBlocks[0x2d348] = function(S)
+        -- 0x0002d348 JAL
+        S.R1 = 0x2d34c
+        S.pc = 0x1f608
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d348] = 1
+
+EsoDoom.AotBlocks[0x2d34c] = function(S)
+        -- 0x0002d34c ANDI
+        S.R10 = EsoDoom.BitAnd(S.R10, 0x7)
+        -- 0x0002d350 ADDI
+        S.R10 = BitAnd((S.R10 + (1)), 0xFFFFFFFF)
+        -- 0x0002d354 ADDI
+        S.R8 = BitAnd((S.R8 + (-1)), 0xFFFFFFFF)
+        -- 0x0002d358 ADD
+        S.R9 = BitAnd((S.R9 + S.R10), 0xFFFFFFFF)
+        -- 0x0002d35c BNE
+        if S.R8 ~= S.R0 then S.pc = 0x2d348 else S.pc = 0x2d360 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d34c] = 5
+
+EsoDoom.AotBlocks[0x2d360] = function(S)
+        -- 0x0002d360 LW
+        S.R12 = S.mem[(S.R19 + (120))] or 0
+        -- 0x0002d364 LW
+        S.R10 = S.mem[(S.R3 + (-396))] or 0
+        -- 0x0002d368 ADDI
+        S.R13 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
+        -- 0x0002d36c ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d370 ADD
+        S.R18 = BitAnd((S.R18 + S.R22), 0xFFFFFFFF)
+        -- 0x0002d374 JAL
+        S.R1 = 0x2d378
+        S.pc = 0x260b0
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d360] = 6
+
+EsoDoom.AotBlocks[0x2d378] = function(S)
+        -- 0x0002d378 BNE
+        if S.R18 ~= S.R21 then S.pc = 0x2d300 else S.pc = 0x2d37c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d378] = 1
+
+EsoDoom.AotBlocks[0x2d37c] = function(S)
+        -- 0x0002d37c LW
+        S.R1 = S.mem[(S.R2 + (44))] or 0
+        -- 0x0002d380 LW
+        S.R8 = S.mem[(S.R2 + (40))] or 0
+        -- 0x0002d384 LW
+        S.R9 = S.mem[(S.R2 + (36))] or 0
+        -- 0x0002d388 LW
+        S.R18 = S.mem[(S.R2 + (32))] or 0
+        -- 0x0002d38c LW
+        S.R19 = S.mem[(S.R2 + (28))] or 0
+        -- 0x0002d390 LW
+        S.R20 = S.mem[(S.R2 + (24))] or 0
+        -- 0x0002d394 LW
+        S.R21 = S.mem[(S.R2 + (20))] or 0
+        -- 0x0002d398 LW
+        S.R22 = S.mem[(S.R2 + (16))] or 0
+        -- 0x0002d39c LW
+        S.R23 = S.mem[(S.R2 + (12))] or 0
+        -- 0x0002d3a0 ADDI
+        S.R2 = BitAnd((S.R2 + (48)), 0xFFFFFFFF)
+        -- 0x0002d3a4 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d37c] = 11
+
+EsoDoom.AotBlocks[0x2d3a8] = function(S)
+        -- 0x0002d3a8 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d3a8] = 1
+
+EsoDoom.AotBlocks[0x2d3ac] = function(S)
+        -- 0x0002d3ac LW
+        S.R13 = S.mem[(S.R10 + (120))] or 0
+        -- 0x0002d3b0 LUI
+        S.R15 = 0x484000
+        -- 0x0002d3b4 ADDI
+        S.R2 = BitAnd((S.R2 + (-16)), 0xFFFFFFFF)
+        -- 0x0002d3b8 SLLI
+        S.R14 = BitAnd((S.R13 * 2), 0xFFFFFFFF)
+        -- 0x0002d3bc ADD
+        S.R14 = BitAnd((S.R14 + S.R13), 0xFFFFFFFF)
+        -- 0x0002d3c0 SLLI
+        S.R14 = BitAnd((S.R14 * 8), 0xFFFFFFFF)
+        -- 0x0002d3c4 ADDI
+        S.R15 = BitAnd((S.R15 + (588)), 0xFFFFFFFF)
+        -- 0x0002d3c8 SW
+        S.mem[(S.R2 + (8))] = S.R8
+        -- 0x0002d3cc SW
+        S.mem[(S.R2 + (0))] = S.R18
+        -- 0x0002d3d0 SW
+        S.mem[(S.R2 + (12))] = S.R1
+        -- 0x0002d3d4 ADD
+        S.R15 = BitAnd((S.R15 + S.R14), 0xFFFFFFFF)
+        -- 0x0002d3d8 ADDI
+        S.R12 = BitAnd((S.R0 + (10)), 0xFFFFFFFF)
+        -- 0x0002d3dc LUI
+        S.R14 = 0x800000
+        -- 0x0002d3e0 LUI
+        S.R18 = 0x488000
+        -- 0x0002d3e4 LW
+        S.R13 = S.mem[(S.R15 + (4))] or 0
+        -- 0x0002d3e8 ADDI
+        S.R8 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
+        -- 0x0002d3ec SW
+        S.mem[(S.R10 + (268))] = S.R0
+        -- 0x0002d3f0 SW
+        S.mem[(S.R10 + (124))] = S.R12
+        -- 0x0002d3f4 SW
+        S.mem[(S.R10 + (264))] = S.R14
+        -- 0x0002d3f8 ADDI
+        S.R18 = BitAnd((S.R18 + (-1456)), 0xFFFFFFFF)
+        -- 0x0002d3fc JAL
+        S.pc = 0x2d448
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d3ac] = 21
+
+EsoDoom.AotBlocks[0x2d400] = function(S)
+        -- 0x0002d400 LW
+        S.R12 = S.mem[(S.R15 + (8))] or 0
+        -- 0x0002d404 LW
+        S.R13 = S.mem[(S.R15 + (20))] or 0
+        -- 0x0002d408 SW
+        S.mem[(S.R8 + (252))] = S.R15
+        -- 0x0002d40c SW
+        S.mem[(S.R8 + (256))] = S.R12
+        -- 0x0002d410 SLLI
+        S.R16 = BitAnd((S.R13 * 65536), 0xFFFFFFFF)
+        -- 0x0002d414 BEQ
+        if S.R13 == S.R0 then S.pc = 0x2d428 else S.pc = 0x2d418 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d400] = 6
+
+EsoDoom.AotBlocks[0x2d418] = function(S)
+        -- 0x0002d418 LW
+        S.R13 = S.mem[(S.R15 + (24))] or 0
+        -- 0x0002d41c SW
+        S.mem[(S.R8 + (260))] = S.R16
+        -- 0x0002d420 SLLI
+        S.R13 = BitAnd((S.R13 * 65536), 0xFFFFFFFF)
+        -- 0x0002d424 SW
+        S.mem[(S.R8 + (264))] = S.R13
+        -- 0x0002d428 LW
+        S.R14 = S.mem[(S.R14 + (12))] or 0
+        -- 0x0002d42c BEQ
+        if S.R14 == S.R0 then S.pc = 0x2d440 else S.pc = 0x2d430 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d418] = 6
+
+EsoDoom.AotBlocks[0x2d428] = function(S)
+        -- 0x0002d428 LW
+        S.R14 = S.mem[(S.R14 + (12))] or 0
+        -- 0x0002d42c BEQ
+        if S.R14 == S.R0 then S.pc = 0x2d440 else S.pc = 0x2d430 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d428] = 2
+
+EsoDoom.AotBlocks[0x2d430] = function(S)
+        -- 0x0002d430 JALR
+        do local t = S.R14 + (0); S.R1 = 0x2d434; S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d430] = 1
+
+EsoDoom.AotBlocks[0x2d440] = function(S)
+        -- 0x0002d440 LW
+        S.R13 = S.mem[(S.R15 + (16))] or 0
+        -- 0x0002d444 BNE
+        if S.R12 ~= S.R0 then S.pc = 0x2d46c else S.pc = 0x2d448 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d440] = 2
+
+EsoDoom.AotBlocks[0x2d448] = function(S)
+        -- 0x0002d448 SLLI
+        S.R14 = BitAnd((S.R13 * 8), 0xFFFFFFFF)
+        -- 0x0002d44c SUB
+        S.R15 = BitAnd((S.R14 - S.R13), 0xFFFFFFFF)
+        -- 0x0002d450 SLLI
+        S.R15 = BitAnd((S.R15 * 4), 0xFFFFFFFF)
+        -- 0x0002d454 ADD
+        S.R15 = BitAnd((S.R18 + S.R15), 0xFFFFFFFF)
+        -- 0x0002d458 ADDI
+        S.R11 = BitAnd((S.R8 + (252)), 0xFFFFFFFF)
+        -- 0x0002d45c ADDI
+        S.R10 = BitAnd((S.R8 + (0)), 0xFFFFFFFF)
+        -- 0x0002d460 ADDI
+        S.R14 = BitAnd((S.R15 + (0)), 0xFFFFFFFF)
+        -- 0x0002d464 BNE
+        if S.R13 ~= S.R0 then S.pc = 0x2d400 else S.pc = 0x2d468 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d448] = 8
+
+EsoDoom.AotBlocks[0x2d468] = function(S)
+        -- 0x0002d468 SW
+        S.mem[(S.R8 + (252))] = S.R0
+        -- 0x0002d46c LW
+        S.R1 = S.mem[(S.R2 + (12))] or 0
+        -- 0x0002d470 LW
+        S.R8 = S.mem[(S.R2 + (8))] or 0
+        -- 0x0002d474 LW
+        S.R18 = S.mem[(S.R2 + (0))] or 0
+        -- 0x0002d478 ADDI
+        S.R2 = BitAnd((S.R2 + (16)), 0xFFFFFFFF)
+        -- 0x0002d47c JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d468] = 6
+
+EsoDoom.AotBlocks[0x2d46c] = function(S)
+        -- 0x0002d46c LW
+        S.R1 = S.mem[(S.R2 + (12))] or 0
+        -- 0x0002d470 LW
+        S.R8 = S.mem[(S.R2 + (8))] or 0
+        -- 0x0002d474 LW
+        S.R18 = S.mem[(S.R2 + (0))] or 0
+        -- 0x0002d478 ADDI
+        S.R2 = BitAnd((S.R2 + (16)), 0xFFFFFFFF)
+        -- 0x0002d47c JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d46c] = 5
+
+EsoDoom.AotBlocks[0x2d480] = function(S)
+        -- 0x0002d480 LW
+        S.R13 = S.mem[(S.R10 + (252))] or 0
+        -- 0x0002d484 ADDI
+        S.R2 = BitAnd((S.R2 + (-32)), 0xFFFFFFFF)
+        -- 0x0002d488 SW
+        S.mem[(S.R2 + (28))] = S.R1
+        -- 0x0002d48c ADDI
+        S.R15 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
+        -- 0x0002d490 BEQ
+        if S.R13 == S.R0 then S.pc = 0x2d4ac else S.pc = 0x2d494 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d480] = 5
+
+EsoDoom.AotBlocks[0x2d494] = function(S)
+        -- 0x0002d494 LW
+        S.R14 = S.mem[(S.R10 + (256))] or 0
+        -- 0x0002d498 ADDI
+        S.R12 = BitAnd((S.R0 + (-1)), 0xFFFFFFFF)
+        -- 0x0002d49c BEQ
+        if S.R14 == S.R12 then S.pc = 0x2d4ac else S.pc = 0x2d4a0 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d494] = 3
+
+EsoDoom.AotBlocks[0x2d4a0] = function(S)
+        -- 0x0002d4a0 ADD
+        S.R14 = BitAnd((S.R14 + S.R12), 0xFFFFFFFF)
+        -- 0x0002d4a4 SW
+        S.mem[(S.R10 + (256))] = S.R14
+        -- 0x0002d4a8 BEQ
+        if S.R14 == S.R0 then S.pc = 0x2d4e8 else S.pc = 0x2d4ac end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d4a0] = 3
+
+EsoDoom.AotBlocks[0x2d4ac] = function(S)
+        -- 0x0002d4ac LW
+        S.R13 = S.mem[(S.R15 + (268))] or 0
+        -- 0x0002d4b0 BEQ
+        if S.R13 == S.R0 then S.pc = 0x2d4cc else S.pc = 0x2d4b4 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d4ac] = 2
+
+EsoDoom.AotBlocks[0x2d4b4] = function(S)
+        -- 0x0002d4b4 LW
+        S.R14 = S.mem[(S.R15 + (272))] or 0
+        -- 0x0002d4b8 ADDI
+        S.R12 = BitAnd((S.R0 + (-1)), 0xFFFFFFFF)
+        -- 0x0002d4bc BEQ
+        if S.R14 == S.R12 then S.pc = 0x2d4cc else S.pc = 0x2d4c0 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d4b4] = 3
+
+EsoDoom.AotBlocks[0x2d4c0] = function(S)
+        -- 0x0002d4c0 ADD
+        S.R14 = BitAnd((S.R14 + S.R12), 0xFFFFFFFF)
+        -- 0x0002d4c4 SW
+        S.mem[(S.R15 + (272))] = S.R14
+        -- 0x0002d4c8 BEQ
+        if S.R14 == S.R0 then S.pc = 0x2d500 else S.pc = 0x2d4cc end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d4c0] = 3
+
+EsoDoom.AotBlocks[0x2d4cc] = function(S)
+        -- 0x0002d4cc LW
+        S.R13 = S.mem[(S.R15 + (264))] or 0
+        -- 0x0002d4d0 LW
+        S.R14 = S.mem[(S.R15 + (260))] or 0
+        -- 0x0002d4d4 LW
+        S.R1 = S.mem[(S.R2 + (28))] or 0
+        -- 0x0002d4d8 SW
+        S.mem[(S.R15 + (280))] = S.R13
+        -- 0x0002d4dc SW
+        S.mem[(S.R15 + (276))] = S.R14
+        -- 0x0002d4e0 ADDI
+        S.R2 = BitAnd((S.R2 + (32)), 0xFFFFFFFF)
+        -- 0x0002d4e4 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d4cc] = 7
+
+EsoDoom.AotBlocks[0x2d4e8] = function(S)
+        -- 0x0002d4e8 LW
+        S.R12 = S.mem[(S.R13 + (16))] or 0
+        -- 0x0002d4ec ADDI
+        S.R11 = BitAnd((S.R0 + (0)), 0xFFFFFFFF)
+        -- 0x0002d4f0 SW
+        S.mem[(S.R2 + (12))] = S.R10
+        -- 0x0002d4f4 JAL
+        S.R1 = 0x2d4f8
+        S.pc = 0x2bcb8
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d4e8] = 4
+
+EsoDoom.AotBlocks[0x2d4f8] = function(S)
+        -- 0x0002d4f8 LW
+        S.R15 = S.mem[(S.R2 + (12))] or 0
+        -- 0x0002d4fc JAL
+        S.pc = 0x2d4ac
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d4f8] = 2
+
+EsoDoom.AotBlocks[0x2d500] = function(S)
+        -- 0x0002d500 LW
+        S.R12 = S.mem[(S.R13 + (16))] or 0
+        -- 0x0002d504 ADDI
+        S.R10 = BitAnd((S.R15 + (0)), 0xFFFFFFFF)
+        -- 0x0002d508 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d50c SW
+        S.mem[(S.R2 + (12))] = S.R15
+        -- 0x0002d510 JAL
+        S.R1 = 0x2d514
+        S.pc = 0x2bcb8
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d500] = 5
+
+EsoDoom.AotBlocks[0x2d514] = function(S)
+        -- 0x0002d514 LW
+        S.R15 = S.mem[(S.R2 + (12))] or 0
+        -- 0x0002d518 LW
+        S.R1 = S.mem[(S.R2 + (28))] or 0
+        -- 0x0002d51c LW
+        S.R13 = S.mem[(S.R15 + (264))] or 0
+        -- 0x0002d520 LW
+        S.R14 = S.mem[(S.R15 + (260))] or 0
+        -- 0x0002d524 SW
+        S.mem[(S.R15 + (280))] = S.R13
+        -- 0x0002d528 SW
+        S.mem[(S.R15 + (276))] = S.R14
+        -- 0x0002d52c ADDI
+        S.R2 = BitAnd((S.R2 + (32)), 0xFFFFFFFF)
+        -- 0x0002d530 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d514] = 8
+
+EsoDoom.AotBlocks[0x2d534] = function(S)
+        -- 0x0002d534 ADDI
+        S.R2 = BitAnd((S.R2 + (-32)), 0xFFFFFFFF)
+        -- 0x0002d538 SW
+        S.mem[(S.R2 + (16))] = S.R18
+        -- 0x0002d53c LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d540 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d544 SW
+        S.mem[(S.R2 + (24))] = S.R8
+        -- 0x0002d548 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d54c ADDI
+        S.R8 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
+        -- 0x0002d550 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d554 SW
+        S.mem[(S.R2 + (20))] = S.R9
+        -- 0x0002d558 SW
+        S.mem[(S.R2 + (28))] = S.R1
+        -- 0x0002d55c SB
+        do local a = S.R2 + (15)
+          local v = S.R8; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d560 JAL
+        S.R1 = 0x2d564
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d534] = 12
+
+EsoDoom.AotBlocks[0x2d564] = function(S)
+        -- 0x0002d564 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d568 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d56c BEQ
+        if S.R10 == S.R0 then S.pc = 0x2d600 else S.pc = 0x2d570 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d564] = 3
+
+EsoDoom.AotBlocks[0x2d570] = function(S)
+        -- 0x0002d570 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d574 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d578 SRAI
+        S.R15 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R8, 8), 0xFFFFFFFF)
+        -- 0x0002d57c ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d580 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d584 SB
+        do local a = S.R2 + (15)
+          local v = S.R15; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d588 JAL
+        S.R1 = 0x2d58c
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d570] = 7
+
+EsoDoom.AotBlocks[0x2d58c] = function(S)
+        -- 0x0002d58c LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d590 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d594 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2d628 else S.pc = 0x2d598 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d58c] = 3
+
+EsoDoom.AotBlocks[0x2d598] = function(S)
+        -- 0x0002d598 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d59c ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d5a0 SRAI
+        S.R15 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R8, 16), 0xFFFFFFFF)
+        -- 0x0002d5a4 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d5a8 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d5ac SB
+        do local a = S.R2 + (15)
+          local v = S.R15; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d5b0 JAL
+        S.R1 = 0x2d5b4
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d598] = 7
+
+EsoDoom.AotBlocks[0x2d5b4] = function(S)
+        -- 0x0002d5b4 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d5b8 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d5bc BEQ
+        if S.R10 == S.R0 then S.pc = 0x2d650 else S.pc = 0x2d5c0 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d5b4] = 3
+
+EsoDoom.AotBlocks[0x2d5c0] = function(S)
+        -- 0x0002d5c0 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d5c4 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d5c8 SRLI
+        S.R8 = BitAnd(EsoDoom.BitRShift(S.R8, 24), 0xFFFFFFFF)
+        -- 0x0002d5cc ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d5d0 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d5d4 SB
+        do local a = S.R2 + (15)
+          local v = S.R8; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d5d8 JAL
+        S.R1 = 0x2d5dc
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d5c0] = 7
+
+EsoDoom.AotBlocks[0x2d5dc] = function(S)
+        -- 0x0002d5dc LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d5e0 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d5e4 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2d678 else S.pc = 0x2d5e8 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d5dc] = 3
+
+EsoDoom.AotBlocks[0x2d5e8] = function(S)
+        -- 0x0002d5e8 LW
+        S.R1 = S.mem[(S.R2 + (28))] or 0
+        -- 0x0002d5ec LW
+        S.R8 = S.mem[(S.R2 + (24))] or 0
+        -- 0x0002d5f0 LW
+        S.R9 = S.mem[(S.R2 + (20))] or 0
+        -- 0x0002d5f4 LW
+        S.R18 = S.mem[(S.R2 + (16))] or 0
+        -- 0x0002d5f8 ADDI
+        S.R2 = BitAnd((S.R2 + (32)), 0xFFFFFFFF)
+        -- 0x0002d5fc JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d5e8] = 6
+
+EsoDoom.AotBlocks[0x2d600] = function(S)
+        -- 0x0002d600 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002d604 LUI
+        S.R10 = 0x69000
+        -- 0x0002d608 ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002d60c LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d610 ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002d614 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d618 JAL
+        S.R1 = 0x2d61c
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d600] = 7
+
+EsoDoom.AotBlocks[0x2d61c] = function(S)
+        -- 0x0002d61c ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d620 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002d624 JAL
+        S.pc = 0x2d570
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d61c] = 3
+
+EsoDoom.AotBlocks[0x2d628] = function(S)
+        -- 0x0002d628 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002d62c LUI
+        S.R10 = 0x69000
+        -- 0x0002d630 ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002d634 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d638 ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002d63c ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d640 JAL
+        S.R1 = 0x2d644
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d628] = 7
+
+EsoDoom.AotBlocks[0x2d644] = function(S)
+        -- 0x0002d644 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d648 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002d64c JAL
+        S.pc = 0x2d598
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d644] = 3
+
+EsoDoom.AotBlocks[0x2d650] = function(S)
+        -- 0x0002d650 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002d654 LUI
+        S.R10 = 0x69000
+        -- 0x0002d658 ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002d65c LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d660 ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002d664 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d668 JAL
+        S.R1 = 0x2d66c
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d650] = 7
+
+EsoDoom.AotBlocks[0x2d66c] = function(S)
+        -- 0x0002d66c ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d670 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002d674 JAL
+        S.pc = 0x2d5c0
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d66c] = 3
+
+EsoDoom.AotBlocks[0x2d678] = function(S)
+        -- 0x0002d678 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002d67c LUI
+        S.R10 = 0x69000
+        -- 0x0002d680 ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002d684 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d688 ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002d68c ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d690 JAL
+        S.R1 = 0x2d694
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d678] = 7
+
+EsoDoom.AotBlocks[0x2d694] = function(S)
+        -- 0x0002d694 LW
+        S.R1 = S.mem[(S.R2 + (28))] or 0
+        -- 0x0002d698 LW
+        S.R8 = S.mem[(S.R2 + (24))] or 0
+        -- 0x0002d69c ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d6a0 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002d6a4 LW
+        S.R18 = S.mem[(S.R2 + (16))] or 0
+        -- 0x0002d6a8 LW
+        S.R9 = S.mem[(S.R2 + (20))] or 0
+        -- 0x0002d6ac ADDI
+        S.R2 = BitAnd((S.R2 + (32)), 0xFFFFFFFF)
+        -- 0x0002d6b0 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d694] = 8
+
+EsoDoom.AotBlocks[0x2d6b4] = function(S)
+        -- 0x0002d6b4 ADDI
+        S.R2 = BitAnd((S.R2 + (-48)), 0xFFFFFFFF)
+        -- 0x0002d6b8 SW
+        S.mem[(S.R2 + (32))] = S.R18
+        -- 0x0002d6bc LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d6c0 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d6c4 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d6c8 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d6cc SW
+        S.mem[(S.R2 + (36))] = S.R9
+        -- 0x0002d6d0 SW
+        S.mem[(S.R2 + (44))] = S.R1
+        -- 0x0002d6d4 SW
+        S.mem[(S.R2 + (40))] = S.R8
+        -- 0x0002d6d8 SW
+        S.mem[(S.R2 + (28))] = S.R19
+        -- 0x0002d6dc SW
+        S.mem[(S.R2 + (24))] = S.R20
+        -- 0x0002d6e0 JAL
+        S.R1 = 0x2d6e4
+        S.pc = 0x52828
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d6b4] = 12
+
+EsoDoom.AotBlocks[0x2d6e0] = function(S)
+        -- 0x0002d6e0 JAL
+        S.R1 = 0x2d6e4
+        S.pc = 0x52828
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d6e0] = 1
+
+EsoDoom.AotBlocks[0x2d6e4] = function(S)
+        -- 0x0002d6e4 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d6e8 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d6ec BEQ
+        if S.R10 == S.R0 then S.pc = 0x2d798 else S.pc = 0x2d6f0 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d6e4] = 3
+
+EsoDoom.AotBlocks[0x2d6f0] = function(S)
+        -- 0x0002d6f0 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d6f4 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d6f8 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d6fc ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d700 LBU
+        do local a = S.R2 + (15); local m = a % 4
+          S.R20 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
+        -- 0x0002d704 JAL
+        S.R1 = 0x2d708
+        S.pc = 0x52828
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d6f0] = 6
+
+EsoDoom.AotBlocks[0x2d708] = function(S)
+        -- 0x0002d708 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d70c OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d710 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2d7c0 else S.pc = 0x2d714 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d708] = 3
+
+EsoDoom.AotBlocks[0x2d714] = function(S)
+        -- 0x0002d714 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d718 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d71c ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d720 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d724 LBU
+        do local a = S.R2 + (15); local m = a % 4
+          S.R19 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
+        -- 0x0002d728 JAL
+        S.R1 = 0x2d72c
+        S.pc = 0x52828
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d714] = 6
+
+EsoDoom.AotBlocks[0x2d72c] = function(S)
+        -- 0x0002d72c LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d730 SLLI
+        S.R19 = BitAnd((S.R19 * 256), 0xFFFFFFFF)
+        -- 0x0002d734 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d738 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2d7e8 else S.pc = 0x2d73c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d72c] = 4
+
+EsoDoom.AotBlocks[0x2d73c] = function(S)
+        -- 0x0002d73c LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d740 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d744 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d748 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d74c LBU
+        do local a = S.R2 + (15); local m = a % 4
+          S.R8 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
+        -- 0x0002d750 JAL
+        S.R1 = 0x2d754
+        S.pc = 0x52828
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d73c] = 6
+
+EsoDoom.AotBlocks[0x2d754] = function(S)
+        -- 0x0002d754 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d758 SLLI
+        S.R8 = BitAnd((S.R8 * 65536), 0xFFFFFFFF)
+        -- 0x0002d75c OR
+        S.R8 = BitAnd(EsoDoom.BitOr(S.R8, S.R19), 0xFFFFFFFF)
+        -- 0x0002d760 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d764 OR
+        S.R8 = BitAnd(EsoDoom.BitOr(S.R8, S.R20), 0xFFFFFFFF)
+        -- 0x0002d768 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2d810 else S.pc = 0x2d76c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d754] = 6
+
+EsoDoom.AotBlocks[0x2d76c] = function(S)
+        -- 0x0002d76c LBU
+        do local a = S.R2 + (15); local m = a % 4
+          S.R10 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
+        -- 0x0002d770 LW
+        S.R1 = S.mem[(S.R2 + (44))] or 0
+        -- 0x0002d774 LW
+        S.R9 = S.mem[(S.R2 + (36))] or 0
+        -- 0x0002d778 SLLI
+        S.R10 = BitAnd((S.R10 * 16777216), 0xFFFFFFFF)
+        -- 0x0002d77c OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R8), 0xFFFFFFFF)
+        -- 0x0002d780 LW
+        S.R8 = S.mem[(S.R2 + (40))] or 0
+        -- 0x0002d784 LW
+        S.R18 = S.mem[(S.R2 + (32))] or 0
+        -- 0x0002d788 LW
+        S.R19 = S.mem[(S.R2 + (28))] or 0
+        -- 0x0002d78c LW
+        S.R20 = S.mem[(S.R2 + (24))] or 0
+        -- 0x0002d790 ADDI
+        S.R2 = BitAnd((S.R2 + (48)), 0xFFFFFFFF)
+        -- 0x0002d794 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d76c] = 11
+
+EsoDoom.AotBlocks[0x2d798] = function(S)
+        -- 0x0002d798 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002d79c LUI
+        S.R10 = 0x6a000
+        -- 0x0002d7a0 ADDI
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
+        -- 0x0002d7a4 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d7a8 ADDI
+        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
+        -- 0x0002d7ac ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d7b0 JAL
+        S.R1 = 0x2d7b4
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d798] = 7
+
+EsoDoom.AotBlocks[0x2d7b4] = function(S)
+        -- 0x0002d7b4 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d7b8 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002d7bc JAL
+        S.pc = 0x2d6f0
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d7b4] = 3
+
+EsoDoom.AotBlocks[0x2d7c0] = function(S)
+        -- 0x0002d7c0 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002d7c4 LUI
+        S.R10 = 0x6a000
+        -- 0x0002d7c8 ADDI
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
+        -- 0x0002d7cc LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d7d0 ADDI
+        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
+        -- 0x0002d7d4 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d7d8 JAL
+        S.R1 = 0x2d7dc
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d7c0] = 7
+
+EsoDoom.AotBlocks[0x2d7dc] = function(S)
+        -- 0x0002d7dc ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d7e0 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002d7e4 JAL
+        S.pc = 0x2d714
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d7dc] = 3
+
+EsoDoom.AotBlocks[0x2d7e8] = function(S)
+        -- 0x0002d7e8 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002d7ec LUI
+        S.R10 = 0x6a000
+        -- 0x0002d7f0 ADDI
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
+        -- 0x0002d7f4 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d7f8 ADDI
+        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
+        -- 0x0002d7fc ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d800 JAL
+        S.R1 = 0x2d804
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d7e8] = 7
+
+EsoDoom.AotBlocks[0x2d804] = function(S)
+        -- 0x0002d804 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d808 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002d80c JAL
+        S.pc = 0x2d73c
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d804] = 3
+
+EsoDoom.AotBlocks[0x2d810] = function(S)
+        -- 0x0002d810 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002d814 LUI
+        S.R10 = 0x6a000
+        -- 0x0002d818 ADDI
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
+        -- 0x0002d81c LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002d820 ADDI
+        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
+        -- 0x0002d824 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d828 JAL
+        S.R1 = 0x2d82c
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d810] = 7
+
+EsoDoom.AotBlocks[0x2d82c] = function(S)
+        -- 0x0002d82c ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d830 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002d834 JAL
+        S.pc = 0x2d76c
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d82c] = 3
+
+EsoDoom.AotBlocks[0x2d838] = function(S)
+        -- 0x0002d838 ADDI
+        S.R2 = BitAnd((S.R2 + (-48)), 0xFFFFFFFF)
+        -- 0x0002d83c SW
+        S.mem[(S.R2 + (40))] = S.R8
+        -- 0x0002d840 ADDI
+        S.R8 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
+        -- 0x0002d844 LW
+        S.R10 = S.mem[(S.R10 + (0))] or 0
+        -- 0x0002d848 SW
+        S.mem[(S.R2 + (44))] = S.R1
+        -- 0x0002d84c SW
+        S.mem[(S.R2 + (36))] = S.R9
+        -- 0x0002d850 SW
+        S.mem[(S.R2 + (32))] = S.R18
+        -- 0x0002d854 SW
+        S.mem[(S.R2 + (28))] = S.R19
+        -- 0x0002d858 JAL
+        S.R1 = 0x2d85c
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d838] = 9
+
+EsoDoom.AotBlocks[0x2d85c] = function(S)
+        -- 0x0002d85c LW
+        S.R10 = S.mem[(S.R8 + (4))] or 0
+        -- 0x0002d860 JAL
+        S.R1 = 0x2d864
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d85c] = 2
+
+EsoDoom.AotBlocks[0x2d864] = function(S)
+        -- 0x0002d864 LW
+        S.R10 = S.mem[(S.R8 + (8))] or 0
+        -- 0x0002d868 JAL
+        S.R1 = 0x2d86c
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d864] = 2
+
+EsoDoom.AotBlocks[0x2d86c] = function(S)
+        -- 0x0002d86c LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d870 LW
+        S.R9 = S.mem[(S.R8 + (12))] or 0
+        -- 0x0002d874 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d878 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d87c ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d880 SB
+        do local a = S.R2 + (15)
+          local v = S.R9; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d884 JAL
+        S.R1 = 0x2d888
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d86c] = 7
+
+EsoDoom.AotBlocks[0x2d888] = function(S)
+        -- 0x0002d888 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d88c OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d890 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2da14 else S.pc = 0x2d894 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d888] = 3
+
+EsoDoom.AotBlocks[0x2d894] = function(S)
+        -- 0x0002d894 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d898 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d89c SRAI
+        S.R15 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R9, 8), 0xFFFFFFFF)
+        -- 0x0002d8a0 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d8a4 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d8a8 SB
+        do local a = S.R2 + (15)
+          local v = S.R15; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d8ac JAL
+        S.R1 = 0x2d8b0
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d894] = 7
+
+EsoDoom.AotBlocks[0x2d8a8] = function(S)
+        -- 0x0002d8a8 SB
+        do local a = S.R2 + (15)
+          local v = S.R15; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d8ac JAL
+        S.R1 = 0x2d8b0
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d8a8] = 2
+
+EsoDoom.AotBlocks[0x2d8b0] = function(S)
+        -- 0x0002d8b0 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d8b4 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d8b8 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2da3c else S.pc = 0x2d8bc end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d8b0] = 3
+
+EsoDoom.AotBlocks[0x2d8bc] = function(S)
+        -- 0x0002d8bc LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d8c0 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d8c4 SRAI
+        S.R15 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R9, 16), 0xFFFFFFFF)
+        -- 0x0002d8c8 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d8cc ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d8d0 SB
+        do local a = S.R2 + (15)
+          local v = S.R15; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d8d4 JAL
+        S.R1 = 0x2d8d8
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d8bc] = 7
+
+EsoDoom.AotBlocks[0x2d8d8] = function(S)
+        -- 0x0002d8d8 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d8dc OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d8e0 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2da64 else S.pc = 0x2d8e4 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d8d8] = 3
+
+EsoDoom.AotBlocks[0x2d8e4] = function(S)
+        -- 0x0002d8e4 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d8e8 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d8ec SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R9, 24), 0xFFFFFFFF)
+        -- 0x0002d8f0 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d8f4 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d8f8 SB
+        do local a = S.R2 + (15)
+          local v = S.R9; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d8fc JAL
+        S.R1 = 0x2d900
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d8e4] = 7
+
+EsoDoom.AotBlocks[0x2d900] = function(S)
+        -- 0x0002d900 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d904 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d908 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2da8c else S.pc = 0x2d90c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d900] = 3
+
+EsoDoom.AotBlocks[0x2d90c] = function(S)
+        -- 0x0002d90c LW
+        S.R14 = S.mem[(S.R3 + (-192))] or 0
+        -- 0x0002d910 LW
+        S.R9 = S.mem[(S.R8 + (16))] or 0
+        -- 0x0002d914 LUI
+        S.R15 = 0xba2e9000
+        -- 0x0002d918 ADDI
+        S.R15 = BitAnd((S.R15 + (-1117)), 0xFFFFFFFF)
+        -- 0x0002d91c SUB
+        S.R9 = BitAnd((S.R9 - S.R14), 0xFFFFFFFF)
+        -- 0x0002d920 SRAI
+        S.R9 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R9, 3), 0xFFFFFFFF)
+        -- 0x0002d924 MUL
+        do local a = S.R9; local b = S.R15
+          if a >= 0x80000000 then a = a - 0x100000000 end
+          if b >= 0x80000000 then b = b - 0x100000000 end
+          S.R9 = BitAnd((a * b), 0xFFFFFFFF) end
+        -- 0x0002d928 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d92c ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d930 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d934 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d938 SB
+        do local a = S.R2 + (15)
+          local v = S.R9; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d93c JAL
+        S.R1 = 0x2d940
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d90c] = 13
+
+EsoDoom.AotBlocks[0x2d940] = function(S)
+        -- 0x0002d940 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d944 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d948 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2dab4 else S.pc = 0x2d94c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d940] = 3
+
+EsoDoom.AotBlocks[0x2d94c] = function(S)
+        -- 0x0002d94c LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d950 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d954 SRAI
+        S.R15 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R9, 8), 0xFFFFFFFF)
+        -- 0x0002d958 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d95c ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d960 SB
+        do local a = S.R2 + (15)
+          local v = S.R15; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d964 JAL
+        S.R1 = 0x2d968
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d94c] = 7
+
+EsoDoom.AotBlocks[0x2d968] = function(S)
+        -- 0x0002d968 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d96c OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d970 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2dadc else S.pc = 0x2d974 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d968] = 3
+
+EsoDoom.AotBlocks[0x2d974] = function(S)
+        -- 0x0002d974 LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d978 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d97c SRAI
+        S.R15 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R9, 16), 0xFFFFFFFF)
+        -- 0x0002d980 ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d984 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d988 SB
+        do local a = S.R2 + (15)
+          local v = S.R15; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d98c JAL
+        S.R1 = 0x2d990
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d974] = 7
+
+EsoDoom.AotBlocks[0x2d990] = function(S)
+        -- 0x0002d990 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d994 OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d998 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2db04 else S.pc = 0x2d99c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d990] = 3
+
+EsoDoom.AotBlocks[0x2d99c] = function(S)
+        -- 0x0002d99c LW
+        S.R13 = S.mem[(S.R3 + (-272))] or 0
+        -- 0x0002d9a0 ADDI
+        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002d9a4 SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R9, 24), 0xFFFFFFFF)
+        -- 0x0002d9a8 ADDI
+        S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
+        -- 0x0002d9ac ADDI
+        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
+        -- 0x0002d9b0 SB
+        do local a = S.R2 + (15)
+          local v = S.R9; local m = a % 4
+          if m == 0 then
+            local old = S.mem[a] or 0
+            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
+          elseif m == 1 then
+            local base = a - 1; local old = S.mem[base] or 0
+            local low = old % 0x100
+            local upper = math.floor(old / 0x10000) * 0x10000
+            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
+          elseif m == 2 then
+            local base = a - 2; local old = S.mem[base] or 0
+            local low16 = old % 0x10000
+            local top = math.floor(old / 0x1000000) * 0x1000000
+            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
+          else
+            local base = a - 3; local old = S.mem[base] or 0
+            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
+          end end
+        -- 0x0002d9b4 JAL
+        S.R1 = 0x2d9b8
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d99c] = 7
+
+EsoDoom.AotBlocks[0x2d9b8] = function(S)
+        -- 0x0002d9b8 LW
+        S.R15 = S.mem[(S.R3 + (-276))] or 0
+        -- 0x0002d9bc OR
+        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
+        -- 0x0002d9c0 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2db2c else S.pc = 0x2d9c4 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d9b8] = 3
+
+EsoDoom.AotBlocks[0x2d9c4] = function(S)
+        -- 0x0002d9c4 LW
+        S.R10 = S.mem[(S.R8 + (20))] or 0
+        -- 0x0002d9c8 JAL
+        S.R1 = 0x2d9cc
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d9c4] = 2
+
+EsoDoom.AotBlocks[0x2d9cc] = function(S)
+        -- 0x0002d9cc LW
+        S.R10 = S.mem[(S.R8 + (24))] or 0
+        -- 0x0002d9d0 JAL
+        S.R1 = 0x2d9d4
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d9cc] = 2
+
+EsoDoom.AotBlocks[0x2d9d4] = function(S)
+        -- 0x0002d9d4 LW
+        S.R10 = S.mem[(S.R8 + (28))] or 0
+        -- 0x0002d9d8 JAL
+        S.R1 = 0x2d9dc
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d9d4] = 2
+
+EsoDoom.AotBlocks[0x2d9dc] = function(S)
+        -- 0x0002d9dc LW
+        S.R10 = S.mem[(S.R8 + (32))] or 0
+        -- 0x0002d9e0 JAL
+        S.R1 = 0x2d9e4
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d9dc] = 2
+
+EsoDoom.AotBlocks[0x2d9e4] = function(S)
+        -- 0x0002d9e4 LW
+        S.R10 = S.mem[(S.R8 + (36))] or 0
+        -- 0x0002d9e8 JAL
+        S.R1 = 0x2d9ec
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d9e4] = 2
+
+EsoDoom.AotBlocks[0x2d9ec] = function(S)
+        -- 0x0002d9ec LW
+        S.R10 = S.mem[(S.R8 + (40))] or 0
+        -- 0x0002d9f0 JAL
+        S.R1 = 0x2d9f4
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d9ec] = 2
+
+EsoDoom.AotBlocks[0x2d9f4] = function(S)
+        -- 0x0002d9f4 LW
+        S.R10 = S.mem[(S.R8 + (44))] or 0
+        -- 0x0002d9f8 LW
+        S.R8 = S.mem[(S.R2 + (40))] or 0
+        -- 0x0002d9fc LW
+        S.R1 = S.mem[(S.R2 + (44))] or 0
+        -- 0x0002da00 LW
+        S.R9 = S.mem[(S.R2 + (36))] or 0
+        -- 0x0002da04 LW
+        S.R18 = S.mem[(S.R2 + (32))] or 0
+        -- 0x0002da08 LW
+        S.R19 = S.mem[(S.R2 + (28))] or 0
+        -- 0x0002da0c ADDI
+        S.R2 = BitAnd((S.R2 + (48)), 0xFFFFFFFF)
+        -- 0x0002da10 JAL
+        S.pc = 0x2d534
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2d9f4] = 8
+
+EsoDoom.AotBlocks[0x2da14] = function(S)
+        -- 0x0002da14 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002da18 LUI
+        S.R10 = 0x69000
+        -- 0x0002da1c ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002da20 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002da24 ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002da28 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002da2c JAL
+        S.R1 = 0x2da30
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2da14] = 7
+
+EsoDoom.AotBlocks[0x2da30] = function(S)
+        -- 0x0002da30 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002da34 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002da38 JAL
+        S.pc = 0x2d894
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2da30] = 3
+
+EsoDoom.AotBlocks[0x2da3c] = function(S)
+        -- 0x0002da3c LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002da40 LUI
+        S.R10 = 0x69000
+        -- 0x0002da44 ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002da48 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002da4c ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002da50 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002da54 JAL
+        S.R1 = 0x2da58
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2da3c] = 7
+
+EsoDoom.AotBlocks[0x2da58] = function(S)
+        -- 0x0002da58 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002da5c SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002da60 JAL
+        S.pc = 0x2d8bc
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2da58] = 3
+
+EsoDoom.AotBlocks[0x2da64] = function(S)
+        -- 0x0002da64 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002da68 LUI
+        S.R10 = 0x69000
+        -- 0x0002da6c ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002da70 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002da74 ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002da78 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002da7c JAL
+        S.R1 = 0x2da80
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2da64] = 7
+
+EsoDoom.AotBlocks[0x2da80] = function(S)
+        -- 0x0002da80 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002da84 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002da88 JAL
+        S.pc = 0x2d8e4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2da80] = 3
+
+EsoDoom.AotBlocks[0x2da8c] = function(S)
+        -- 0x0002da8c LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002da90 LUI
+        S.R10 = 0x69000
+        -- 0x0002da94 ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002da98 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002da9c ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002daa0 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002daa4 JAL
+        S.R1 = 0x2daa8
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2da8c] = 7
+
+EsoDoom.AotBlocks[0x2daa8] = function(S)
+        -- 0x0002daa8 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002daac SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002dab0 JAL
+        S.pc = 0x2d90c
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2daa8] = 3
+
+EsoDoom.AotBlocks[0x2dab4] = function(S)
+        -- 0x0002dab4 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002dab8 LUI
+        S.R10 = 0x69000
+        -- 0x0002dabc ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002dac0 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002dac4 ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002dac8 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002dacc JAL
+        S.R1 = 0x2dad0
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2dab4] = 7
+
+EsoDoom.AotBlocks[0x2dad0] = function(S)
+        -- 0x0002dad0 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002dad4 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002dad8 JAL
+        S.pc = 0x2d94c
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2dad0] = 3
+
+EsoDoom.AotBlocks[0x2dadc] = function(S)
+        -- 0x0002dadc LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002dae0 LUI
+        S.R10 = 0x69000
+        -- 0x0002dae4 ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002dae8 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002daec ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002daf0 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002daf4 JAL
+        S.R1 = 0x2daf8
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2dadc] = 7
+
+EsoDoom.AotBlocks[0x2daf8] = function(S)
+        -- 0x0002daf8 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002dafc SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002db00 JAL
+        S.pc = 0x2d974
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2daf8] = 3
+
+EsoDoom.AotBlocks[0x2db04] = function(S)
+        -- 0x0002db04 LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002db08 LUI
+        S.R10 = 0x69000
+        -- 0x0002db0c ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002db10 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002db14 ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002db18 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002db1c JAL
+        S.R1 = 0x2db20
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db04] = 7
+
+EsoDoom.AotBlocks[0x2db20] = function(S)
+        -- 0x0002db20 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002db24 SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002db28 JAL
+        S.pc = 0x2d99c
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db20] = 3
+
+EsoDoom.AotBlocks[0x2db2c] = function(S)
+        -- 0x0002db2c LW
+        S.R15 = S.mem[(S.R3 + (-1332))] or 0
+        -- 0x0002db30 LUI
+        S.R10 = 0x69000
+        -- 0x0002db34 ADDI
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
+        -- 0x0002db38 LW
+        S.R13 = S.mem[(S.R15 + (12))] or 0
+        -- 0x0002db3c ADDI
+        S.R12 = BitAnd((S.R0 + (44)), 0xFFFFFFFF)
+        -- 0x0002db40 ADDI
+        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002db44 JAL
+        S.R1 = 0x2db48
+        S.pc = 0x52fb4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db2c] = 7
+
+EsoDoom.AotBlocks[0x2db48] = function(S)
+        -- 0x0002db48 ADDI
+        S.R15 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
+        -- 0x0002db4c SW
+        S.mem[(S.R3 + (-276))] = S.R15
+        -- 0x0002db50 JAL
+        S.pc = 0x2d9c4
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db48] = 3
+
+EsoDoom.AotBlocks[0x2db54] = function(S)
+        -- 0x0002db54 LW
+        S.R10 = S.mem[(S.R3 + (-280))] or 0
+        -- 0x0002db58 BEQ
+        if S.R10 == S.R0 then S.pc = 0x2db60 else S.pc = 0x2db5c end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db54] = 2
+
+EsoDoom.AotBlocks[0x2db5c] = function(S)
+        -- 0x0002db5c JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db5c] = 1
+
+EsoDoom.AotBlocks[0x2db60] = function(S)
+        -- 0x0002db60 LW
+        S.R10 = S.mem[(S.R3 + (-1004))] or 0
+        -- 0x0002db64 LUI
+        S.R11 = 0x6a000
+        -- 0x0002db68 ADDI
+        S.R2 = BitAnd((S.R2 + (-16)), 0xFFFFFFFF)
+        -- 0x0002db6c ADDI
+        S.R11 = BitAnd((S.R11 + (-1972)), 0xFFFFFFFF)
+        -- 0x0002db70 ADDI
+        S.R12 = BitAnd((S.R0 + (0)), 0xFFFFFFFF)
+        -- 0x0002db74 SW
+        S.mem[(S.R2 + (12))] = S.R1
+        -- 0x0002db78 JAL
+        S.R1 = 0x2db7c
+        S.pc = 0x1f3dc
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db60] = 7
+
+EsoDoom.AotBlocks[0x2db7c] = function(S)
+        -- 0x0002db7c LW
+        S.R1 = S.mem[(S.R2 + (12))] or 0
+        -- 0x0002db80 SW
+        S.mem[(S.R3 + (-280))] = S.R10
+        -- 0x0002db84 ADDI
+        S.R2 = BitAnd((S.R2 + (16)), 0xFFFFFFFF)
+        -- 0x0002db88 JALR
+        do local t = S.R1 + (0); S.pc = t - t % 2 end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db7c] = 4
+
+EsoDoom.AotBlocks[0x2db8c] = function(S)
+        -- 0x0002db8c ADDI
+        S.R2 = BitAnd((S.R2 + (-64)), 0xFFFFFFFF)
+        -- 0x0002db90 SW
+        S.mem[(S.R2 + (56))] = S.R8
+        -- 0x0002db94 LW
+        S.R15 = S.mem[(S.R3 + (-284))] or 0
+        -- 0x0002db98 SW
+        S.mem[(S.R2 + (60))] = S.R1
+        -- 0x0002db9c SW
+        S.mem[(S.R2 + (52))] = S.R9
+        -- 0x0002dba0 SW
+        S.mem[(S.R2 + (48))] = S.R18
+        -- 0x0002dba4 ADDI
+        S.R13 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
+        -- 0x0002dba8 BEQ
+        if S.R15 == S.R0 then S.pc = 0x2dbf8 else S.pc = 0x2dbac end
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2db8c] = 8
+
+EsoDoom.AotBlocks[0x2dbac] = function(S)
+        -- 0x0002dbac LUI
+        S.R12 = 0x6a000
+        -- 0x0002dbb0 ADDI
+        S.R10 = BitAnd((S.R2 + (16)), 0xFFFFFFFF)
+        -- 0x0002dbb4 ADDI
+        S.R12 = BitAnd((S.R12 + (-1960)), 0xFFFFFFFF)
+        -- 0x0002dbb8 ADDI
+        S.R11 = BitAnd((S.R0 + (32)), 0xFFFFFFFF)
+        -- 0x0002dbbc JAL
+        S.R1 = 0x2dbc0
+        S.pc = 0x533a8
+        return
+end
+EsoDoom.AotBlockInsnCounts[0x2dbac] = 5
+
 EsoDoom.AotBlocks[0x2dbc0] = function(S)
         -- 0x0002dbc0 LW
         S.R13 = S.mem[(S.R3 + (-1004))] or 0
@@ -16,7 +2389,7 @@ EsoDoom.AotBlocks[0x2dbc0] = function(S)
         -- 0x0002dbd0 ADDI
         S.R14 = BitAnd((S.R2 + (16)), 0xFFFFFFFF)
         -- 0x0002dbd4 ADDI
-        S.R12 = BitAnd((S.R12 + (-1912)), 0xFFFFFFFF)
+        S.R12 = BitAnd((S.R12 + (-1944)), 0xFFFFFFFF)
         -- 0x0002dbd8 JAL
         S.R1 = 0x2dbdc
         S.pc = 0x1f584
@@ -50,7 +2423,7 @@ EsoDoom.AotBlocks[0x2dbf8] = function(S)
         S.R10 = S.mem[(S.R3 + (-1004))] or 0
         -- 0x0002dc00 JAL
         S.R1 = 0x2dc04
-        S.pc = 0x54acc
+        S.pc = 0x54aac
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dbf8] = 3
@@ -62,7 +2435,7 @@ EsoDoom.AotBlocks[0x2dc04] = function(S)
         S.mem[(S.R3 + (-288))] = S.R10
         -- 0x0002dc0c JAL
         S.R1 = 0x2dc10
-        S.pc = 0x4bce8
+        S.pc = 0x4bcc8
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dc04] = 3
@@ -114,7 +2487,7 @@ EsoDoom.AotBlocks[0x2dc4c] = function(S)
         -- 0x0002dc50 ADDI
         S.R20 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
         -- 0x0002dc54 ADDI
-        S.R23 = BitAnd((S.R14 + (2044)), 0xFFFFFFFF)
+        S.R23 = BitAnd((S.R14 + (2012)), 0xFFFFFFFF)
         -- 0x0002dc58 ADDI
         S.R9 = BitAnd((S.R0 + (0)), 0xFFFFFFFF)
         -- 0x0002dc5c ADDI
@@ -151,7 +2524,7 @@ EsoDoom.AotBlocks[0x2dc4c] = function(S)
           end end
         -- 0x0002dc78 JAL
         S.R1 = 0x2dc7c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dc4c] = 12
@@ -187,7 +2560,7 @@ EsoDoom.AotBlocks[0x2dc64] = function(S)
           end end
         -- 0x0002dc78 JAL
         S.R1 = 0x2dc7c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dc64] = 6
@@ -233,7 +2606,7 @@ EsoDoom.AotBlocks[0x2dca0] = function(S)
         -- 0x0002dca0 LUI
         S.R21 = 0x69000
         -- 0x0002dca4 ADDI
-        S.R21 = BitAnd((S.R21 + (2044)), 0xFFFFFFFF)
+        S.R21 = BitAnd((S.R21 + (2012)), 0xFFFFFFFF)
         -- 0x0002dca8 ADDI
         S.R23 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002dcac ADDI
@@ -268,7 +2641,7 @@ EsoDoom.AotBlocks[0x2dca0] = function(S)
           end end
         -- 0x0002dcc4 JAL
         S.R1 = 0x2dcc8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dca0] = 10
@@ -304,7 +2677,7 @@ EsoDoom.AotBlocks[0x2dcb0] = function(S)
           end end
         -- 0x0002dcc4 JAL
         S.R1 = 0x2dcc8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dcb0] = 6
@@ -351,7 +2724,7 @@ EsoDoom.AotBlocks[0x2dcf0] = function(S)
         -- 0x0002dcf4 ADDI
         S.R13 = BitAnd((S.R10 + (0)), 0xFFFFFFFF)
         -- 0x0002dcf8 ADDI
-        S.R12 = BitAnd((S.R12 + (-1904)), 0xFFFFFFFF)
+        S.R12 = BitAnd((S.R12 + (-1936)), 0xFFFFFFFF)
         -- 0x0002dcfc ADDI
         S.R10 = BitAnd((S.R8 + (0)), 0xFFFFFFFF)
         -- 0x0002dd00 ADDI
@@ -367,7 +2740,7 @@ EsoDoom.AotBlockInsnCounts[0x2dcf0] = 7
 
 EsoDoom.AotBlocks[0x2dd0c] = function(S)
         -- 0x0002dd0c ADDI
-        S.R9 = BitAnd((S.R9 + (2044)), 0xFFFFFFFF)
+        S.R9 = BitAnd((S.R9 + (2012)), 0xFFFFFFFF)
         -- 0x0002dd10 ADDI
         S.R21 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002dd14 LBU
@@ -403,7 +2776,7 @@ EsoDoom.AotBlocks[0x2dd0c] = function(S)
           end end
         -- 0x0002dd2c JAL
         S.R1 = 0x2dd30
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dd0c] = 9
@@ -442,7 +2815,7 @@ EsoDoom.AotBlocks[0x2dd14] = function(S)
           end end
         -- 0x0002dd2c JAL
         S.R1 = 0x2dd30
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dd14] = 7
@@ -502,7 +2875,7 @@ EsoDoom.AotBlocks[0x2dd48] = function(S)
           end end
         -- 0x0002dd60 JAL
         S.R1 = 0x2dd64
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dd48] = 7
@@ -551,7 +2924,7 @@ EsoDoom.AotBlocks[0x2dd70] = function(S)
           end end
         -- 0x0002dd88 JAL
         S.R1 = 0x2dd8c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dd70] = 7
@@ -600,7 +2973,7 @@ EsoDoom.AotBlocks[0x2dd98] = function(S)
           end end
         -- 0x0002ddb0 JAL
         S.R1 = 0x2ddb4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dd98] = 7
@@ -655,7 +3028,7 @@ EsoDoom.AotBlocks[0x2ddc0] = function(S)
           end end
         -- 0x0002dde4 JAL
         S.R1 = 0x2dde8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ddc0] = 10
@@ -693,7 +3066,7 @@ EsoDoom.AotBlocks[0x2ddcc] = function(S)
           end end
         -- 0x0002dde4 JAL
         S.R1 = 0x2dde8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ddcc] = 7
@@ -761,7 +3134,7 @@ EsoDoom.AotBlocks[0x2ddfc] = function(S)
           end end
         -- 0x0002de14 JAL
         S.R1 = 0x2de18
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ddfc] = 7
@@ -812,7 +3185,7 @@ EsoDoom.AotBlocks[0x2de24] = function(S)
           end end
         -- 0x0002de40 JAL
         S.R1 = 0x2de44
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2de24] = 8
@@ -861,7 +3234,7 @@ EsoDoom.AotBlocks[0x2de50] = function(S)
           end end
         -- 0x0002de68 JAL
         S.R1 = 0x2de6c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2de50] = 7
@@ -919,7 +3292,7 @@ EsoDoom.AotBlocks[0x2dea4] = function(S)
         S.R8 = BitAnd((S.R8 + (1)), 0xFFFFFFFF)
         -- 0x0002debc JAL
         S.R1 = 0x2dec0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dea4] = 7
@@ -957,7 +3330,7 @@ EsoDoom.AotBlocks[0x2ded0] = function(S)
         S.R9 = BitAnd((S.R9 + (1)), 0xFFFFFFFF)
         -- 0x0002dee8 JAL
         S.R1 = 0x2deec
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ded0] = 7
@@ -998,7 +3371,7 @@ EsoDoom.AotBlocks[0x2df00] = function(S)
         S.R9 = BitAnd((S.R9 + (1)), 0xFFFFFFFF)
         -- 0x0002df18 JAL
         S.R1 = 0x2df1c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2df00] = 7
@@ -1025,7 +3398,7 @@ EsoDoom.AotBlocks[0x2df28] = function(S)
         -- 0x0002df2c LUI
         S.R10 = 0x69000
         -- 0x0002df30 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002df34 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002df38 ADDI
@@ -1034,7 +3407,7 @@ EsoDoom.AotBlocks[0x2df28] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002df40 JAL
         S.R1 = 0x2df44
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2df28] = 7
@@ -1065,7 +3438,7 @@ EsoDoom.AotBlocks[0x2df58] = function(S)
         -- 0x0002df5c LUI
         S.R10 = 0x69000
         -- 0x0002df60 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002df64 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002df68 ADDI
@@ -1074,7 +3447,7 @@ EsoDoom.AotBlocks[0x2df58] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002df70 JAL
         S.R1 = 0x2df74
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2df58] = 7
@@ -1096,7 +3469,7 @@ EsoDoom.AotBlocks[0x2df80] = function(S)
         -- 0x0002df84 LUI
         S.R10 = 0x69000
         -- 0x0002df88 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002df8c LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002df90 ADDI
@@ -1105,7 +3478,7 @@ EsoDoom.AotBlocks[0x2df80] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002df98 JAL
         S.R1 = 0x2df9c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2df80] = 7
@@ -1127,7 +3500,7 @@ EsoDoom.AotBlocks[0x2dfa8] = function(S)
         -- 0x0002dfac LUI
         S.R10 = 0x69000
         -- 0x0002dfb0 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002dfb4 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002dfb8 ADDI
@@ -1136,7 +3509,7 @@ EsoDoom.AotBlocks[0x2dfa8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002dfc0 JAL
         S.R1 = 0x2dfc4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dfa8] = 7
@@ -1158,7 +3531,7 @@ EsoDoom.AotBlocks[0x2dfd0] = function(S)
         -- 0x0002dfd4 LUI
         S.R10 = 0x69000
         -- 0x0002dfd8 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002dfdc LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002dfe0 ADDI
@@ -1167,7 +3540,7 @@ EsoDoom.AotBlocks[0x2dfd0] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002dfe8 JAL
         S.R1 = 0x2dfec
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dfd0] = 7
@@ -1189,7 +3562,7 @@ EsoDoom.AotBlocks[0x2dff8] = function(S)
         -- 0x0002dffc LUI
         S.R10 = 0x69000
         -- 0x0002e000 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002e004 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e008 ADDI
@@ -1198,7 +3571,7 @@ EsoDoom.AotBlocks[0x2dff8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e010 JAL
         S.R1 = 0x2e014
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2dff8] = 7
@@ -1220,7 +3593,7 @@ EsoDoom.AotBlocks[0x2e020] = function(S)
         -- 0x0002e024 LUI
         S.R10 = 0x69000
         -- 0x0002e028 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002e02c LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e030 ADDI
@@ -1229,7 +3602,7 @@ EsoDoom.AotBlocks[0x2e020] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e038 JAL
         S.R1 = 0x2e03c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e020] = 7
@@ -1276,7 +3649,7 @@ EsoDoom.AotBlocks[0x2e054] = function(S)
         -- 0x0002e074 SW
         S.mem[(S.R2 + (76))] = S.R1
         -- 0x0002e078 ADDI
-        S.R19 = BitAnd((S.R19 + (-2004)), 0xFFFFFFFF)
+        S.R19 = BitAnd((S.R19 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e07c ADDI
         S.R8 = BitAnd((S.R0 + (24)), 0xFFFFFFFF)
         -- 0x0002e080 ADDI
@@ -1307,7 +3680,7 @@ EsoDoom.AotBlocks[0x2e090] = function(S)
         S.R10 = BitAnd((S.R2 + (32)), 0xFFFFFFFF)
         -- 0x0002e0a0 JAL
         S.R1 = 0x2e0a4
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e090] = 5
@@ -1338,7 +3711,7 @@ EsoDoom.AotBlocks[0x2e0b0] = function(S)
         S.R8 = BitAnd((S.R8 + (-1)), 0xFFFFFFFF)
         -- 0x0002e0c8 JAL
         S.R1 = 0x2e0cc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e0b0] = 7
@@ -1356,7 +3729,7 @@ EsoDoom.AotBlocks[0x2e0d4] = function(S)
         -- 0x0002e0d4 LUI
         S.R19 = 0x6a000
         -- 0x0002e0d8 ADDI
-        S.R19 = BitAnd((S.R19 + (-2004)), 0xFFFFFFFF)
+        S.R19 = BitAnd((S.R19 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e0dc ADDI
         S.R8 = BitAnd((S.R2 + (32)), 0xFFFFFFFF)
         -- 0x0002e0e0 ADDI
@@ -1371,7 +3744,7 @@ EsoDoom.AotBlocks[0x2e0d4] = function(S)
         S.R10 = BitAnd((S.R2 + (16)), 0xFFFFFFFF)
         -- 0x0002e0f4 JAL
         S.R1 = 0x2e0f8
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e0d4] = 9
@@ -1387,7 +3760,7 @@ EsoDoom.AotBlocks[0x2e0e4] = function(S)
         S.R10 = BitAnd((S.R2 + (16)), 0xFFFFFFFF)
         -- 0x0002e0f4 JAL
         S.R1 = 0x2e0f8
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e0e4] = 5
@@ -1463,7 +3836,7 @@ EsoDoom.AotBlocks[0x2e12c] = function(S)
         -- 0x0002e138 ADDI
         S.R10 = BitAnd((S.R2 + (16)), 0xFFFFFFFF)
         -- 0x0002e13c ADDI
-        S.R12 = BitAnd((S.R12 + (-1904)), 0xFFFFFFFF)
+        S.R12 = BitAnd((S.R12 + (-1936)), 0xFFFFFFFF)
         -- 0x0002e140 JAL
         S.R1 = 0x2e144
         S.pc = 0x1f584
@@ -1478,7 +3851,7 @@ EsoDoom.AotBlocks[0x2e144] = function(S)
         S.R10 = BitAnd((S.R2 + (32)), 0xFFFFFFFF)
         -- 0x0002e14c JAL
         S.R1 = 0x2e150
-        S.pc = 0x54b58
+        S.pc = 0x54b38
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e144] = 3
@@ -1553,7 +3926,7 @@ EsoDoom.AotBlocks[0x2e17c] = function(S)
         S.R8 = BitAnd((S.R8 + (1)), 0xFFFFFFFF)
         -- 0x0002e194 JAL
         S.R1 = 0x2e198
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e17c] = 7
@@ -1610,7 +3983,7 @@ EsoDoom.AotBlocks[0x2e1b0] = function(S)
         S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
         -- 0x0002e1c0 JAL
         S.R1 = 0x2e1c4
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e1b0] = 5
@@ -1642,7 +4015,7 @@ EsoDoom.AotBlocks[0x2e1d0] = function(S)
         S.mem[(S.R3 + (-716))] = S.R14
         -- 0x0002e1e8 JAL
         S.R1 = 0x2e1ec
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e1d0] = 7
@@ -1674,7 +4047,7 @@ EsoDoom.AotBlocks[0x2e1f8] = function(S)
         S.mem[(S.R3 + (-724))] = S.R14
         -- 0x0002e210 JAL
         S.R1 = 0x2e214
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e1f8] = 7
@@ -1712,7 +4085,7 @@ EsoDoom.AotBlocks[0x2e220] = function(S)
         S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
         -- 0x0002e244 JAL
         S.R1 = 0x2e248
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e220] = 10
@@ -1728,7 +4101,7 @@ EsoDoom.AotBlocks[0x2e234] = function(S)
         S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
         -- 0x0002e244 JAL
         S.R1 = 0x2e248
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e234] = 5
@@ -1769,7 +4142,7 @@ EsoDoom.AotBlocks[0x2e264] = function(S)
         S.R10 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
         -- 0x0002e274 JAL
         S.R1 = 0x2e278
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e264] = 5
@@ -1799,7 +4172,7 @@ EsoDoom.AotBlocks[0x2e284] = function(S)
           S.R8 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002e298 JAL
         S.R1 = 0x2e29c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e284] = 6
@@ -1829,7 +4202,7 @@ EsoDoom.AotBlocks[0x2e2a8] = function(S)
           S.R18 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002e2bc JAL
         S.R1 = 0x2e2c0
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e2a8] = 6
@@ -1873,7 +4246,7 @@ EsoDoom.AotBlocks[0x2e2ec] = function(S)
         -- 0x0002e2f0 LUI
         S.R10 = 0x6a000
         -- 0x0002e2f4 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e2f8 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e2fc ADDI
@@ -1882,7 +4255,7 @@ EsoDoom.AotBlocks[0x2e2ec] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e304 JAL
         S.R1 = 0x2e308
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e2ec] = 7
@@ -1918,7 +4291,7 @@ EsoDoom.AotBlocks[0x2e324] = function(S)
         -- 0x0002e328 LUI
         S.R10 = 0x6a000
         -- 0x0002e32c ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e330 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e334 ADDI
@@ -1927,7 +4300,7 @@ EsoDoom.AotBlocks[0x2e324] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e33c JAL
         S.R1 = 0x2e340
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e324] = 7
@@ -1949,7 +4322,7 @@ EsoDoom.AotBlocks[0x2e34c] = function(S)
         -- 0x0002e350 LUI
         S.R10 = 0x6a000
         -- 0x0002e354 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e358 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e35c ADDI
@@ -1958,7 +4331,7 @@ EsoDoom.AotBlocks[0x2e34c] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e364 JAL
         S.R1 = 0x2e368
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e34c] = 7
@@ -1980,7 +4353,7 @@ EsoDoom.AotBlocks[0x2e374] = function(S)
         -- 0x0002e378 LUI
         S.R10 = 0x6a000
         -- 0x0002e37c ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e380 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e384 ADDI
@@ -1989,7 +4362,7 @@ EsoDoom.AotBlocks[0x2e374] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e38c JAL
         S.R1 = 0x2e390
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e374] = 7
@@ -2011,7 +4384,7 @@ EsoDoom.AotBlocks[0x2e39c] = function(S)
         -- 0x0002e3a0 LUI
         S.R10 = 0x6a000
         -- 0x0002e3a4 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e3a8 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e3ac ADDI
@@ -2020,7 +4393,7 @@ EsoDoom.AotBlocks[0x2e39c] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e3b4 JAL
         S.R1 = 0x2e3b8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e39c] = 7
@@ -2042,7 +4415,7 @@ EsoDoom.AotBlocks[0x2e3c4] = function(S)
         -- 0x0002e3c8 LUI
         S.R10 = 0x6a000
         -- 0x0002e3cc ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e3d0 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e3d4 ADDI
@@ -2051,7 +4424,7 @@ EsoDoom.AotBlocks[0x2e3c4] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e3dc JAL
         S.R1 = 0x2e3e0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e3c4] = 7
@@ -2073,7 +4446,7 @@ EsoDoom.AotBlocks[0x2e3ec] = function(S)
         -- 0x0002e3f0 LUI
         S.R10 = 0x6a000
         -- 0x0002e3f4 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e3f8 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002e3fc ADDI
@@ -2082,7 +4455,7 @@ EsoDoom.AotBlocks[0x2e3ec] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e404 JAL
         S.R1 = 0x2e408
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e3ec] = 7
@@ -2113,7 +4486,7 @@ EsoDoom.AotBlocks[0x2e414] = function(S)
         S.mem[(S.R2 + (28))] = S.R1
         -- 0x0002e42c JAL
         S.R1 = 0x2e430
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e414] = 7
@@ -2153,7 +4526,7 @@ EsoDoom.AotBlocks[0x2e454] = function(S)
         -- 0x0002e458 LUI
         S.R10 = 0x6a000
         -- 0x0002e45c ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002e460 LW
         S.R13 = S.mem[(S.R14 + (12))] or 0
         -- 0x0002e464 ADDI
@@ -2162,7 +4535,7 @@ EsoDoom.AotBlocks[0x2e454] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e46c JAL
         S.R1 = 0x2e470
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e454] = 7
@@ -2226,7 +4599,7 @@ EsoDoom.AotBlocks[0x2e490] = function(S)
         S.mem[(S.R2 + (28))] = S.R1
         -- 0x0002e4b0 JAL
         S.R1 = 0x2e4b4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e490] = 9
@@ -2259,7 +4632,7 @@ EsoDoom.AotBlocks[0x2e4cc] = function(S)
         -- 0x0002e4d0 LUI
         S.R10 = 0x69000
         -- 0x0002e4d4 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002e4d8 LW
         S.R13 = S.mem[(S.R14 + (12))] or 0
         -- 0x0002e4dc ADDI
@@ -2268,7 +4641,7 @@ EsoDoom.AotBlocks[0x2e4cc] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002e4e4 JAL
         S.R1 = 0x2e4e8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e4cc] = 7
@@ -2340,7 +4713,7 @@ EsoDoom.AotBlocks[0x2e4fc] = function(S)
         -- 0x0002e55c ADDI
         S.R25 = BitAnd((S.R25 + (980)), 0xFFFFFFFF)
         -- 0x0002e560 ADDI
-        S.R22 = BitAnd((S.R22 + (2044)), 0xFFFFFFFF)
+        S.R22 = BitAnd((S.R22 + (2012)), 0xFFFFFFFF)
         -- 0x0002e564 SW
         S.mem[(S.R2 + (8))] = S.R14
         -- 0x0002e568 SW
@@ -2367,7 +4740,7 @@ EsoDoom.AotBlocks[0x2e574] = function(S)
         S.R10 = S.mem[(S.R3 + (-272))] or 0
         -- 0x0002e578 JAL
         S.R1 = 0x2e57c
-        S.pc = 0x52868
+        S.pc = 0x52848
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e574] = 2
@@ -2416,7 +4789,7 @@ EsoDoom.AotBlocks[0x2e588] = function(S)
           end end
         -- 0x0002e5a0 JAL
         S.R1 = 0x2e5a4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e588] = 7
@@ -2472,7 +4845,7 @@ EsoDoom.AotBlocks[0x2e5b8] = function(S)
           end end
         -- 0x0002e5cc JAL
         S.R1 = 0x2e5d0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e5b8] = 6
@@ -2528,7 +4901,7 @@ EsoDoom.AotBlocks[0x2e5e4] = function(S)
           end end
         -- 0x0002e5f8 JAL
         S.R1 = 0x2e5fc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e5e4] = 6
@@ -2598,7 +4971,7 @@ EsoDoom.AotBlocks[0x2e618] = function(S)
           end end
         -- 0x0002e630 JAL
         S.R1 = 0x2e634
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e618] = 7
@@ -2648,7 +5021,7 @@ EsoDoom.AotBlocks[0x2e640] = function(S)
           end end
         -- 0x0002e658 JAL
         S.R1 = 0x2e65c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e640] = 7
@@ -2707,7 +5080,7 @@ EsoDoom.AotBlocks[0x2e668] = function(S)
           end end
         -- 0x0002e680 JAL
         S.R1 = 0x2e684
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e668] = 7
@@ -2756,7 +5129,7 @@ EsoDoom.AotBlocks[0x2e690] = function(S)
           end end
         -- 0x0002e6a8 JAL
         S.R1 = 0x2e6ac
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e690] = 7
@@ -2806,7 +5179,7 @@ EsoDoom.AotBlocks[0x2e6b8] = function(S)
           end end
         -- 0x0002e6d0 JAL
         S.R1 = 0x2e6d4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e6b8] = 7
@@ -2853,7 +5226,7 @@ EsoDoom.AotBlocks[0x2e6e0] = function(S)
           end end
         -- 0x0002e6f4 JAL
         S.R1 = 0x2e6f8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e6e0] = 6
@@ -2903,7 +5276,7 @@ EsoDoom.AotBlocks[0x2e704] = function(S)
           end end
         -- 0x0002e71c JAL
         S.R1 = 0x2e720
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e704] = 7
@@ -2953,7 +5326,7 @@ EsoDoom.AotBlocks[0x2e72c] = function(S)
           end end
         -- 0x0002e744 JAL
         S.R1 = 0x2e748
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e72c] = 7
@@ -3074,7 +5447,7 @@ EsoDoom.AotBlocks[0x2e790] = function(S)
           end end
         -- 0x0002e7a8 JAL
         S.R1 = 0x2e7ac
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e790] = 7
@@ -3123,7 +5496,7 @@ EsoDoom.AotBlocks[0x2e7b8] = function(S)
           end end
         -- 0x0002e7d0 JAL
         S.R1 = 0x2e7d4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e7b8] = 7
@@ -3172,7 +5545,7 @@ EsoDoom.AotBlocks[0x2e7e0] = function(S)
           end end
         -- 0x0002e7f8 JAL
         S.R1 = 0x2e7fc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e7e0] = 7
@@ -3221,7 +5594,7 @@ EsoDoom.AotBlocks[0x2e808] = function(S)
           end end
         -- 0x0002e820 JAL
         S.R1 = 0x2e824
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e808] = 7
@@ -3281,7 +5654,7 @@ EsoDoom.AotBlocks[0x2e838] = function(S)
           end end
         -- 0x0002e854 JAL
         S.R1 = 0x2e858
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e838] = 8
@@ -3319,7 +5692,7 @@ EsoDoom.AotBlocks[0x2e83c] = function(S)
           end end
         -- 0x0002e854 JAL
         S.R1 = 0x2e858
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e83c] = 7
@@ -3368,7 +5741,7 @@ EsoDoom.AotBlocks[0x2e864] = function(S)
           end end
         -- 0x0002e87c JAL
         S.R1 = 0x2e880
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e864] = 7
@@ -3417,7 +5790,7 @@ EsoDoom.AotBlocks[0x2e88c] = function(S)
           end end
         -- 0x0002e8a4 JAL
         S.R1 = 0x2e8a8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e88c] = 7
@@ -3466,7 +5839,7 @@ EsoDoom.AotBlocks[0x2e8b4] = function(S)
           end end
         -- 0x0002e8cc JAL
         S.R1 = 0x2e8d0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e8b4] = 7
@@ -3540,7 +5913,7 @@ EsoDoom.AotBlocks[0x2e8f4] = function(S)
           end end
         -- 0x0002e910 JAL
         S.R1 = 0x2e914
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e8f4] = 8
@@ -3578,7 +5951,7 @@ EsoDoom.AotBlocks[0x2e8f8] = function(S)
           end end
         -- 0x0002e910 JAL
         S.R1 = 0x2e914
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e8f8] = 7
@@ -3586,7 +5959,7 @@ EsoDoom.AotBlockInsnCounts[0x2e8f8] = 7
 EsoDoom.AotBlocks[0x2e910] = function(S)
         -- 0x0002e910 JAL
         S.R1 = 0x2e914
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e910] = 1
@@ -3635,7 +6008,7 @@ EsoDoom.AotBlocks[0x2e920] = function(S)
           end end
         -- 0x0002e938 JAL
         S.R1 = 0x2e93c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e920] = 7
@@ -3684,7 +6057,7 @@ EsoDoom.AotBlocks[0x2e948] = function(S)
           end end
         -- 0x0002e960 JAL
         S.R1 = 0x2e964
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e948] = 7
@@ -3733,7 +6106,7 @@ EsoDoom.AotBlocks[0x2e970] = function(S)
           end end
         -- 0x0002e988 JAL
         S.R1 = 0x2e98c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2e970] = 7
@@ -4167,7 +6540,7 @@ EsoDoom.AotBlocks[0x2eb18] = function(S)
           end end
         -- 0x0002eb30 JAL
         S.R1 = 0x2eb34
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2eb18] = 7
@@ -4216,7 +6589,7 @@ EsoDoom.AotBlocks[0x2eb40] = function(S)
           end end
         -- 0x0002eb58 JAL
         S.R1 = 0x2eb5c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2eb40] = 7
@@ -4265,7 +6638,7 @@ EsoDoom.AotBlocks[0x2eb68] = function(S)
           end end
         -- 0x0002eb80 JAL
         S.R1 = 0x2eb84
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2eb68] = 7
@@ -4314,7 +6687,7 @@ EsoDoom.AotBlocks[0x2eb90] = function(S)
           end end
         -- 0x0002eba8 JAL
         S.R1 = 0x2ebac
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2eb90] = 7
@@ -4378,7 +6751,7 @@ EsoDoom.AotBlocks[0x2ebc0] = function(S)
           end end
         -- 0x0002ebe4 JAL
         S.R1 = 0x2ebe8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ebc0] = 10
@@ -4416,7 +6789,7 @@ EsoDoom.AotBlocks[0x2ebcc] = function(S)
           end end
         -- 0x0002ebe4 JAL
         S.R1 = 0x2ebe8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ebcc] = 7
@@ -4465,7 +6838,7 @@ EsoDoom.AotBlocks[0x2ebf4] = function(S)
           end end
         -- 0x0002ec0c JAL
         S.R1 = 0x2ec10
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ebf4] = 7
@@ -4514,7 +6887,7 @@ EsoDoom.AotBlocks[0x2ec1c] = function(S)
           end end
         -- 0x0002ec34 JAL
         S.R1 = 0x2ec38
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ec1c] = 7
@@ -4563,7 +6936,7 @@ EsoDoom.AotBlocks[0x2ec44] = function(S)
           end end
         -- 0x0002ec5c JAL
         S.R1 = 0x2ec60
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ec44] = 7
@@ -4612,7 +6985,7 @@ EsoDoom.AotBlocks[0x2ec7c] = function(S)
         S.R21 = BitAnd((S.R21 + (4)), 0xFFFFFFFF)
         -- 0x0002ec94 JAL
         S.R1 = 0x2ec98
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ec7c] = 7
@@ -4646,7 +7019,7 @@ EsoDoom.AotBlocks[0x2eca4] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ecb8 JAL
         S.R1 = 0x2ecbc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2eca4] = 6
@@ -4673,7 +7046,7 @@ EsoDoom.AotBlocks[0x2ecc4] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ecd8 JAL
         S.R1 = 0x2ecdc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ecc4] = 6
@@ -4700,7 +7073,7 @@ EsoDoom.AotBlocks[0x2ece4] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ecf8 JAL
         S.R1 = 0x2ecfc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ece4] = 6
@@ -4753,7 +7126,7 @@ EsoDoom.AotBlocks[0x2ed04] = function(S)
           end end
         -- 0x0002ed28 JAL
         S.R1 = 0x2ed2c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ed04] = 10
@@ -4791,7 +7164,7 @@ EsoDoom.AotBlocks[0x2ed10] = function(S)
           end end
         -- 0x0002ed28 JAL
         S.R1 = 0x2ed2c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ed10] = 7
@@ -4840,7 +7213,7 @@ EsoDoom.AotBlocks[0x2ed38] = function(S)
           end end
         -- 0x0002ed50 JAL
         S.R1 = 0x2ed54
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ed38] = 7
@@ -4889,7 +7262,7 @@ EsoDoom.AotBlocks[0x2ed60] = function(S)
           end end
         -- 0x0002ed78 JAL
         S.R1 = 0x2ed7c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ed60] = 7
@@ -4938,7 +7311,7 @@ EsoDoom.AotBlocks[0x2ed88] = function(S)
           end end
         -- 0x0002eda0 JAL
         S.R1 = 0x2eda4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ed88] = 7
@@ -4985,7 +7358,7 @@ EsoDoom.AotBlocks[0x2edc0] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002edd4 JAL
         S.R1 = 0x2edd8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2edc0] = 6
@@ -5014,7 +7387,7 @@ EsoDoom.AotBlocks[0x2ede4] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002edf8 JAL
         S.R1 = 0x2edfc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ede4] = 6
@@ -5043,7 +7416,7 @@ EsoDoom.AotBlocks[0x2ee08] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ee1c JAL
         S.R1 = 0x2ee20
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ee08] = 6
@@ -5074,7 +7447,7 @@ EsoDoom.AotBlocks[0x2ee2c] = function(S)
         S.R21 = BitAnd((S.R21 + (4)), 0xFFFFFFFF)
         -- 0x0002ee44 JAL
         S.R1 = 0x2ee48
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ee2c] = 7
@@ -5112,7 +7485,7 @@ EsoDoom.AotBlocks[0x2ee58] = function(S)
         S.R21 = BitAnd((S.R21 + (4)), 0xFFFFFFFF)
         -- 0x0002ee70 JAL
         S.R1 = 0x2ee74
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ee58] = 7
@@ -5148,7 +7521,7 @@ EsoDoom.AotBlocks[0x2ee84] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ee98 JAL
         S.R1 = 0x2ee9c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ee84] = 6
@@ -5177,7 +7550,7 @@ EsoDoom.AotBlocks[0x2eea8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002eebc JAL
         S.R1 = 0x2eec0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2eea8] = 6
@@ -5206,7 +7579,7 @@ EsoDoom.AotBlocks[0x2eecc] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002eee0 JAL
         S.R1 = 0x2eee4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2eecc] = 6
@@ -5235,7 +7608,7 @@ EsoDoom.AotBlocks[0x2eef0] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ef04 JAL
         S.R1 = 0x2ef08
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2eef0] = 6
@@ -5277,7 +7650,7 @@ EsoDoom.AotBlocks[0x2ef24] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ef38 JAL
         S.R1 = 0x2ef3c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ef24] = 6
@@ -5306,7 +7679,7 @@ EsoDoom.AotBlocks[0x2ef48] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ef5c JAL
         S.R1 = 0x2ef60
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ef48] = 6
@@ -5335,7 +7708,7 @@ EsoDoom.AotBlocks[0x2ef6c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002ef80 JAL
         S.R1 = 0x2ef84
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ef6c] = 6
@@ -5364,7 +7737,7 @@ EsoDoom.AotBlocks[0x2ef90] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002efa4 JAL
         S.R1 = 0x2efa8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ef90] = 6
@@ -5406,7 +7779,7 @@ EsoDoom.AotBlocks[0x2efc4] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002efd8 JAL
         S.R1 = 0x2efdc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2efc4] = 6
@@ -5435,7 +7808,7 @@ EsoDoom.AotBlocks[0x2efe8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002effc JAL
         S.R1 = 0x2f000
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2efe8] = 6
@@ -5464,7 +7837,7 @@ EsoDoom.AotBlocks[0x2f00c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002f020 JAL
         S.R1 = 0x2f024
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f00c] = 6
@@ -5493,7 +7866,7 @@ EsoDoom.AotBlocks[0x2f030] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002f044 JAL
         S.R1 = 0x2f048
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f030] = 6
@@ -5535,7 +7908,7 @@ EsoDoom.AotBlocks[0x2f064] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002f078 JAL
         S.R1 = 0x2f07c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f064] = 6
@@ -5564,7 +7937,7 @@ EsoDoom.AotBlocks[0x2f088] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002f09c JAL
         S.R1 = 0x2f0a0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f088] = 6
@@ -5593,7 +7966,7 @@ EsoDoom.AotBlocks[0x2f0ac] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002f0c0 JAL
         S.R1 = 0x2f0c4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f0ac] = 6
@@ -5624,7 +7997,7 @@ EsoDoom.AotBlocks[0x2f0d8] = function(S)
         -- 0x0002f0dc LUI
         S.R10 = 0x69000
         -- 0x0002f0e0 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f0e4 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f0e8 ADDI
@@ -5633,7 +8006,7 @@ EsoDoom.AotBlocks[0x2f0d8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f0f0 JAL
         S.R1 = 0x2f0f4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f0d8] = 7
@@ -5655,7 +8028,7 @@ EsoDoom.AotBlocks[0x2f100] = function(S)
         -- 0x0002f104 LUI
         S.R10 = 0x69000
         -- 0x0002f108 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f10c LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f110 ADDI
@@ -5664,7 +8037,7 @@ EsoDoom.AotBlocks[0x2f100] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f118 JAL
         S.R1 = 0x2f11c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f100] = 7
@@ -5686,7 +8059,7 @@ EsoDoom.AotBlocks[0x2f128] = function(S)
         -- 0x0002f12c LUI
         S.R10 = 0x69000
         -- 0x0002f130 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f134 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f138 ADDI
@@ -5695,7 +8068,7 @@ EsoDoom.AotBlocks[0x2f128] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f140 JAL
         S.R1 = 0x2f144
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f128] = 7
@@ -5717,7 +8090,7 @@ EsoDoom.AotBlocks[0x2f150] = function(S)
         -- 0x0002f154 LUI
         S.R10 = 0x69000
         -- 0x0002f158 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f15c LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f160 ADDI
@@ -5726,7 +8099,7 @@ EsoDoom.AotBlocks[0x2f150] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f168 JAL
         S.R1 = 0x2f16c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f150] = 7
@@ -5748,7 +8121,7 @@ EsoDoom.AotBlocks[0x2f178] = function(S)
         -- 0x0002f17c LUI
         S.R10 = 0x69000
         -- 0x0002f180 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f184 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f188 ADDI
@@ -5757,7 +8130,7 @@ EsoDoom.AotBlocks[0x2f178] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f190 JAL
         S.R1 = 0x2f194
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f178] = 7
@@ -5779,7 +8152,7 @@ EsoDoom.AotBlocks[0x2f1a0] = function(S)
         -- 0x0002f1a4 LUI
         S.R10 = 0x69000
         -- 0x0002f1a8 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f1ac LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f1b0 ADDI
@@ -5788,7 +8161,7 @@ EsoDoom.AotBlocks[0x2f1a0] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f1b8 JAL
         S.R1 = 0x2f1bc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f1a0] = 7
@@ -5810,7 +8183,7 @@ EsoDoom.AotBlocks[0x2f1c8] = function(S)
         -- 0x0002f1cc LUI
         S.R10 = 0x69000
         -- 0x0002f1d0 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f1d4 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f1d8 ADDI
@@ -5819,7 +8192,7 @@ EsoDoom.AotBlocks[0x2f1c8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f1e0 JAL
         S.R1 = 0x2f1e4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f1c8] = 7
@@ -5841,7 +8214,7 @@ EsoDoom.AotBlocks[0x2f1f0] = function(S)
         -- 0x0002f1f4 LUI
         S.R10 = 0x69000
         -- 0x0002f1f8 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f1fc LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f200 ADDI
@@ -5850,7 +8223,7 @@ EsoDoom.AotBlocks[0x2f1f0] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f208 JAL
         S.R1 = 0x2f20c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f1f0] = 7
@@ -5872,7 +8245,7 @@ EsoDoom.AotBlocks[0x2f218] = function(S)
         -- 0x0002f21c LUI
         S.R10 = 0x69000
         -- 0x0002f220 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f224 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f228 ADDI
@@ -5881,7 +8254,7 @@ EsoDoom.AotBlocks[0x2f218] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f230 JAL
         S.R1 = 0x2f234
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f218] = 7
@@ -5903,7 +8276,7 @@ EsoDoom.AotBlocks[0x2f240] = function(S)
         -- 0x0002f244 LUI
         S.R10 = 0x69000
         -- 0x0002f248 ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f24c LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f250 ADDI
@@ -5912,7 +8285,7 @@ EsoDoom.AotBlocks[0x2f240] = function(S)
         S.R11 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
         -- 0x0002f258 JAL
         S.R1 = 0x2f25c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f240] = 7
@@ -5932,7 +8305,7 @@ EsoDoom.AotBlocks[0x2f264] = function(S)
         -- 0x0002f268 LUI
         S.R10 = 0x69000
         -- 0x0002f26c ADDI
-        S.R10 = BitAnd((S.R10 + (2044)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (2012)), 0xFFFFFFFF)
         -- 0x0002f270 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002f274 ADDI
@@ -5941,7 +8314,7 @@ EsoDoom.AotBlocks[0x2f264] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002f27c JAL
         S.R1 = 0x2f280
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f264] = 7
@@ -6007,7 +8380,7 @@ EsoDoom.AotBlocks[0x2f28c] = function(S)
         -- 0x0002f2e8 SW
         S.mem[(S.R2 + (8))] = S.R14
         -- 0x0002f2ec ADDI
-        S.R22 = BitAnd((S.R22 + (-2004)), 0xFFFFFFFF)
+        S.R22 = BitAnd((S.R22 + (-2036)), 0xFFFFFFFF)
         -- 0x0002f2f0 SW
         S.mem[(S.R2 + (12))] = S.R15
         -- 0x0002f2f4 ADDI
@@ -6038,7 +8411,7 @@ EsoDoom.AotBlocks[0x2f304] = function(S)
         S.R10 = S.mem[(S.R3 + (-272))] or 0
         -- 0x0002f308 JAL
         S.R1 = 0x2f30c
-        S.pc = 0x52868
+        S.pc = 0x52848
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f304] = 2
@@ -6074,7 +8447,7 @@ EsoDoom.AotBlocks[0x2f318] = function(S)
         S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
         -- 0x0002f32c JAL
         S.R1 = 0x2f330
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f318] = 6
@@ -6110,7 +8483,7 @@ EsoDoom.AotBlocks[0x2f344] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f354 JAL
         S.R1 = 0x2f358
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f344] = 5
@@ -6146,7 +8519,7 @@ EsoDoom.AotBlocks[0x2f36c] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f37c JAL
         S.R1 = 0x2f380
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f36c] = 5
@@ -6193,7 +8566,7 @@ EsoDoom.AotBlocks[0x2f398] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f3ac JAL
         S.R1 = 0x2f3b0
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f398] = 6
@@ -6243,7 +8616,7 @@ EsoDoom.AotBlocks[0x2f3bc] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f3d4 JAL
         S.R1 = 0x2f3d8
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f3bc] = 7
@@ -6293,7 +8666,7 @@ EsoDoom.AotBlocks[0x2f3e4] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f3fc JAL
         S.R1 = 0x2f400
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f3e4] = 7
@@ -6323,7 +8696,7 @@ EsoDoom.AotBlocks[0x2f40c] = function(S)
           S.R20 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f420 JAL
         S.R1 = 0x2f424
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f40c] = 6
@@ -6381,7 +8754,7 @@ EsoDoom.AotBlocks[0x2f430] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f450 JAL
         S.R1 = 0x2f454
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f430] = 9
@@ -6411,7 +8784,7 @@ EsoDoom.AotBlocks[0x2f460] = function(S)
           S.R20 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f474 JAL
         S.R1 = 0x2f478
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f460] = 6
@@ -6458,7 +8831,7 @@ EsoDoom.AotBlocks[0x2f484] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f498 JAL
         S.R1 = 0x2f49c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f484] = 6
@@ -6508,7 +8881,7 @@ EsoDoom.AotBlocks[0x2f4a8] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f4c0 JAL
         S.R1 = 0x2f4c4
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f4a8] = 7
@@ -6640,7 +9013,7 @@ EsoDoom.AotBlocks[0x2f518] = function(S)
           S.R23 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f52c JAL
         S.R1 = 0x2f530
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f518] = 6
@@ -6670,7 +9043,7 @@ EsoDoom.AotBlocks[0x2f53c] = function(S)
           S.R21 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f550 JAL
         S.R1 = 0x2f554
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f53c] = 6
@@ -6706,7 +9079,7 @@ EsoDoom.AotBlocks[0x2f564] = function(S)
         S.R21 = BitAnd(EsoDoom.BitOr(S.R15, S.R21), 0xFFFFFFFF)
         -- 0x0002f580 JAL
         S.R1 = 0x2f584
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f564] = 8
@@ -6768,7 +9141,7 @@ EsoDoom.AotBlocks[0x2f5ac] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f5bc JAL
         S.R1 = 0x2f5c0
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f5ac] = 5
@@ -6797,7 +9170,7 @@ EsoDoom.AotBlocks[0x2f5cc] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002f5e0 JAL
         S.R1 = 0x2f5e4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f5cc] = 6
@@ -6828,7 +9201,7 @@ EsoDoom.AotBlocks[0x2f5f0] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f608 JAL
         S.R1 = 0x2f60c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f5f0] = 7
@@ -6844,7 +9217,7 @@ EsoDoom.AotBlocks[0x2f5f8] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f608 JAL
         S.R1 = 0x2f60c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f5f8] = 5
@@ -6874,7 +9247,7 @@ EsoDoom.AotBlocks[0x2f618] = function(S)
           S.R27 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f62c JAL
         S.R1 = 0x2f630
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f618] = 6
@@ -6904,7 +9277,7 @@ EsoDoom.AotBlocks[0x2f63c] = function(S)
           S.R20 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f650 JAL
         S.R1 = 0x2f654
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f63c] = 6
@@ -6940,7 +9313,7 @@ EsoDoom.AotBlocks[0x2f664] = function(S)
         S.R20 = BitAnd(EsoDoom.BitOr(S.R15, S.R20), 0xFFFFFFFF)
         -- 0x0002f680 JAL
         S.R1 = 0x2f684
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f664] = 8
@@ -6991,7 +9364,7 @@ EsoDoom.AotBlocks[0x2f6ac] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f6c4 JAL
         S.R1 = 0x2f6c8
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f6ac] = 7
@@ -7007,7 +9380,7 @@ EsoDoom.AotBlocks[0x2f6b4] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f6c4 JAL
         S.R1 = 0x2f6c8
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f6b4] = 5
@@ -7037,7 +9410,7 @@ EsoDoom.AotBlocks[0x2f6d4] = function(S)
           S.R27 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f6e8 JAL
         S.R1 = 0x2f6ec
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f6d4] = 6
@@ -7067,7 +9440,7 @@ EsoDoom.AotBlocks[0x2f6f8] = function(S)
           S.R20 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f70c JAL
         S.R1 = 0x2f710
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f6f8] = 6
@@ -7103,7 +9476,7 @@ EsoDoom.AotBlocks[0x2f720] = function(S)
         S.R20 = BitAnd(EsoDoom.BitOr(S.R15, S.R20), 0xFFFFFFFF)
         -- 0x0002f73c JAL
         S.R1 = 0x2f740
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f720] = 8
@@ -7543,7 +9916,7 @@ EsoDoom.AotBlocks[0x2f8e0] = function(S)
           S.R23 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f8f4 JAL
         S.R1 = 0x2f8f8
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f8e0] = 6
@@ -7573,7 +9946,7 @@ EsoDoom.AotBlocks[0x2f904] = function(S)
           S.R21 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f918 JAL
         S.R1 = 0x2f91c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f904] = 6
@@ -7609,7 +9982,7 @@ EsoDoom.AotBlocks[0x2f92c] = function(S)
         S.R21 = BitAnd(EsoDoom.BitOr(S.R15, S.R21), 0xFFFFFFFF)
         -- 0x0002f948 JAL
         S.R1 = 0x2f94c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f92c] = 8
@@ -7671,7 +10044,7 @@ EsoDoom.AotBlocks[0x2f974] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f984 JAL
         S.R1 = 0x2f988
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f974] = 5
@@ -7700,7 +10073,7 @@ EsoDoom.AotBlocks[0x2f994] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002f9a8 JAL
         S.R1 = 0x2f9ac
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f994] = 6
@@ -7741,7 +10114,7 @@ EsoDoom.AotBlocks[0x2f9bc] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f9d8 JAL
         S.R1 = 0x2f9dc
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f9bc] = 8
@@ -7757,7 +10130,7 @@ EsoDoom.AotBlocks[0x2f9c8] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002f9d8 JAL
         S.R1 = 0x2f9dc
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f9c8] = 5
@@ -7787,7 +10160,7 @@ EsoDoom.AotBlocks[0x2f9e8] = function(S)
           S.R27 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002f9fc JAL
         S.R1 = 0x2fa00
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2f9e8] = 6
@@ -7817,7 +10190,7 @@ EsoDoom.AotBlocks[0x2fa0c] = function(S)
           S.R20 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002fa20 JAL
         S.R1 = 0x2fa24
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fa0c] = 6
@@ -7853,7 +10226,7 @@ EsoDoom.AotBlocks[0x2fa34] = function(S)
         S.R20 = BitAnd(EsoDoom.BitOr(S.R15, S.R20), 0xFFFFFFFF)
         -- 0x0002fa50 JAL
         S.R1 = 0x2fa54
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fa34] = 8
@@ -7911,7 +10284,7 @@ EsoDoom.AotBlocks[0x2fa84] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fa98 JAL
         S.R1 = 0x2fa9c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fa84] = 6
@@ -7981,7 +10354,7 @@ EsoDoom.AotBlocks[0x2fad4] = function(S)
           S.R23 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002fae8 JAL
         S.R1 = 0x2faec
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fad4] = 6
@@ -8011,7 +10384,7 @@ EsoDoom.AotBlocks[0x2faf8] = function(S)
           S.R21 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x0002fb0c JAL
         S.R1 = 0x2fb10
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2faf8] = 6
@@ -8047,7 +10420,7 @@ EsoDoom.AotBlocks[0x2fb20] = function(S)
         S.R21 = BitAnd(EsoDoom.BitOr(S.R15, S.R21), 0xFFFFFFFF)
         -- 0x0002fb3c JAL
         S.R1 = 0x2fb40
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fb20] = 8
@@ -8109,7 +10482,7 @@ EsoDoom.AotBlocks[0x2fb68] = function(S)
         S.R10 = BitAnd((S.R18 + (0)), 0xFFFFFFFF)
         -- 0x0002fb78 JAL
         S.R1 = 0x2fb7c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fb68] = 5
@@ -8138,7 +10511,7 @@ EsoDoom.AotBlocks[0x2fb88] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fb9c JAL
         S.R1 = 0x2fba0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fb88] = 6
@@ -8167,7 +10540,7 @@ EsoDoom.AotBlocks[0x2fbac] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fbc0 JAL
         S.R1 = 0x2fbc4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fbac] = 6
@@ -8199,7 +10572,7 @@ EsoDoom.AotBlocks[0x2fbd4] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fbe8 JAL
         S.R1 = 0x2fbec
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fbd4] = 6
@@ -8228,7 +10601,7 @@ EsoDoom.AotBlocks[0x2fbf8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fc0c JAL
         S.R1 = 0x2fc10
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fbf8] = 6
@@ -8257,7 +10630,7 @@ EsoDoom.AotBlocks[0x2fc1c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fc30 JAL
         S.R1 = 0x2fc34
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fc1c] = 6
@@ -8306,7 +10679,7 @@ EsoDoom.AotBlocks[0x2fc5c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fc70 JAL
         S.R1 = 0x2fc74
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fc5c] = 6
@@ -8355,7 +10728,7 @@ EsoDoom.AotBlocks[0x2fc9c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fcb0 JAL
         S.R1 = 0x2fcb4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fc9c] = 6
@@ -8384,7 +10757,7 @@ EsoDoom.AotBlocks[0x2fcc0] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fcd4 JAL
         S.R1 = 0x2fcd8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fcc0] = 6
@@ -8413,7 +10786,7 @@ EsoDoom.AotBlocks[0x2fce4] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fcf8 JAL
         S.R1 = 0x2fcfc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fce4] = 6
@@ -8445,7 +10818,7 @@ EsoDoom.AotBlocks[0x2fd0c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fd20 JAL
         S.R1 = 0x2fd24
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fd0c] = 6
@@ -8477,7 +10850,7 @@ EsoDoom.AotBlocks[0x2fd34] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fd48 JAL
         S.R1 = 0x2fd4c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fd34] = 6
@@ -8506,7 +10879,7 @@ EsoDoom.AotBlocks[0x2fd58] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fd6c JAL
         S.R1 = 0x2fd70
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fd58] = 6
@@ -8535,7 +10908,7 @@ EsoDoom.AotBlocks[0x2fd7c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fd90 JAL
         S.R1 = 0x2fd94
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fd7c] = 6
@@ -8564,7 +10937,7 @@ EsoDoom.AotBlocks[0x2fda0] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fdb4 JAL
         S.R1 = 0x2fdb8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fda0] = 6
@@ -8593,7 +10966,7 @@ EsoDoom.AotBlocks[0x2fdc4] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fdd8 JAL
         S.R1 = 0x2fddc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fdc4] = 6
@@ -8622,7 +10995,7 @@ EsoDoom.AotBlocks[0x2fde8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fdfc JAL
         S.R1 = 0x2fe00
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fde8] = 6
@@ -8651,7 +11024,7 @@ EsoDoom.AotBlocks[0x2fe0c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fe20 JAL
         S.R1 = 0x2fe24
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fe0c] = 6
@@ -8680,7 +11053,7 @@ EsoDoom.AotBlocks[0x2fe30] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fe44 JAL
         S.R1 = 0x2fe48
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fe30] = 6
@@ -8709,7 +11082,7 @@ EsoDoom.AotBlocks[0x2fe54] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fe68 JAL
         S.R1 = 0x2fe6c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fe54] = 6
@@ -8738,7 +11111,7 @@ EsoDoom.AotBlocks[0x2fe78] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002fe8c JAL
         S.R1 = 0x2fe90
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fe78] = 6
@@ -8767,7 +11140,7 @@ EsoDoom.AotBlocks[0x2fe9c] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0002feb0 JAL
         S.R1 = 0x2feb4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fe9c] = 6
@@ -8798,7 +11171,7 @@ EsoDoom.AotBlocks[0x2fec8] = function(S)
         -- 0x0002fecc LUI
         S.R10 = 0x6a000
         -- 0x0002fed0 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002fed4 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002fed8 ADDI
@@ -8807,7 +11180,7 @@ EsoDoom.AotBlocks[0x2fec8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002fee0 JAL
         S.R1 = 0x2fee4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fec8] = 7
@@ -8829,7 +11202,7 @@ EsoDoom.AotBlocks[0x2fef0] = function(S)
         -- 0x0002fef4 LUI
         S.R10 = 0x6a000
         -- 0x0002fef8 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002fefc LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002ff00 ADDI
@@ -8838,7 +11211,7 @@ EsoDoom.AotBlocks[0x2fef0] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002ff08 JAL
         S.R1 = 0x2ff0c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2fef0] = 7
@@ -8850,7 +11223,7 @@ EsoDoom.AotBlocks[0x2ff00] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002ff08 JAL
         S.R1 = 0x2ff0c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ff00] = 3
@@ -8872,7 +11245,7 @@ EsoDoom.AotBlocks[0x2ff18] = function(S)
         -- 0x0002ff1c LUI
         S.R10 = 0x6a000
         -- 0x0002ff20 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002ff24 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002ff28 ADDI
@@ -8881,7 +11254,7 @@ EsoDoom.AotBlocks[0x2ff18] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002ff30 JAL
         S.R1 = 0x2ff34
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ff18] = 7
@@ -8903,7 +11276,7 @@ EsoDoom.AotBlocks[0x2ff40] = function(S)
         -- 0x0002ff44 LUI
         S.R10 = 0x6a000
         -- 0x0002ff48 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002ff4c LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002ff50 ADDI
@@ -8912,7 +11285,7 @@ EsoDoom.AotBlocks[0x2ff40] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002ff58 JAL
         S.R1 = 0x2ff5c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ff40] = 7
@@ -8934,7 +11307,7 @@ EsoDoom.AotBlocks[0x2ff68] = function(S)
         -- 0x0002ff6c LUI
         S.R10 = 0x6a000
         -- 0x0002ff70 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002ff74 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002ff78 ADDI
@@ -8943,7 +11316,7 @@ EsoDoom.AotBlocks[0x2ff68] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002ff80 JAL
         S.R1 = 0x2ff84
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ff68] = 7
@@ -8965,7 +11338,7 @@ EsoDoom.AotBlocks[0x2ff90] = function(S)
         -- 0x0002ff94 LUI
         S.R10 = 0x6a000
         -- 0x0002ff98 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002ff9c LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002ffa0 ADDI
@@ -8974,7 +11347,7 @@ EsoDoom.AotBlocks[0x2ff90] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002ffa8 JAL
         S.R1 = 0x2ffac
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ff90] = 7
@@ -8996,7 +11369,7 @@ EsoDoom.AotBlocks[0x2ffb8] = function(S)
         -- 0x0002ffbc LUI
         S.R10 = 0x6a000
         -- 0x0002ffc0 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002ffc4 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002ffc8 ADDI
@@ -9005,7 +11378,7 @@ EsoDoom.AotBlocks[0x2ffb8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002ffd0 JAL
         S.R1 = 0x2ffd4
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ffb8] = 7
@@ -9027,7 +11400,7 @@ EsoDoom.AotBlocks[0x2ffe0] = function(S)
         -- 0x0002ffe4 LUI
         S.R10 = 0x6a000
         -- 0x0002ffe8 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0002ffec LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x0002fff0 ADDI
@@ -9036,7 +11409,7 @@ EsoDoom.AotBlocks[0x2ffe0] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0002fff8 JAL
         S.R1 = 0x2fffc
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x2ffe0] = 7
@@ -9074,7 +11447,7 @@ EsoDoom.AotBlocks[0x30008] = function(S)
         -- 0x0003000c LUI
         S.R10 = 0x6a000
         -- 0x00030010 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x00030014 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x00030018 ADDI
@@ -9083,7 +11456,7 @@ EsoDoom.AotBlocks[0x30008] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x00030020 JAL
         S.R1 = 0x30024
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30008] = 7
@@ -9092,7 +11465,7 @@ EsoDoom.AotBlocks[0x3000c] = function(S)
         -- 0x0003000c LUI
         S.R10 = 0x6a000
         -- 0x00030010 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x00030014 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x00030018 ADDI
@@ -9101,14 +11474,14 @@ EsoDoom.AotBlocks[0x3000c] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x00030020 JAL
         S.R1 = 0x30024
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3000c] = 6
 
 EsoDoom.AotBlocks[0x30010] = function(S)
         -- 0x00030010 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x00030014 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x00030018 ADDI
@@ -9117,7 +11490,7 @@ EsoDoom.AotBlocks[0x30010] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x00030020 JAL
         S.R1 = 0x30024
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30010] = 5
@@ -9127,7 +11500,7 @@ EsoDoom.AotBlocks[0x3001c] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x00030020 JAL
         S.R1 = 0x30024
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3001c] = 2
@@ -9135,7 +11508,7 @@ EsoDoom.AotBlockInsnCounts[0x3001c] = 2
 EsoDoom.AotBlocks[0x30020] = function(S)
         -- 0x00030020 JAL
         S.R1 = 0x30024
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30020] = 1
@@ -9164,7 +11537,7 @@ EsoDoom.AotBlocks[0x30030] = function(S)
         -- 0x00030034 LUI
         S.R10 = 0x6a000
         -- 0x00030038 ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x0003003c LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x00030040 ADDI
@@ -9173,7 +11546,7 @@ EsoDoom.AotBlocks[0x30030] = function(S)
         S.R11 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
         -- 0x00030048 JAL
         S.R1 = 0x3004c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30030] = 7
@@ -9193,7 +11566,7 @@ EsoDoom.AotBlocks[0x30054] = function(S)
         -- 0x00030058 LUI
         S.R10 = 0x6a000
         -- 0x0003005c ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x00030060 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x00030064 ADDI
@@ -9202,7 +11575,7 @@ EsoDoom.AotBlocks[0x30054] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003006c JAL
         S.R1 = 0x30070
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30054] = 7
@@ -9211,7 +11584,7 @@ EsoDoom.AotBlocks[0x30058] = function(S)
         -- 0x00030058 LUI
         S.R10 = 0x6a000
         -- 0x0003005c ADDI
-        S.R10 = BitAnd((S.R10 + (-2004)), 0xFFFFFFFF)
+        S.R10 = BitAnd((S.R10 + (-2036)), 0xFFFFFFFF)
         -- 0x00030060 LW
         S.R13 = S.mem[(S.R15 + (12))] or 0
         -- 0x00030064 ADDI
@@ -9220,7 +11593,7 @@ EsoDoom.AotBlocks[0x30058] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003006c JAL
         S.R1 = 0x30070
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30058] = 6
@@ -9326,7 +11699,7 @@ EsoDoom.AotBlocks[0x300b4] = function(S)
         -- 0x000300b8 LUI
         S.R22 = 0x69000
         -- 0x000300bc ADDI
-        S.R22 = BitAnd((S.R22 + (2044)), 0xFFFFFFFF)
+        S.R22 = BitAnd((S.R22 + (2012)), 0xFFFFFFFF)
         -- 0x000300c0 ADDI
         S.R21 = BitAnd((S.R0 + (0)), 0xFFFFFFFF)
         -- 0x000300c4 ADDI
@@ -9375,7 +11748,7 @@ EsoDoom.AotBlocks[0x300b4] = function(S)
           end end
         -- 0x000300e4 JAL
         S.R1 = 0x300e8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x300b4] = 13
@@ -9429,7 +11802,7 @@ EsoDoom.AotBlocks[0x300c0] = function(S)
           end end
         -- 0x000300e4 JAL
         S.R1 = 0x300e8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x300c0] = 10
@@ -9477,7 +11850,7 @@ EsoDoom.AotBlocks[0x300cc] = function(S)
           end end
         -- 0x000300e4 JAL
         S.R1 = 0x300e8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x300cc] = 7
@@ -9526,7 +11899,7 @@ EsoDoom.AotBlocks[0x300f4] = function(S)
           end end
         -- 0x0003010c JAL
         S.R1 = 0x30110
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x300f4] = 7
@@ -9585,7 +11958,7 @@ EsoDoom.AotBlocks[0x3011c] = function(S)
           end end
         -- 0x00030134 JAL
         S.R1 = 0x30138
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3011c] = 7
@@ -9634,7 +12007,7 @@ EsoDoom.AotBlocks[0x30144] = function(S)
           end end
         -- 0x0003015c JAL
         S.R1 = 0x30160
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30144] = 7
@@ -9702,7 +12075,7 @@ EsoDoom.AotBlocks[0x3016c] = function(S)
           end end
         -- 0x00030184 JAL
         S.R1 = 0x30188
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3016c] = 7
@@ -9730,7 +12103,7 @@ EsoDoom.AotBlocks[0x30180] = function(S)
           end end
         -- 0x00030184 JAL
         S.R1 = 0x30188
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30180] = 2
@@ -9738,7 +12111,7 @@ EsoDoom.AotBlockInsnCounts[0x30180] = 2
 EsoDoom.AotBlocks[0x30184] = function(S)
         -- 0x00030184 JAL
         S.R1 = 0x30188
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30184] = 1
@@ -9796,7 +12169,7 @@ EsoDoom.AotBlocks[0x30194] = function(S)
           end end
         -- 0x000301ac JAL
         S.R1 = 0x301b0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30194] = 7
@@ -9855,7 +12228,7 @@ EsoDoom.AotBlocks[0x301bc] = function(S)
           end end
         -- 0x000301d4 JAL
         S.R1 = 0x301d8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x301bc] = 7
@@ -9863,7 +12236,7 @@ EsoDoom.AotBlockInsnCounts[0x301bc] = 7
 EsoDoom.AotBlocks[0x301d4] = function(S)
         -- 0x000301d4 JAL
         S.R1 = 0x301d8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x301d4] = 1
@@ -9912,7 +12285,7 @@ EsoDoom.AotBlocks[0x301e4] = function(S)
           end end
         -- 0x000301fc JAL
         S.R1 = 0x30200
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x301e4] = 7
@@ -9946,7 +12319,7 @@ EsoDoom.AotBlocks[0x301ec] = function(S)
           end end
         -- 0x000301fc JAL
         S.R1 = 0x30200
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x301ec] = 5
@@ -10005,7 +12378,7 @@ EsoDoom.AotBlocks[0x3020c] = function(S)
           end end
         -- 0x00030224 JAL
         S.R1 = 0x30228
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3020c] = 7
@@ -10041,7 +12414,7 @@ EsoDoom.AotBlocks[0x30210] = function(S)
           end end
         -- 0x00030224 JAL
         S.R1 = 0x30228
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30210] = 6
@@ -10090,7 +12463,7 @@ EsoDoom.AotBlocks[0x30234] = function(S)
           end end
         -- 0x0003024c JAL
         S.R1 = 0x30250
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30234] = 7
@@ -10149,7 +12522,7 @@ EsoDoom.AotBlocks[0x3025c] = function(S)
           end end
         -- 0x00030274 JAL
         S.R1 = 0x30278
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3025c] = 7
@@ -10198,7 +12571,7 @@ EsoDoom.AotBlocks[0x30284] = function(S)
           end end
         -- 0x0003029c JAL
         S.R1 = 0x302a0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30284] = 7
@@ -10257,7 +12630,7 @@ EsoDoom.AotBlocks[0x302ac] = function(S)
           end end
         -- 0x000302c4 JAL
         S.R1 = 0x302c8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x302ac] = 7
@@ -10306,7 +12679,7 @@ EsoDoom.AotBlocks[0x302d4] = function(S)
           end end
         -- 0x000302ec JAL
         S.R1 = 0x302f0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x302d4] = 7
@@ -10360,7 +12733,7 @@ EsoDoom.AotBlocks[0x30310] = function(S)
         S.R21 = BitAnd((S.R21 + (1)), 0xFFFFFFFF)
         -- 0x00030328 JAL
         S.R1 = 0x3032c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30310] = 7
@@ -10397,7 +12770,7 @@ EsoDoom.AotBlocks[0x30340] = function(S)
         -- 0x00030344 LUI
         S.R15 = 0x69000
         -- 0x00030348 ADDI
-        S.R15 = BitAnd((S.R15 + (2044)), 0xFFFFFFFF)
+        S.R15 = BitAnd((S.R15 + (2012)), 0xFFFFFFFF)
         -- 0x0003034c SW
         S.mem[(S.R2 + (48))] = S.R26
         -- 0x00030350 SW
@@ -10451,7 +12824,7 @@ EsoDoom.AotBlocks[0x3036c] = function(S)
           end end
         -- 0x00030384 JAL
         S.R1 = 0x30388
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3036c] = 7
@@ -10487,7 +12860,7 @@ EsoDoom.AotBlocks[0x30370] = function(S)
           end end
         -- 0x00030384 JAL
         S.R1 = 0x30388
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30370] = 6
@@ -10546,7 +12919,7 @@ EsoDoom.AotBlocks[0x30394] = function(S)
           end end
         -- 0x000303ac JAL
         S.R1 = 0x303b0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30394] = 7
@@ -10595,7 +12968,7 @@ EsoDoom.AotBlocks[0x303bc] = function(S)
           end end
         -- 0x000303d4 JAL
         S.R1 = 0x303d8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x303bc] = 7
@@ -10654,7 +13027,7 @@ EsoDoom.AotBlocks[0x303e4] = function(S)
           end end
         -- 0x000303fc JAL
         S.R1 = 0x30400
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x303e4] = 7
@@ -10686,7 +13059,7 @@ EsoDoom.AotBlocks[0x303f0] = function(S)
           end end
         -- 0x000303fc JAL
         S.R1 = 0x30400
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x303f0] = 4
@@ -10735,7 +13108,7 @@ EsoDoom.AotBlocks[0x3040c] = function(S)
           end end
         -- 0x00030424 JAL
         S.R1 = 0x30428
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3040c] = 7
@@ -10794,7 +13167,7 @@ EsoDoom.AotBlocks[0x30434] = function(S)
           end end
         -- 0x0003044c JAL
         S.R1 = 0x30450
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30434] = 7
@@ -10843,7 +13216,7 @@ EsoDoom.AotBlocks[0x3045c] = function(S)
           end end
         -- 0x00030474 JAL
         S.R1 = 0x30478
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3045c] = 7
@@ -10902,7 +13275,7 @@ EsoDoom.AotBlocks[0x30484] = function(S)
           end end
         -- 0x0003049c JAL
         S.R1 = 0x304a0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30484] = 7
@@ -10951,7 +13324,7 @@ EsoDoom.AotBlocks[0x304ac] = function(S)
           end end
         -- 0x000304c4 JAL
         S.R1 = 0x304c8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x304ac] = 7
@@ -11035,7 +13408,7 @@ EsoDoom.AotBlocks[0x304ec] = function(S)
           end end
         -- 0x00030504 JAL
         S.R1 = 0x30508
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x304ec] = 7
@@ -11084,7 +13457,7 @@ EsoDoom.AotBlocks[0x30514] = function(S)
           end end
         -- 0x0003052c JAL
         S.R1 = 0x30530
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30514] = 7
@@ -11143,7 +13516,7 @@ EsoDoom.AotBlocks[0x3053c] = function(S)
           end end
         -- 0x00030554 JAL
         S.R1 = 0x30558
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3053c] = 7
@@ -11192,7 +13565,7 @@ EsoDoom.AotBlocks[0x30564] = function(S)
           end end
         -- 0x0003057c JAL
         S.R1 = 0x30580
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30564] = 7
@@ -11251,7 +13624,7 @@ EsoDoom.AotBlocks[0x3058c] = function(S)
           end end
         -- 0x000305a4 JAL
         S.R1 = 0x305a8
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x3058c] = 7
@@ -11300,7 +13673,7 @@ EsoDoom.AotBlocks[0x305b4] = function(S)
           end end
         -- 0x000305cc JAL
         S.R1 = 0x305d0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x305b4] = 7
@@ -11411,7 +13784,7 @@ EsoDoom.AotBlocks[0x305ec] = function(S)
           end end
         -- 0x00030618 JAL
         S.R1 = 0x3061c
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x305ec] = 12
@@ -11440,7 +13813,7 @@ EsoDoom.AotBlocks[0x30628] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003063c JAL
         S.R1 = 0x30640
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30628] = 6
@@ -11467,7 +13840,7 @@ EsoDoom.AotBlocks[0x30648] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003065c JAL
         S.R1 = 0x30660
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30648] = 6
@@ -11494,7 +13867,7 @@ EsoDoom.AotBlocks[0x30668] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003067c JAL
         S.R1 = 0x30680
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30668] = 6
@@ -11521,7 +13894,7 @@ EsoDoom.AotBlocks[0x30688] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003069c JAL
         S.R1 = 0x306a0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30688] = 6
@@ -11548,7 +13921,7 @@ EsoDoom.AotBlocks[0x306a8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x000306bc JAL
         S.R1 = 0x306c0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x306a8] = 6
@@ -11575,7 +13948,7 @@ EsoDoom.AotBlocks[0x306c8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x000306dc JAL
         S.R1 = 0x306e0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x306c8] = 6
@@ -11602,7 +13975,7 @@ EsoDoom.AotBlocks[0x306e8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x000306fc JAL
         S.R1 = 0x30700
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x306e8] = 6
@@ -11629,7 +14002,7 @@ EsoDoom.AotBlocks[0x30708] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003071c JAL
         S.R1 = 0x30720
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30708] = 6
@@ -11656,7 +14029,7 @@ EsoDoom.AotBlocks[0x30728] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003073c JAL
         S.R1 = 0x30740
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30728] = 6
@@ -11683,7 +14056,7 @@ EsoDoom.AotBlocks[0x30748] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003075c JAL
         S.R1 = 0x30760
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30748] = 6
@@ -11710,7 +14083,7 @@ EsoDoom.AotBlocks[0x30768] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0003077c JAL
         S.R1 = 0x30780
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30768] = 6
@@ -11737,7 +14110,7 @@ EsoDoom.AotBlocks[0x30788] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0003079c JAL
         S.R1 = 0x307a0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30788] = 6
@@ -11764,7 +14137,7 @@ EsoDoom.AotBlocks[0x307a8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x000307bc JAL
         S.R1 = 0x307c0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x307a8] = 6
@@ -11791,7 +14164,7 @@ EsoDoom.AotBlocks[0x307c8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x000307dc JAL
         S.R1 = 0x307e0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x307c8] = 6
@@ -11799,7 +14172,7 @@ EsoDoom.AotBlockInsnCounts[0x307c8] = 6
 EsoDoom.AotBlocks[0x307dc] = function(S)
         -- 0x000307dc JAL
         S.R1 = 0x307e0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x307dc] = 1
@@ -11826,7 +14199,7 @@ EsoDoom.AotBlocks[0x307e8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x000307fc JAL
         S.R1 = 0x30800
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x307e8] = 6
@@ -11842,7 +14215,7 @@ EsoDoom.AotBlocks[0x307ec] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x000307fc JAL
         S.R1 = 0x30800
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x307ec] = 5
@@ -11869,7 +14242,7 @@ EsoDoom.AotBlocks[0x30808] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0003081c JAL
         S.R1 = 0x30820
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30808] = 6
@@ -11896,7 +14269,7 @@ EsoDoom.AotBlocks[0x30828] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003083c JAL
         S.R1 = 0x30840
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30828] = 6
@@ -11923,7 +14296,7 @@ EsoDoom.AotBlocks[0x30848] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003085c JAL
         S.R1 = 0x30860
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30848] = 6
@@ -11950,7 +14323,7 @@ EsoDoom.AotBlocks[0x30868] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003087c JAL
         S.R1 = 0x30880
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30868] = 6
@@ -11977,7 +14350,7 @@ EsoDoom.AotBlocks[0x30888] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x0003089c JAL
         S.R1 = 0x308a0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30888] = 6
@@ -12004,7 +14377,7 @@ EsoDoom.AotBlocks[0x308a8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x000308bc JAL
         S.R1 = 0x308c0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x308a8] = 6
@@ -12031,7 +14404,7 @@ EsoDoom.AotBlocks[0x308c8] = function(S)
         S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
         -- 0x000308dc JAL
         S.R1 = 0x308e0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x308c8] = 6
@@ -12058,7 +14431,7 @@ EsoDoom.AotBlocks[0x308e8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x000308fc JAL
         S.R1 = 0x30900
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x308e8] = 6
@@ -12085,7 +14458,7 @@ EsoDoom.AotBlocks[0x30908] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0003091c JAL
         S.R1 = 0x30920
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30908] = 6
@@ -12112,7 +14485,7 @@ EsoDoom.AotBlocks[0x30928] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0003093c JAL
         S.R1 = 0x30940
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30928] = 6
@@ -12139,7 +14512,7 @@ EsoDoom.AotBlocks[0x30948] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0003095c JAL
         S.R1 = 0x30960
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30948] = 6
@@ -12166,7 +14539,7 @@ EsoDoom.AotBlocks[0x30968] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0003097c JAL
         S.R1 = 0x30980
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30968] = 6
@@ -12193,7 +14566,7 @@ EsoDoom.AotBlocks[0x30988] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x0003099c JAL
         S.R1 = 0x309a0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30988] = 6
@@ -12220,7 +14593,7 @@ EsoDoom.AotBlocks[0x309a8] = function(S)
         S.R10 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
         -- 0x000309bc JAL
         S.R1 = 0x309c0
-        S.pc = 0x52fd4
+        S.pc = 0x52fb4
         return
 end
 EsoDoom.AotBlockInsnCounts[0x309a8] = 6
@@ -12342,7 +14715,7 @@ EsoDoom.AotBlocks[0x30a3c] = function(S)
         -- 0x00030a40 LUI
         S.R21 = 0x6a000
         -- 0x00030a44 ADDI
-        S.R21 = BitAnd((S.R21 + (-2004)), 0xFFFFFFFF)
+        S.R21 = BitAnd((S.R21 + (-2036)), 0xFFFFFFFF)
         -- 0x00030a48 ADDI
         S.R20 = BitAnd((S.R0 + (0)), 0xFFFFFFFF)
         -- 0x00030a4c ADDI
@@ -12359,7 +14732,7 @@ EsoDoom.AotBlocks[0x30a3c] = function(S)
         S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
         -- 0x00030a64 JAL
         S.R1 = 0x30a68
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30a3c] = 11
@@ -12375,7 +14748,7 @@ EsoDoom.AotBlocks[0x30a54] = function(S)
         S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
         -- 0x00030a64 JAL
         S.R1 = 0x30a68
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30a54] = 5
@@ -12405,7 +14778,7 @@ EsoDoom.AotBlocks[0x30a74] = function(S)
           S.R25 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x00030a88 JAL
         S.R1 = 0x30a8c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30a74] = 6
@@ -12443,7 +14816,7 @@ EsoDoom.AotBlocks[0x30a98] = function(S)
         S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
         -- 0x00030abc JAL
         S.R1 = 0x30ac0
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30a98] = 10
@@ -12473,7 +14846,7 @@ EsoDoom.AotBlocks[0x30acc] = function(S)
           S.R25 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x00030ae0 JAL
         S.R1 = 0x30ae4
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30acc] = 6
@@ -12511,7 +14884,7 @@ EsoDoom.AotBlocks[0x30af0] = function(S)
         S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
         -- 0x00030b14 JAL
         S.R1 = 0x30b18
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30af0] = 10
@@ -12541,7 +14914,7 @@ EsoDoom.AotBlocks[0x30b24] = function(S)
           S.R25 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x00030b38 JAL
         S.R1 = 0x30b3c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30b24] = 6
@@ -12599,7 +14972,7 @@ EsoDoom.AotBlocks[0x30b48] = function(S)
         S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
         -- 0x00030b68 JAL
         S.R1 = 0x30b6c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30b48] = 9
@@ -12629,7 +15002,7 @@ EsoDoom.AotBlocks[0x30b78] = function(S)
           S.R25 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x00030b8c JAL
         S.R1 = 0x30b90
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30b78] = 6
@@ -12687,7 +15060,7 @@ EsoDoom.AotBlocks[0x30b9c] = function(S)
         S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
         -- 0x00030bbc JAL
         S.R1 = 0x30bc0
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30b9c] = 9
@@ -12717,7 +15090,7 @@ EsoDoom.AotBlocks[0x30bcc] = function(S)
           S.R25 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x00030be0 JAL
         S.R1 = 0x30be4
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30bcc] = 6
@@ -12775,7 +15148,7 @@ EsoDoom.AotBlocks[0x30bf0] = function(S)
         S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
         -- 0x00030c10 JAL
         S.R1 = 0x30c14
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30bf0] = 9
@@ -12805,7 +15178,7 @@ EsoDoom.AotBlocks[0x30c20] = function(S)
           S.R25 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x00030c34 JAL
         S.R1 = 0x30c38
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30c20] = 6
@@ -12816,7 +15189,7 @@ EsoDoom.AotBlocks[0x30c30] = function(S)
           S.R25 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x00030c34 JAL
         S.R1 = 0x30c38
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30c30] = 2
@@ -12874,7 +15247,7 @@ EsoDoom.AotBlocks[0x30c44] = function(S)
         S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
         -- 0x00030c64 JAL
         S.R1 = 0x30c68
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30c44] = 9
@@ -12904,7 +15277,7 @@ EsoDoom.AotBlocks[0x30c74] = function(S)
           S.R25 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
         -- 0x00030c88 JAL
         S.R1 = 0x30c8c
-        S.pc = 0x52848
+        S.pc = 0x52828
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30c74] = 6
@@ -12977,2641 +15350,4 @@ EsoDoom.AotBlocks[0x30cbc] = function(S)
         return
 end
 EsoDoom.AotBlockInsnCounts[0x30cbc] = 2
-
-EsoDoom.AotBlocks[0x30cc4] = function(S)
-        -- 0x00030cc4 LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00030cc8 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00030ccc ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030cd0 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x00030cd4 ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00030cd8 ADDI
-        S.R20 = BitAnd((S.R20 + (1)), 0xFFFFFFFF)
-        -- 0x00030cdc JAL
-        S.R1 = 0x30ce0
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30cc4] = 7
-
-EsoDoom.AotBlocks[0x30ce0] = function(S)
-        -- 0x00030ce0 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030ce4 LW
-        S.R14 = S.mem[(S.R3 + (-188))] or 0
-        -- 0x00030ce8 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00030cec SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030cf0 OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R25), 0xFFFFFFFF)
-        -- 0x00030cf4 SH
-        do local a = S.R19 + (16)
-          local v = S.R15; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            local newv = (math.floor(old / 0x10000) * 0x10000) + (v % 0x10000)
-            S.mem[a] = newv
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low8 = old % 0x100
-            local high8 = math.floor(old / 0x1000000)
-            local mid = v % 0x10000
-            S.mem[base] = low8 + ((mid % 0x100) * 0x100)
-                       + (math.floor(mid / 0x100) * 0x10000)
-                       + (high8 * 0x1000000)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x10000) + ((v % 0x10000) * 0x10000)
-          else
-            local base1 = a - 3; local old1 = S.mem[base1] or 0
-            S.mem[base1] = (old1 % 0x1000000) + ((v % 0x100) * 0x1000000)
-            local base2 = a + 1; local old2 = S.mem[base2] or 0
-            S.mem[base2] = (old2 - (old2 % 0x100)) + (math.floor(v / 0x100) % 0x100)
-          end end
-        -- 0x00030cf8 SW
-        S.mem[(S.R19 + (76))] = S.R0
-        -- 0x00030cfc SW
-        S.mem[(S.R19 + (24))] = S.R0
-        -- 0x00030d00 BLT
-        do local a = S.R20; local b = S.R14
-          if a >= 0x80000000 then a = a - 0x100000000 end
-          if b >= 0x80000000 then b = b - 0x100000000 end
-          if a < b then S.pc = 0x30cbc else S.pc = 0x30d04 end end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30ce0] = 9
-
-EsoDoom.AotBlocks[0x30d04] = function(S)
-        -- 0x00030d04 LW
-        S.R15 = S.mem[(S.R3 + (-212))] or 0
-        -- 0x00030d08 BGE
-        do local a = S.R0; local b = S.R15
-          if a >= 0x80000000 then a = a - 0x100000000 end
-          if b >= 0x80000000 then b = b - 0x100000000 end
-          if a >= b then S.pc = 0x313c4 else S.pc = 0x30d0c end end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30d04] = 2
-
-EsoDoom.AotBlocks[0x30d0c] = function(S)
-        -- 0x00030d0c LW
-        S.R21 = S.mem[(S.R3 + (-216))] or 0
-        -- 0x00030d10 LUI
-        S.R15 = 0x6a000
-        -- 0x00030d14 ADDI
-        S.R15 = BitAnd((S.R15 + (-2004)), 0xFFFFFFFF)
-        -- 0x00030d18 SW
-        S.mem[(S.R2 + (44))] = S.R27
-        -- 0x00030d1c SW
-        S.mem[(S.R2 + (48))] = S.R26
-        -- 0x00030d20 SW
-        S.mem[(S.R2 + (12))] = S.R15
-        -- 0x00030d24 ADDI
-        S.R21 = BitAnd((S.R21 + (26)), 0xFFFFFFFF)
-        -- 0x00030d28 ADDI
-        S.R24 = BitAnd((S.R0 + (0)), 0xFFFFFFFF)
-        -- 0x00030d2c ADDI
-        S.R9 = BitAnd((S.R2 + (31)), 0xFFFFFFFF)
-        -- 0x00030d30 ADDI
-        S.R23 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030d34 JAL
-        S.pc = 0x30edc
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30d0c] = 11
-
-EsoDoom.AotBlocks[0x30d38] = function(S)
-        -- 0x00030d38 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030d3c ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030d40 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030d44 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030d48 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R26 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030d4c JAL
-        S.R1 = 0x30d50
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30d38] = 6
-
-EsoDoom.AotBlocks[0x30d50] = function(S)
-        -- 0x00030d50 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030d54 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030d58 BEQ
-        if S.R10 == S.R0 then S.pc = 0x3111c else S.pc = 0x30d5c end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30d50] = 3
-
-EsoDoom.AotBlocks[0x30d5c] = function(S)
-        -- 0x00030d5c LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030d60 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030d64 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030d68 SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030d6c OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R26), 0xFFFFFFFF)
-        -- 0x00030d70 SLLI
-        S.R15 = BitAnd((S.R15 * 65536), 0xFFFFFFFF)
-        -- 0x00030d74 SW
-        S.mem[(S.R19 + (0))] = S.R15
-        -- 0x00030d78 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030d7c ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030d80 JAL
-        S.R1 = 0x30d84
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30d5c] = 10
-
-EsoDoom.AotBlocks[0x30d84] = function(S)
-        -- 0x00030d84 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030d88 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030d8c BEQ
-        if S.R10 == S.R0 then S.pc = 0x3113c else S.pc = 0x30d90 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30d84] = 3
-
-EsoDoom.AotBlocks[0x30d90] = function(S)
-        -- 0x00030d90 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030d94 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030d98 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030d9c ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030da0 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R26 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030da4 JAL
-        S.R1 = 0x30da8
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30d90] = 6
-
-EsoDoom.AotBlocks[0x30da8] = function(S)
-        -- 0x00030da8 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030dac OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030db0 BEQ
-        if S.R10 == S.R0 then S.pc = 0x310fc else S.pc = 0x30db4 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30da8] = 3
-
-EsoDoom.AotBlocks[0x30db4] = function(S)
-        -- 0x00030db4 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030db8 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030dbc ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030dc0 SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030dc4 OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R26), 0xFFFFFFFF)
-        -- 0x00030dc8 SLLI
-        S.R15 = BitAnd((S.R15 * 65536), 0xFFFFFFFF)
-        -- 0x00030dcc SW
-        S.mem[(S.R19 + (4))] = S.R15
-        -- 0x00030dd0 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030dd4 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030dd8 JAL
-        S.R1 = 0x30ddc
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30db4] = 10
-
-EsoDoom.AotBlocks[0x30ddc] = function(S)
-        -- 0x00030ddc LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030de0 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030de4 BEQ
-        if S.R10 == S.R0 then S.pc = 0x310dc else S.pc = 0x30de8 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30ddc] = 3
-
-EsoDoom.AotBlocks[0x30de8] = function(S)
-        -- 0x00030de8 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030dec ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030df0 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030df4 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030df8 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R26 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030dfc JAL
-        S.R1 = 0x30e00
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30de8] = 6
-
-EsoDoom.AotBlocks[0x30e00] = function(S)
-        -- 0x00030e00 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030e04 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030e08 BEQ
-        if S.R10 == S.R0 then S.pc = 0x310bc else S.pc = 0x30e0c end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30e00] = 3
-
-EsoDoom.AotBlocks[0x30e0c] = function(S)
-        -- 0x00030e0c LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030e10 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030e14 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030e18 SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030e1c OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R26), 0xFFFFFFFF)
-        -- 0x00030e20 SH
-        do local a = S.R19 + (8)
-          local v = S.R15; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            local newv = (math.floor(old / 0x10000) * 0x10000) + (v % 0x10000)
-            S.mem[a] = newv
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low8 = old % 0x100
-            local high8 = math.floor(old / 0x1000000)
-            local mid = v % 0x10000
-            S.mem[base] = low8 + ((mid % 0x100) * 0x100)
-                       + (math.floor(mid / 0x100) * 0x10000)
-                       + (high8 * 0x1000000)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x10000) + ((v % 0x10000) * 0x10000)
-          else
-            local base1 = a - 3; local old1 = S.mem[base1] or 0
-            S.mem[base1] = (old1 % 0x1000000) + ((v % 0x100) * 0x1000000)
-            local base2 = a + 1; local old2 = S.mem[base2] or 0
-            S.mem[base2] = (old2 - (old2 % 0x100)) + (math.floor(v / 0x100) % 0x100)
-          end end
-        -- 0x00030e24 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030e28 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030e2c JAL
-        S.R1 = 0x30e30
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30e0c] = 9
-
-EsoDoom.AotBlocks[0x30e30] = function(S)
-        -- 0x00030e30 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030e34 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030e38 BEQ
-        if S.R10 == S.R0 then S.pc = 0x3109c else S.pc = 0x30e3c end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30e30] = 3
-
-EsoDoom.AotBlocks[0x30e3c] = function(S)
-        -- 0x00030e3c LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030e40 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030e44 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030e48 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030e4c LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R26 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030e50 JAL
-        S.R1 = 0x30e54
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30e3c] = 6
-
-EsoDoom.AotBlocks[0x30e54] = function(S)
-        -- 0x00030e54 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030e58 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030e5c BEQ
-        if S.R10 == S.R0 then S.pc = 0x3107c else S.pc = 0x30e60 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30e54] = 3
-
-EsoDoom.AotBlocks[0x30e60] = function(S)
-        -- 0x00030e60 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030e64 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030e68 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030e6c SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030e70 OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R26), 0xFFFFFFFF)
-        -- 0x00030e74 SH
-        do local a = S.R19 + (10)
-          local v = S.R15; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            local newv = (math.floor(old / 0x10000) * 0x10000) + (v % 0x10000)
-            S.mem[a] = newv
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low8 = old % 0x100
-            local high8 = math.floor(old / 0x1000000)
-            local mid = v % 0x10000
-            S.mem[base] = low8 + ((mid % 0x100) * 0x100)
-                       + (math.floor(mid / 0x100) * 0x10000)
-                       + (high8 * 0x1000000)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x10000) + ((v % 0x10000) * 0x10000)
-          else
-            local base1 = a - 3; local old1 = S.mem[base1] or 0
-            S.mem[base1] = (old1 % 0x1000000) + ((v % 0x100) * 0x1000000)
-            local base2 = a + 1; local old2 = S.mem[base2] or 0
-            S.mem[base2] = (old2 - (old2 % 0x100)) + (math.floor(v / 0x100) % 0x100)
-          end end
-        -- 0x00030e78 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030e7c ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030e80 JAL
-        S.R1 = 0x30e84
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30e60] = 9
-
-EsoDoom.AotBlocks[0x30e84] = function(S)
-        -- 0x00030e84 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030e88 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030e8c BEQ
-        if S.R10 == S.R0 then S.pc = 0x3105c else S.pc = 0x30e90 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30e84] = 3
-
-EsoDoom.AotBlocks[0x30e90] = function(S)
-        -- 0x00030e90 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030e94 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030e98 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030e9c ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030ea0 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R26 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030ea4 JAL
-        S.R1 = 0x30ea8
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30e90] = 6
-
-EsoDoom.AotBlocks[0x30ea8] = function(S)
-        -- 0x00030ea8 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030eac OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030eb0 BEQ
-        if S.R10 == S.R0 then S.pc = 0x3103c else S.pc = 0x30eb4 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30ea8] = 3
-
-EsoDoom.AotBlocks[0x30eb4] = function(S)
-        -- 0x00030eb4 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030eb8 SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030ebc OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R26), 0xFFFFFFFF)
-        -- 0x00030ec0 SH
-        do local a = S.R19 + (12)
-          local v = S.R15; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            local newv = (math.floor(old / 0x10000) * 0x10000) + (v % 0x10000)
-            S.mem[a] = newv
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low8 = old % 0x100
-            local high8 = math.floor(old / 0x1000000)
-            local mid = v % 0x10000
-            S.mem[base] = low8 + ((mid % 0x100) * 0x100)
-                       + (math.floor(mid / 0x100) * 0x10000)
-                       + (high8 * 0x1000000)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x10000) + ((v % 0x10000) * 0x10000)
-          else
-            local base1 = a - 3; local old1 = S.mem[base1] or 0
-            S.mem[base1] = (old1 % 0x1000000) + ((v % 0x100) * 0x1000000)
-            local base2 = a + 1; local old2 = S.mem[base2] or 0
-            S.mem[base2] = (old2 - (old2 % 0x100)) + (math.floor(v / 0x100) % 0x100)
-          end end
-        -- 0x00030ec4 ADDI
-        S.R20 = BitAnd((S.R20 + (2)), 0xFFFFFFFF)
-        -- 0x00030ec8 BNE
-        if S.R20 ~= S.R21 then S.pc = 0x30fe0 else S.pc = 0x30ecc end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30eb4] = 6
-
-EsoDoom.AotBlocks[0x30ec4] = function(S)
-        -- 0x00030ec4 ADDI
-        S.R20 = BitAnd((S.R20 + (2)), 0xFFFFFFFF)
-        -- 0x00030ec8 BNE
-        if S.R20 ~= S.R21 then S.pc = 0x30fe0 else S.pc = 0x30ecc end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30ec4] = 2
-
-EsoDoom.AotBlocks[0x30ecc] = function(S)
-        -- 0x00030ecc LW
-        S.R15 = S.mem[(S.R3 + (-212))] or 0
-        -- 0x00030ed0 ADDI
-        S.R24 = BitAnd((S.R24 + (1)), 0xFFFFFFFF)
-        -- 0x00030ed4 ADDI
-        S.R21 = BitAnd((S.R21 + (64)), 0xFFFFFFFF)
-        -- 0x00030ed8 BGE
-        do local a = S.R24; local b = S.R15
-          if a >= 0x80000000 then a = a - 0x100000000 end
-          if b >= 0x80000000 then b = b - 0x100000000 end
-          if a >= b then S.pc = 0x313bc else S.pc = 0x30edc end end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30ecc] = 4
-
-EsoDoom.AotBlocks[0x30edc] = function(S)
-        -- 0x00030edc LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030ee0 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030ee4 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030ee8 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030eec JAL
-        S.R1 = 0x30ef0
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30edc] = 5
-
-EsoDoom.AotBlocks[0x30ef0] = function(S)
-        -- 0x00030ef0 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030ef4 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030ef8 BEQ
-        if S.R10 == S.R0 then S.pc = 0x312bc else S.pc = 0x30efc end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30ef0] = 3
-
-EsoDoom.AotBlocks[0x30efc] = function(S)
-        -- 0x00030efc LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030f00 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030f04 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030f08 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030f0c LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R19 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030f10 JAL
-        S.R1 = 0x30f14
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30efc] = 6
-
-EsoDoom.AotBlocks[0x30f14] = function(S)
-        -- 0x00030f14 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030f18 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030f1c BEQ
-        if S.R10 == S.R0 then S.pc = 0x3129c else S.pc = 0x30f20 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30f14] = 3
-
-EsoDoom.AotBlocks[0x30f20] = function(S)
-        -- 0x00030f20 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030f24 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030f28 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030f2c SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030f30 OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R19), 0xFFFFFFFF)
-        -- 0x00030f34 SH
-        do local a = S.R21 + (-10)
-          local v = S.R15; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            local newv = (math.floor(old / 0x10000) * 0x10000) + (v % 0x10000)
-            S.mem[a] = newv
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low8 = old % 0x100
-            local high8 = math.floor(old / 0x1000000)
-            local mid = v % 0x10000
-            S.mem[base] = low8 + ((mid % 0x100) * 0x100)
-                       + (math.floor(mid / 0x100) * 0x10000)
-                       + (high8 * 0x1000000)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x10000) + ((v % 0x10000) * 0x10000)
-          else
-            local base1 = a - 3; local old1 = S.mem[base1] or 0
-            S.mem[base1] = (old1 % 0x1000000) + ((v % 0x100) * 0x1000000)
-            local base2 = a + 1; local old2 = S.mem[base2] or 0
-            S.mem[base2] = (old2 - (old2 % 0x100)) + (math.floor(v / 0x100) % 0x100)
-          end end
-        -- 0x00030f38 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030f3c ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030f40 JAL
-        S.R1 = 0x30f44
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30f20] = 9
-
-EsoDoom.AotBlocks[0x30f44] = function(S)
-        -- 0x00030f44 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030f48 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030f4c BEQ
-        if S.R10 == S.R0 then S.pc = 0x3127c else S.pc = 0x30f50 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30f44] = 3
-
-EsoDoom.AotBlocks[0x30f50] = function(S)
-        -- 0x00030f50 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030f54 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030f58 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030f5c ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030f60 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R19 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030f64 JAL
-        S.R1 = 0x30f68
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30f50] = 6
-
-EsoDoom.AotBlocks[0x30f68] = function(S)
-        -- 0x00030f68 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030f6c OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030f70 BEQ
-        if S.R10 == S.R0 then S.pc = 0x3125c else S.pc = 0x30f74 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30f68] = 3
-
-EsoDoom.AotBlocks[0x30f74] = function(S)
-        -- 0x00030f74 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030f78 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030f7c ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030f80 SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030f84 OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R19), 0xFFFFFFFF)
-        -- 0x00030f88 SH
-        do local a = S.R21 + (-8)
-          local v = S.R15; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            local newv = (math.floor(old / 0x10000) * 0x10000) + (v % 0x10000)
-            S.mem[a] = newv
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low8 = old % 0x100
-            local high8 = math.floor(old / 0x1000000)
-            local mid = v % 0x10000
-            S.mem[base] = low8 + ((mid % 0x100) * 0x100)
-                       + (math.floor(mid / 0x100) * 0x10000)
-                       + (high8 * 0x1000000)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x10000) + ((v % 0x10000) * 0x10000)
-          else
-            local base1 = a - 3; local old1 = S.mem[base1] or 0
-            S.mem[base1] = (old1 % 0x1000000) + ((v % 0x100) * 0x1000000)
-            local base2 = a + 1; local old2 = S.mem[base2] or 0
-            S.mem[base2] = (old2 - (old2 % 0x100)) + (math.floor(v / 0x100) % 0x100)
-          end end
-        -- 0x00030f8c ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030f90 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030f94 JAL
-        S.R1 = 0x30f98
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30f74] = 9
-
-EsoDoom.AotBlocks[0x30f98] = function(S)
-        -- 0x00030f98 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030f9c OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030fa0 BEQ
-        if S.R10 == S.R0 then S.pc = 0x3123c else S.pc = 0x30fa4 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30f98] = 3
-
-EsoDoom.AotBlocks[0x30fa4] = function(S)
-        -- 0x00030fa4 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030fa8 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030fac ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00030fb0 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00030fb4 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R19 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030fb8 JAL
-        S.R1 = 0x30fbc
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30fa4] = 6
-
-EsoDoom.AotBlocks[0x30fbc] = function(S)
-        -- 0x00030fbc LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00030fc0 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00030fc4 BEQ
-        if S.R10 == S.R0 then S.pc = 0x3121c else S.pc = 0x30fc8 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30fbc] = 3
-
-EsoDoom.AotBlocks[0x30fc8] = function(S)
-        -- 0x00030fc8 LBU
-        do local a = S.R2 + (31); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x00030fcc ADDI
-        S.R20 = BitAnd((S.R21 + (-4)), 0xFFFFFFFF)
-        -- 0x00030fd0 ADDI
-        S.R25 = BitAnd((S.R0 + (-1)), 0xFFFFFFFF)
-        -- 0x00030fd4 SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x00030fd8 OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R19), 0xFFFFFFFF)
-        -- 0x00030fdc SH
-        do local a = S.R21 + (-6)
-          local v = S.R15; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            local newv = (math.floor(old / 0x10000) * 0x10000) + (v % 0x10000)
-            S.mem[a] = newv
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low8 = old % 0x100
-            local high8 = math.floor(old / 0x1000000)
-            local mid = v % 0x10000
-            S.mem[base] = low8 + ((mid % 0x100) * 0x100)
-                       + (math.floor(mid / 0x100) * 0x10000)
-                       + (high8 * 0x1000000)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x10000) + ((v % 0x10000) * 0x10000)
-          else
-            local base1 = a - 3; local old1 = S.mem[base1] or 0
-            S.mem[base1] = (old1 % 0x1000000) + ((v % 0x100) * 0x1000000)
-            local base2 = a + 1; local old2 = S.mem[base2] or 0
-            S.mem[base2] = (old2 - (old2 % 0x100)) + (math.floor(v / 0x100) % 0x100)
-          end end
-        -- 0x00030fe0 LH
-        do local a = S.R20 + (0); local m = a % 4
-          local h
-          if m == 3 then
-            local p1 = math.floor((S.mem[a-3] or 0) / 16777216)
-            local p2 = ((S.mem[a+1] or 0) % 256) * 256
-            h = p1 + p2
-          else
-            h = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 65536
-          end
-          if h >= 0x8000 then h = h + 0xFFFF0000 end
-          S.R14 = h end
-        -- 0x00030fe4 BEQ
-        if S.R14 == S.R25 then S.pc = 0x30ec4 else S.pc = 0x30fe8 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30fc8] = 8
-
-EsoDoom.AotBlocks[0x30fe0] = function(S)
-        -- 0x00030fe0 LH
-        do local a = S.R20 + (0); local m = a % 4
-          local h
-          if m == 3 then
-            local p1 = math.floor((S.mem[a-3] or 0) / 16777216)
-            local p2 = ((S.mem[a+1] or 0) % 256) * 256
-            h = p1 + p2
-          else
-            h = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 65536
-          end
-          if h >= 0x8000 then h = h + 0xFFFF0000 end
-          S.R14 = h end
-        -- 0x00030fe4 BEQ
-        if S.R14 == S.R25 then S.pc = 0x30ec4 else S.pc = 0x30fe8 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30fe0] = 2
-
-EsoDoom.AotBlocks[0x30fe8] = function(S)
-        -- 0x00030fe8 LW
-        S.R19 = S.mem[(S.R3 + (-224))] or 0
-        -- 0x00030fec SLLI
-        S.R15 = BitAnd((S.R14 * 4), 0xFFFFFFFF)
-        -- 0x00030ff0 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00030ff4 ADD
-        S.R15 = BitAnd((S.R15 + S.R14), 0xFFFFFFFF)
-        -- 0x00030ff8 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00030ffc SLLI
-        S.R15 = BitAnd((S.R15 * 4), 0xFFFFFFFF)
-        -- 0x00031000 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00031004 ADDI
-        S.R10 = BitAnd((S.R9 + (0)), 0xFFFFFFFF)
-        -- 0x00031008 ADD
-        S.R19 = BitAnd((S.R19 + S.R15), 0xFFFFFFFF)
-        -- 0x0003100c JAL
-        S.R1 = 0x31010
-        S.pc = 0x52848
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x30fe8] = 10
-
-EsoDoom.AotBlocks[0x31010] = function(S)
-        -- 0x00031010 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00031014 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00031018 BNE
-        if S.R10 ~= S.R0 then S.pc = 0x30d38 else S.pc = 0x3101c end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31010] = 3
-
-EsoDoom.AotBlocks[0x3101c] = function(S)
-        -- 0x0003101c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031020 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031024 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031028 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003102c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031030 JAL
-        S.R1 = 0x31034
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3101c] = 6
-
-EsoDoom.AotBlocks[0x31034] = function(S)
-        -- 0x00031034 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031038 JAL
-        S.pc = 0x30d38
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31034] = 2
-
-EsoDoom.AotBlocks[0x3103c] = function(S)
-        -- 0x0003103c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031040 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031044 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031048 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003104c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031050 JAL
-        S.R1 = 0x31054
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3103c] = 6
-
-EsoDoom.AotBlocks[0x31054] = function(S)
-        -- 0x00031054 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031058 JAL
-        S.pc = 0x30eb4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31054] = 2
-
-EsoDoom.AotBlocks[0x3105c] = function(S)
-        -- 0x0003105c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031060 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031064 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031068 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003106c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031070 JAL
-        S.R1 = 0x31074
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3105c] = 6
-
-EsoDoom.AotBlocks[0x31074] = function(S)
-        -- 0x00031074 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031078 JAL
-        S.pc = 0x30e90
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31074] = 2
-
-EsoDoom.AotBlocks[0x3107c] = function(S)
-        -- 0x0003107c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031080 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031084 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031088 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003108c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031090 JAL
-        S.R1 = 0x31094
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3107c] = 6
-
-EsoDoom.AotBlocks[0x31094] = function(S)
-        -- 0x00031094 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031098 JAL
-        S.pc = 0x30e60
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31094] = 2
-
-EsoDoom.AotBlocks[0x3109c] = function(S)
-        -- 0x0003109c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000310a0 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x000310a4 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000310a8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000310ac ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000310b0 JAL
-        S.R1 = 0x310b4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3109c] = 6
-
-EsoDoom.AotBlocks[0x310b4] = function(S)
-        -- 0x000310b4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000310b8 JAL
-        S.pc = 0x30e3c
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x310b4] = 2
-
-EsoDoom.AotBlocks[0x310bc] = function(S)
-        -- 0x000310bc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000310c0 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x000310c4 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000310c8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000310cc ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000310d0 JAL
-        S.R1 = 0x310d4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x310bc] = 6
-
-EsoDoom.AotBlocks[0x310d4] = function(S)
-        -- 0x000310d4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000310d8 JAL
-        S.pc = 0x30e0c
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x310d4] = 2
-
-EsoDoom.AotBlocks[0x310dc] = function(S)
-        -- 0x000310dc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000310e0 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x000310e4 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000310e8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000310ec ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000310f0 JAL
-        S.R1 = 0x310f4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x310dc] = 6
-
-EsoDoom.AotBlocks[0x310f4] = function(S)
-        -- 0x000310f4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000310f8 JAL
-        S.pc = 0x30de8
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x310f4] = 2
-
-EsoDoom.AotBlocks[0x310fc] = function(S)
-        -- 0x000310fc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031100 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031104 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031108 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003110c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031110 JAL
-        S.R1 = 0x31114
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x310fc] = 6
-
-EsoDoom.AotBlocks[0x31114] = function(S)
-        -- 0x00031114 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031118 JAL
-        S.pc = 0x30db4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31114] = 2
-
-EsoDoom.AotBlocks[0x3111c] = function(S)
-        -- 0x0003111c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031120 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031124 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031128 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003112c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031130 JAL
-        S.R1 = 0x31134
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3111c] = 6
-
-EsoDoom.AotBlocks[0x31120] = function(S)
-        -- 0x00031120 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031124 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031128 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003112c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031130 JAL
-        S.R1 = 0x31134
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31120] = 5
-
-EsoDoom.AotBlocks[0x31134] = function(S)
-        -- 0x00031134 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031138 JAL
-        S.pc = 0x30d5c
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31134] = 2
-
-EsoDoom.AotBlocks[0x3113c] = function(S)
-        -- 0x0003113c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031140 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031144 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031148 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003114c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031150 JAL
-        S.R1 = 0x31154
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3113c] = 6
-
-EsoDoom.AotBlocks[0x31154] = function(S)
-        -- 0x00031154 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031158 JAL
-        S.pc = 0x30d90
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31154] = 2
-
-EsoDoom.AotBlocks[0x3115c] = function(S)
-        -- 0x0003115c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031160 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031164 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031168 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003116c ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00031170 JAL
-        S.R1 = 0x31174
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3115c] = 6
-
-EsoDoom.AotBlocks[0x31174] = function(S)
-        -- 0x00031174 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031178 JAL
-        S.pc = 0x30c74
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31174] = 2
-
-EsoDoom.AotBlocks[0x3117c] = function(S)
-        -- 0x0003117c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031180 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031184 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031188 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003118c ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00031190 JAL
-        S.R1 = 0x31194
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3117c] = 6
-
-EsoDoom.AotBlocks[0x31194] = function(S)
-        -- 0x00031194 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031198 JAL
-        S.pc = 0x30c44
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31194] = 2
-
-EsoDoom.AotBlocks[0x3119c] = function(S)
-        -- 0x0003119c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000311a0 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000311a4 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000311a8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000311ac ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x000311b0 JAL
-        S.R1 = 0x311b4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3119c] = 6
-
-EsoDoom.AotBlocks[0x311b4] = function(S)
-        -- 0x000311b4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000311b8 JAL
-        S.pc = 0x30c20
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x311b4] = 2
-
-EsoDoom.AotBlocks[0x311bc] = function(S)
-        -- 0x000311bc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000311c0 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000311c4 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000311c8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000311cc ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x000311d0 JAL
-        S.R1 = 0x311d4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x311bc] = 6
-
-EsoDoom.AotBlocks[0x311d4] = function(S)
-        -- 0x000311d4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000311d8 JAL
-        S.pc = 0x30bf0
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x311d4] = 2
-
-EsoDoom.AotBlocks[0x311dc] = function(S)
-        -- 0x000311dc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000311e0 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000311e4 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000311e8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000311ec ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x000311f0 JAL
-        S.R1 = 0x311f4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x311dc] = 6
-
-EsoDoom.AotBlocks[0x311f4] = function(S)
-        -- 0x000311f4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000311f8 JAL
-        S.pc = 0x30bcc
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x311f4] = 2
-
-EsoDoom.AotBlocks[0x311fc] = function(S)
-        -- 0x000311fc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031200 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031204 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031208 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003120c ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00031210 JAL
-        S.R1 = 0x31214
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x311fc] = 6
-
-EsoDoom.AotBlocks[0x31214] = function(S)
-        -- 0x00031214 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031218 JAL
-        S.pc = 0x30b9c
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31214] = 2
-
-EsoDoom.AotBlocks[0x3121c] = function(S)
-        -- 0x0003121c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031220 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031224 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031228 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003122c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031230 JAL
-        S.R1 = 0x31234
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3121c] = 6
-
-EsoDoom.AotBlocks[0x31234] = function(S)
-        -- 0x00031234 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031238 JAL
-        S.pc = 0x30fc8
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31234] = 2
-
-EsoDoom.AotBlocks[0x3123c] = function(S)
-        -- 0x0003123c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031240 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031244 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031248 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003124c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031250 JAL
-        S.R1 = 0x31254
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3123c] = 6
-
-EsoDoom.AotBlocks[0x31254] = function(S)
-        -- 0x00031254 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031258 JAL
-        S.pc = 0x30fa4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31254] = 2
-
-EsoDoom.AotBlocks[0x3125c] = function(S)
-        -- 0x0003125c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031260 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031264 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031268 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003126c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031270 JAL
-        S.R1 = 0x31274
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3125c] = 6
-
-EsoDoom.AotBlocks[0x31268] = function(S)
-        -- 0x00031268 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003126c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031270 JAL
-        S.R1 = 0x31274
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31268] = 3
-
-EsoDoom.AotBlocks[0x31274] = function(S)
-        -- 0x00031274 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031278 JAL
-        S.pc = 0x30f74
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31274] = 2
-
-EsoDoom.AotBlocks[0x3127c] = function(S)
-        -- 0x0003127c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031280 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x00031284 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031288 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003128c ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031290 JAL
-        S.R1 = 0x31294
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3127c] = 6
-
-EsoDoom.AotBlocks[0x31294] = function(S)
-        -- 0x00031294 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031298 JAL
-        S.pc = 0x30f50
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31294] = 2
-
-EsoDoom.AotBlocks[0x3129c] = function(S)
-        -- 0x0003129c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000312a0 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x000312a4 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000312a8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000312ac ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000312b0 JAL
-        S.R1 = 0x312b4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3129c] = 6
-
-EsoDoom.AotBlocks[0x312b4] = function(S)
-        -- 0x000312b4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000312b8 JAL
-        S.pc = 0x30f20
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x312b4] = 2
-
-EsoDoom.AotBlocks[0x312bc] = function(S)
-        -- 0x000312bc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000312c0 LW
-        S.R10 = S.mem[(S.R2 + (12))] or 0
-        -- 0x000312c4 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000312c8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000312cc ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000312d0 JAL
-        S.R1 = 0x312d4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x312bc] = 6
-
-EsoDoom.AotBlocks[0x312d4] = function(S)
-        -- 0x000312d4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000312d8 JAL
-        S.pc = 0x30efc
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x312d4] = 2
-
-EsoDoom.AotBlocks[0x312dc] = function(S)
-        -- 0x000312dc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000312e0 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000312e4 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000312e8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000312ec ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x000312f0 JAL
-        S.R1 = 0x312f4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x312dc] = 6
-
-EsoDoom.AotBlocks[0x312f4] = function(S)
-        -- 0x000312f4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000312f8 JAL
-        S.pc = 0x30a74
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x312f4] = 2
-
-EsoDoom.AotBlocks[0x312fc] = function(S)
-        -- 0x000312fc LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031300 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031304 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031308 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003130c ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00031310 JAL
-        S.R1 = 0x31314
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x312fc] = 6
-
-EsoDoom.AotBlocks[0x31314] = function(S)
-        -- 0x00031314 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031318 JAL
-        S.pc = 0x30acc
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31314] = 2
-
-EsoDoom.AotBlocks[0x3131c] = function(S)
-        -- 0x0003131c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031320 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031324 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031328 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003132c ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00031330 JAL
-        S.R1 = 0x31334
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3131c] = 6
-
-EsoDoom.AotBlocks[0x31334] = function(S)
-        -- 0x00031334 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031338 JAL
-        S.pc = 0x30a98
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31334] = 2
-
-EsoDoom.AotBlocks[0x3133c] = function(S)
-        -- 0x0003133c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031340 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031344 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031348 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003134c ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00031350 JAL
-        S.R1 = 0x31354
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3133c] = 6
-
-EsoDoom.AotBlocks[0x31354] = function(S)
-        -- 0x00031354 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031358 JAL
-        S.pc = 0x30b78
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31354] = 2
-
-EsoDoom.AotBlocks[0x3135c] = function(S)
-        -- 0x0003135c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031360 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031364 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031368 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003136c ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00031370 JAL
-        S.R1 = 0x31374
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3135c] = 6
-
-EsoDoom.AotBlocks[0x31374] = function(S)
-        -- 0x00031374 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031378 JAL
-        S.pc = 0x30b48
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31374] = 2
-
-EsoDoom.AotBlocks[0x3137c] = function(S)
-        -- 0x0003137c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x00031380 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x00031384 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031388 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x0003138c ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x00031390 JAL
-        S.R1 = 0x31394
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3137c] = 6
-
-EsoDoom.AotBlocks[0x31394] = function(S)
-        -- 0x00031394 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x00031398 JAL
-        S.pc = 0x30b24
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31394] = 2
-
-EsoDoom.AotBlocks[0x3139c] = function(S)
-        -- 0x0003139c LW
-        S.R15 = S.mem[(S.R3 + (-1332))] or 0
-        -- 0x000313a0 ADDI
-        S.R12 = BitAnd((S.R0 + (60)), 0xFFFFFFFF)
-        -- 0x000313a4 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000313a8 LW
-        S.R13 = S.mem[(S.R15 + (12))] or 0
-        -- 0x000313ac ADDI
-        S.R10 = BitAnd((S.R21 + (0)), 0xFFFFFFFF)
-        -- 0x000313b0 JAL
-        S.R1 = 0x313b4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3139c] = 6
-
-EsoDoom.AotBlocks[0x313b4] = function(S)
-        -- 0x000313b4 SW
-        S.mem[(S.R3 + (-276))] = S.R23
-        -- 0x000313b8 JAL
-        S.pc = 0x30af0
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x313b4] = 2
-
-EsoDoom.AotBlocks[0x313bc] = function(S)
-        -- 0x000313bc LW
-        S.R26 = S.mem[(S.R2 + (48))] or 0
-        -- 0x000313c0 LW
-        S.R27 = S.mem[(S.R2 + (44))] or 0
-        -- 0x000313c4 LW
-        S.R1 = S.mem[(S.R2 + (92))] or 0
-        -- 0x000313c8 LW
-        S.R8 = S.mem[(S.R2 + (88))] or 0
-        -- 0x000313cc LW
-        S.R9 = S.mem[(S.R2 + (84))] or 0
-        -- 0x000313d0 LW
-        S.R18 = S.mem[(S.R2 + (80))] or 0
-        -- 0x000313d4 LW
-        S.R19 = S.mem[(S.R2 + (76))] or 0
-        -- 0x000313d8 LW
-        S.R20 = S.mem[(S.R2 + (72))] or 0
-        -- 0x000313dc LW
-        S.R21 = S.mem[(S.R2 + (68))] or 0
-        -- 0x000313e0 LW
-        S.R22 = S.mem[(S.R2 + (64))] or 0
-        -- 0x000313e4 LW
-        S.R23 = S.mem[(S.R2 + (60))] or 0
-        -- 0x000313e8 LW
-        S.R24 = S.mem[(S.R2 + (56))] or 0
-        -- 0x000313ec LW
-        S.R25 = S.mem[(S.R2 + (52))] or 0
-        -- 0x000313f0 ADDI
-        S.R2 = BitAnd((S.R2 + (96)), 0xFFFFFFFF)
-        -- 0x000313f4 JALR
-        do local t = S.R1 + (0); S.pc = t - t % 2 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x313bc] = 15
-
-EsoDoom.AotBlocks[0x313c4] = function(S)
-        -- 0x000313c4 LW
-        S.R1 = S.mem[(S.R2 + (92))] or 0
-        -- 0x000313c8 LW
-        S.R8 = S.mem[(S.R2 + (88))] or 0
-        -- 0x000313cc LW
-        S.R9 = S.mem[(S.R2 + (84))] or 0
-        -- 0x000313d0 LW
-        S.R18 = S.mem[(S.R2 + (80))] or 0
-        -- 0x000313d4 LW
-        S.R19 = S.mem[(S.R2 + (76))] or 0
-        -- 0x000313d8 LW
-        S.R20 = S.mem[(S.R2 + (72))] or 0
-        -- 0x000313dc LW
-        S.R21 = S.mem[(S.R2 + (68))] or 0
-        -- 0x000313e0 LW
-        S.R22 = S.mem[(S.R2 + (64))] or 0
-        -- 0x000313e4 LW
-        S.R23 = S.mem[(S.R2 + (60))] or 0
-        -- 0x000313e8 LW
-        S.R24 = S.mem[(S.R2 + (56))] or 0
-        -- 0x000313ec LW
-        S.R25 = S.mem[(S.R2 + (52))] or 0
-        -- 0x000313f0 ADDI
-        S.R2 = BitAnd((S.R2 + (96)), 0xFFFFFFFF)
-        -- 0x000313f4 JALR
-        do local t = S.R1 + (0); S.pc = t - t % 2 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x313c4] = 13
-
-EsoDoom.AotBlocks[0x313f8] = function(S)
-        -- 0x000313f8 ADDI
-        S.R2 = BitAnd((S.R2 + (-48)), 0xFFFFFFFF)
-        -- 0x000313fc SW
-        S.mem[(S.R2 + (32))] = S.R18
-        -- 0x00031400 LUI
-        S.R18 = 0x49a000
-        -- 0x00031404 ADDI
-        S.R18 = BitAnd((S.R18 + (1528)), 0xFFFFFFFF)
-        -- 0x00031408 SW
-        S.mem[(S.R2 + (40))] = S.R8
-        -- 0x0003140c LW
-        S.R8 = S.mem[(S.R18 + (4))] or 0
-        -- 0x00031410 SW
-        S.mem[(S.R2 + (44))] = S.R1
-        -- 0x00031414 SW
-        S.mem[(S.R2 + (36))] = S.R9
-        -- 0x00031418 SW
-        S.mem[(S.R2 + (28))] = S.R19
-        -- 0x0003141c SW
-        S.mem[(S.R2 + (24))] = S.R20
-        -- 0x00031420 BEQ
-        if S.R8 == S.R18 then S.pc = 0x31af8 else S.pc = 0x31424 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x313f8] = 11
-
-EsoDoom.AotBlocks[0x31424] = function(S)
-        -- 0x00031424 SW
-        S.mem[(S.R2 + (20))] = S.R21
-        -- 0x00031428 LUI
-        S.R21 = 0x2b000
-        -- 0x0003142c ADDI
-        S.R21 = BitAnd((S.R21 + (-1920)), 0xFFFFFFFF)
-        -- 0x00031430 ADDI
-        S.R20 = BitAnd((S.R2 + (15)), 0xFFFFFFFF)
-        -- 0x00031434 LW
-        S.R15 = S.mem[(S.R8 + (8))] or 0
-        -- 0x00031438 BEQ
-        if S.R15 == S.R21 then S.pc = 0x3148c else S.pc = 0x3143c end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31424] = 6
-
-EsoDoom.AotBlocks[0x31434] = function(S)
-        -- 0x00031434 LW
-        S.R15 = S.mem[(S.R8 + (8))] or 0
-        -- 0x00031438 BEQ
-        if S.R15 == S.R21 then S.pc = 0x3148c else S.pc = 0x3143c end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31434] = 2
-
-EsoDoom.AotBlocks[0x3143c] = function(S)
-        -- 0x0003143c LW
-        S.R8 = S.mem[(S.R8 + (4))] or 0
-        -- 0x00031440 BNE
-        if S.R8 ~= S.R18 then S.pc = 0x31434 else S.pc = 0x31444 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3143c] = 2
-
-EsoDoom.AotBlocks[0x31444] = function(S)
-        -- 0x00031444 LW
-        S.R21 = S.mem[(S.R2 + (20))] or 0
-        -- 0x00031448 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x0003144c ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031450 ADDI
-        S.R10 = BitAnd((S.R20 + (0)), 0xFFFFFFFF)
-        -- 0x00031454 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00031458 SB
-        do local a = S.R2 + (15)
-          local v = S.R0; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low = old % 0x100
-            local upper = math.floor(old / 0x10000) * 0x10000
-            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            local low16 = old % 0x10000
-            local top = math.floor(old / 0x1000000) * 0x1000000
-            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
-          else
-            local base = a - 3; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
-          end end
-        -- 0x0003145c JAL
-        S.R1 = 0x31460
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31444] = 7
-
-EsoDoom.AotBlocks[0x31448] = function(S)
-        -- 0x00031448 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x0003144c ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031450 ADDI
-        S.R10 = BitAnd((S.R20 + (0)), 0xFFFFFFFF)
-        -- 0x00031454 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00031458 SB
-        do local a = S.R2 + (15)
-          local v = S.R0; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low = old % 0x100
-            local upper = math.floor(old / 0x10000) * 0x10000
-            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            local low16 = old % 0x10000
-            local top = math.floor(old / 0x1000000) * 0x1000000
-            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
-          else
-            local base = a - 3; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
-          end end
-        -- 0x0003145c JAL
-        S.R1 = 0x31460
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31448] = 6
-
-EsoDoom.AotBlocks[0x31460] = function(S)
-        -- 0x00031460 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00031464 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00031468 BEQ
-        if S.R10 == S.R0 then S.pc = 0x31900 else S.pc = 0x3146c end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31460] = 3
-
-EsoDoom.AotBlocks[0x3146c] = function(S)
-        -- 0x0003146c LW
-        S.R1 = S.mem[(S.R2 + (44))] or 0
-        -- 0x00031470 LW
-        S.R8 = S.mem[(S.R2 + (40))] or 0
-        -- 0x00031474 LW
-        S.R9 = S.mem[(S.R2 + (36))] or 0
-        -- 0x00031478 LW
-        S.R18 = S.mem[(S.R2 + (32))] or 0
-        -- 0x0003147c LW
-        S.R19 = S.mem[(S.R2 + (28))] or 0
-        -- 0x00031480 LW
-        S.R20 = S.mem[(S.R2 + (24))] or 0
-        -- 0x00031484 ADDI
-        S.R2 = BitAnd((S.R2 + (48)), 0xFFFFFFFF)
-        -- 0x00031488 JALR
-        do local t = S.R1 + (0); S.pc = t - t % 2 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3146c] = 8
-
-EsoDoom.AotBlocks[0x3148c] = function(S)
-        -- 0x0003148c LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00031490 SW
-        S.mem[(S.R2 + (16))] = S.R22
-        -- 0x00031494 ADDI
-        S.R22 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031498 ADDI
-        S.R12 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
-        -- 0x0003149c ADDI
-        S.R11 = BitAnd((S.R22 + (0)), 0xFFFFFFFF)
-        -- 0x000314a0 ADDI
-        S.R10 = BitAnd((S.R20 + (0)), 0xFFFFFFFF)
-        -- 0x000314a4 SB
-        do local a = S.R2 + (15)
-          local v = S.R22; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low = old % 0x100
-            local upper = math.floor(old / 0x10000) * 0x10000
-            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            local low16 = old % 0x10000
-            local top = math.floor(old / 0x1000000) * 0x1000000
-            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
-          else
-            local base = a - 3; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
-          end end
-        -- 0x000314a8 JAL
-        S.R1 = 0x314ac
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3148c] = 8
-
-EsoDoom.AotBlocks[0x314ac] = function(S)
-        -- 0x000314ac LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x000314b0 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x000314b4 BEQ
-        if S.R10 == S.R0 then S.pc = 0x31aac else S.pc = 0x314b8 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x314ac] = 3
-
-EsoDoom.AotBlocks[0x314b8] = function(S)
-        -- 0x000314b8 LW
-        S.R10 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x000314bc JAL
-        S.R1 = 0x314c0
-        S.pc = 0x52868
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x314b8] = 2
-
-EsoDoom.AotBlocks[0x314c0] = function(S)
-        -- 0x000314c0 SUB
-        S.R22 = BitAnd((S.R0 - S.R10), 0xFFFFFFFF)
-        -- 0x000314c4 ANDI
-        S.R22 = EsoDoom.BitAnd(S.R22, 0x3)
-        -- 0x000314c8 BEQ
-        if S.R22 == S.R0 then S.pc = 0x31548 else S.pc = 0x314cc end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x314c0] = 3
-
-EsoDoom.AotBlocks[0x314cc] = function(S)
-        -- 0x000314cc LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x000314d0 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000314d4 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x000314d8 ADDI
-        S.R10 = BitAnd((S.R20 + (0)), 0xFFFFFFFF)
-        -- 0x000314dc SB
-        do local a = S.R2 + (15)
-          local v = S.R0; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low = old % 0x100
-            local upper = math.floor(old / 0x10000) * 0x10000
-            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            local low16 = old % 0x10000
-            local top = math.floor(old / 0x1000000) * 0x1000000
-            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
-          else
-            local base = a - 3; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
-          end end
-        -- 0x000314e0 JAL
-        S.R1 = 0x314e4
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x314cc] = 6
-
-EsoDoom.AotBlocks[0x314e4] = function(S)
-        -- 0x000314e4 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x000314e8 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x000314ec BEQ
-        if S.R10 == S.R0 then S.pc = 0x318b0 else S.pc = 0x314f0 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x314e4] = 3
-
-EsoDoom.AotBlocks[0x314f0] = function(S)
-        -- 0x000314f0 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000314f4 BEQ
-        if S.R22 == S.R11 then S.pc = 0x31548 else S.pc = 0x314f8 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x314f0] = 2
-
-EsoDoom.AotBlocks[0x314f8] = function(S)
-        -- 0x000314f8 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x000314fc ADDI
-        S.R12 = BitAnd((S.R11 + (0)), 0xFFFFFFFF)
-        -- 0x00031500 ADDI
-        S.R10 = BitAnd((S.R20 + (0)), 0xFFFFFFFF)
-        -- 0x00031504 SB
-        do local a = S.R2 + (15)
-          local v = S.R0; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low = old % 0x100
-            local upper = math.floor(old / 0x10000) * 0x10000
-            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            local low16 = old % 0x10000
-            local top = math.floor(old / 0x1000000) * 0x1000000
-            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
-          else
-            local base = a - 3; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
-          end end
-        -- 0x00031508 JAL
-        S.R1 = 0x3150c
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x314f8] = 5
-
-EsoDoom.AotBlocks[0x3150c] = function(S)
-        -- 0x0003150c LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00031510 ADDI
-        S.R11 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x00031514 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00031518 BEQ
-        if S.R10 == S.R0 then S.pc = 0x31b00 else S.pc = 0x3151c end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3150c] = 4
-
-EsoDoom.AotBlocks[0x3151c] = function(S)
-        -- 0x0003151c ADDI
-        S.R15 = BitAnd((S.R0 + (3)), 0xFFFFFFFF)
-        -- 0x00031520 BNE
-        if S.R22 ~= S.R15 then S.pc = 0x31548 else S.pc = 0x31524 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3151c] = 2
-
-EsoDoom.AotBlocks[0x31524] = function(S)
-        -- 0x00031524 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x00031528 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x0003152c ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x00031530 ADDI
-        S.R10 = BitAnd((S.R20 + (0)), 0xFFFFFFFF)
-        -- 0x00031534 SB
-        do local a = S.R2 + (15)
-          local v = S.R0; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low = old % 0x100
-            local upper = math.floor(old / 0x10000) * 0x10000
-            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            local low16 = old % 0x10000
-            local top = math.floor(old / 0x1000000) * 0x1000000
-            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
-          else
-            local base = a - 3; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
-          end end
-        -- 0x00031538 JAL
-        S.R1 = 0x3153c
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31524] = 6
-
-EsoDoom.AotBlocks[0x3153c] = function(S)
-        -- 0x0003153c LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x00031540 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00031544 BEQ
-        if S.R10 == S.R0 then S.pc = 0x318d8 else S.pc = 0x31548 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3153c] = 3
-
-EsoDoom.AotBlocks[0x31548] = function(S)
-        -- 0x00031548 LW
-        S.R10 = S.mem[(S.R8 + (0))] or 0
-        -- 0x0003154c JAL
-        S.R1 = 0x31550
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31548] = 2
-
-EsoDoom.AotBlocks[0x31550] = function(S)
-        -- 0x00031550 LW
-        S.R10 = S.mem[(S.R8 + (4))] or 0
-        -- 0x00031554 JAL
-        S.R1 = 0x31558
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31550] = 2
-
-EsoDoom.AotBlocks[0x31558] = function(S)
-        -- 0x00031558 LW
-        S.R10 = S.mem[(S.R8 + (8))] or 0
-        -- 0x0003155c JAL
-        S.R1 = 0x31560
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31558] = 2
-
-EsoDoom.AotBlocks[0x31560] = function(S)
-        -- 0x00031560 LW
-        S.R10 = S.mem[(S.R8 + (12))] or 0
-        -- 0x00031564 JAL
-        S.R1 = 0x31568
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31560] = 2
-
-EsoDoom.AotBlocks[0x31568] = function(S)
-        -- 0x00031568 LW
-        S.R10 = S.mem[(S.R8 + (16))] or 0
-        -- 0x0003156c JAL
-        S.R1 = 0x31570
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31568] = 2
-
-EsoDoom.AotBlocks[0x31570] = function(S)
-        -- 0x00031570 LW
-        S.R10 = S.mem[(S.R8 + (20))] or 0
-        -- 0x00031574 JAL
-        S.R1 = 0x31578
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31570] = 2
-
-EsoDoom.AotBlocks[0x31578] = function(S)
-        -- 0x00031578 LW
-        S.R10 = S.mem[(S.R8 + (24))] or 0
-        -- 0x0003157c JAL
-        S.R1 = 0x31580
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31578] = 2
-
-EsoDoom.AotBlocks[0x31580] = function(S)
-        -- 0x00031580 LW
-        S.R10 = S.mem[(S.R8 + (28))] or 0
-        -- 0x00031584 JAL
-        S.R1 = 0x31588
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31580] = 2
-
-EsoDoom.AotBlocks[0x31588] = function(S)
-        -- 0x00031588 LW
-        S.R10 = S.mem[(S.R8 + (32))] or 0
-        -- 0x0003158c JAL
-        S.R1 = 0x31590
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31588] = 2
-
-EsoDoom.AotBlocks[0x31590] = function(S)
-        -- 0x00031590 LW
-        S.R10 = S.mem[(S.R8 + (36))] or 0
-        -- 0x00031594 JAL
-        S.R1 = 0x31598
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31590] = 2
-
-EsoDoom.AotBlocks[0x31598] = function(S)
-        -- 0x00031598 LW
-        S.R10 = S.mem[(S.R8 + (40))] or 0
-        -- 0x0003159c JAL
-        S.R1 = 0x315a0
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31598] = 2
-
-EsoDoom.AotBlocks[0x315a0] = function(S)
-        -- 0x000315a0 LW
-        S.R10 = S.mem[(S.R8 + (44))] or 0
-        -- 0x000315a4 JAL
-        S.R1 = 0x315a8
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315a0] = 2
-
-EsoDoom.AotBlocks[0x315a8] = function(S)
-        -- 0x000315a8 LW
-        S.R10 = S.mem[(S.R8 + (48))] or 0
-        -- 0x000315ac JAL
-        S.R1 = 0x315b0
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315a8] = 2
-
-EsoDoom.AotBlocks[0x315b0] = function(S)
-        -- 0x000315b0 LW
-        S.R10 = S.mem[(S.R8 + (52))] or 0
-        -- 0x000315b4 JAL
-        S.R1 = 0x315b8
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315b0] = 2
-
-EsoDoom.AotBlocks[0x315b8] = function(S)
-        -- 0x000315b8 LW
-        S.R10 = S.mem[(S.R8 + (56))] or 0
-        -- 0x000315bc JAL
-        S.R1 = 0x315c0
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315b8] = 2
-
-EsoDoom.AotBlocks[0x315c0] = function(S)
-        -- 0x000315c0 LW
-        S.R10 = S.mem[(S.R8 + (60))] or 0
-        -- 0x000315c4 JAL
-        S.R1 = 0x315c8
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315c0] = 2
-
-EsoDoom.AotBlocks[0x315c8] = function(S)
-        -- 0x000315c8 LW
-        S.R10 = S.mem[(S.R8 + (64))] or 0
-        -- 0x000315cc JAL
-        S.R1 = 0x315d0
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315c8] = 2
-
-EsoDoom.AotBlocks[0x315d0] = function(S)
-        -- 0x000315d0 LW
-        S.R10 = S.mem[(S.R8 + (68))] or 0
-        -- 0x000315d4 JAL
-        S.R1 = 0x315d8
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315d0] = 2
-
-EsoDoom.AotBlocks[0x315d8] = function(S)
-        -- 0x000315d8 LW
-        S.R10 = S.mem[(S.R8 + (72))] or 0
-        -- 0x000315dc JAL
-        S.R1 = 0x315e0
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315d8] = 2
-
-EsoDoom.AotBlocks[0x315e0] = function(S)
-        -- 0x000315e0 LW
-        S.R10 = S.mem[(S.R8 + (76))] or 0
-        -- 0x000315e4 JAL
-        S.R1 = 0x315e8
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315e0] = 2
-
-EsoDoom.AotBlocks[0x315e8] = function(S)
-        -- 0x000315e8 LW
-        S.R10 = S.mem[(S.R8 + (80))] or 0
-        -- 0x000315ec JAL
-        S.R1 = 0x315f0
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315e8] = 2
-
-EsoDoom.AotBlocks[0x315f0] = function(S)
-        -- 0x000315f0 LW
-        S.R10 = S.mem[(S.R8 + (84))] or 0
-        -- 0x000315f4 JAL
-        S.R1 = 0x315f8
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315f0] = 2
-
-EsoDoom.AotBlocks[0x315f8] = function(S)
-        -- 0x000315f8 LW
-        S.R10 = S.mem[(S.R8 + (88))] or 0
-        -- 0x000315fc JAL
-        S.R1 = 0x31600
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x315f8] = 2
-
-EsoDoom.AotBlocks[0x31600] = function(S)
-        -- 0x00031600 LW
-        S.R10 = S.mem[(S.R8 + (92))] or 0
-        -- 0x00031604 JAL
-        S.R1 = 0x31608
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31600] = 2
-
-EsoDoom.AotBlocks[0x31608] = function(S)
-        -- 0x00031608 LW
-        S.R10 = S.mem[(S.R8 + (96))] or 0
-        -- 0x0003160c JAL
-        S.R1 = 0x31610
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31608] = 2
-
-EsoDoom.AotBlocks[0x31610] = function(S)
-        -- 0x00031610 LW
-        S.R15 = S.mem[(S.R8 + (100))] or 0
-        -- 0x00031614 LUI
-        S.R14 = 0x488000
-        -- 0x00031618 ADDI
-        S.R14 = BitAnd((S.R14 + (-1456)), 0xFFFFFFFF)
-        -- 0x0003161c SUB
-        S.R15 = BitAnd((S.R15 - S.R14), 0xFFFFFFFF)
-        -- 0x00031620 LUI
-        S.R10 = 0xb6db7000
-        -- 0x00031624 SRAI
-        S.R15 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R15, 2), 0xFFFFFFFF)
-        -- 0x00031628 ADDI
-        S.R10 = BitAnd((S.R10 + (-585)), 0xFFFFFFFF)
-        -- 0x0003162c MUL
-        do local a = S.R15; local b = S.R10
-          if a >= 0x80000000 then a = a - 0x100000000 end
-          if b >= 0x80000000 then b = b - 0x100000000 end
-          S.R10 = BitAnd((a * b), 0xFFFFFFFF) end
-        -- 0x00031630 JAL
-        S.R1 = 0x31634
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31610] = 9
-
-EsoDoom.AotBlocks[0x31634] = function(S)
-        -- 0x00031634 LW
-        S.R10 = S.mem[(S.R8 + (104))] or 0
-        -- 0x00031638 JAL
-        S.R1 = 0x3163c
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31634] = 2
-
-EsoDoom.AotBlocks[0x3163c] = function(S)
-        -- 0x0003163c LW
-        S.R10 = S.mem[(S.R8 + (108))] or 0
-        -- 0x00031640 JAL
-        S.R1 = 0x31644
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3163c] = 2
-
-EsoDoom.AotBlocks[0x31644] = function(S)
-        -- 0x00031644 LW
-        S.R10 = S.mem[(S.R8 + (112))] or 0
-        -- 0x00031648 JAL
-        S.R1 = 0x3164c
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31644] = 2
-
-EsoDoom.AotBlocks[0x3164c] = function(S)
-        -- 0x0003164c LW
-        S.R10 = S.mem[(S.R8 + (116))] or 0
-        -- 0x00031650 JAL
-        S.R1 = 0x31654
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3164c] = 2
-
-EsoDoom.AotBlocks[0x31654] = function(S)
-        -- 0x00031654 LW
-        S.R10 = S.mem[(S.R8 + (120))] or 0
-        -- 0x00031658 JAL
-        S.R1 = 0x3165c
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31654] = 2
-
-EsoDoom.AotBlocks[0x3165c] = function(S)
-        -- 0x0003165c LW
-        S.R10 = S.mem[(S.R8 + (124))] or 0
-        -- 0x00031660 JAL
-        S.R1 = 0x31664
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3165c] = 2
-
-EsoDoom.AotBlocks[0x31664] = function(S)
-        -- 0x00031664 LW
-        S.R10 = S.mem[(S.R8 + (128))] or 0
-        -- 0x00031668 JAL
-        S.R1 = 0x3166c
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31664] = 2
-
-EsoDoom.AotBlocks[0x3166c] = function(S)
-        -- 0x0003166c LW
-        S.R15 = S.mem[(S.R8 + (132))] or 0
-        -- 0x00031670 BEQ
-        if S.R15 == S.R0 then S.pc = 0x318a4 else S.pc = 0x31674 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x3166c] = 2
-
-EsoDoom.AotBlocks[0x31674] = function(S)
-        -- 0x00031674 LUI
-        S.R14 = 0x498000
-        -- 0x00031678 ADDI
-        S.R14 = BitAnd((S.R14 + (-172)), 0xFFFFFFFF)
-        -- 0x0003167c SUB
-        S.R10 = BitAnd((S.R15 - S.R14), 0xFFFFFFFF)
-        -- 0x00031680 LUI
-        S.R15 = 0x38e39000
-        -- 0x00031684 SRAI
-        S.R10 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R10, 5), 0xFFFFFFFF)
-        -- 0x00031688 ADDI
-        S.R15 = BitAnd((S.R15 + (-455)), 0xFFFFFFFF)
-        -- 0x0003168c MUL
-        do local a = S.R10; local b = S.R15
-          if a >= 0x80000000 then a = a - 0x100000000 end
-          if b >= 0x80000000 then b = b - 0x100000000 end
-          S.R10 = BitAnd((a * b), 0xFFFFFFFF) end
-        -- 0x00031690 ADDI
-        S.R10 = BitAnd((S.R10 + (1)), 0xFFFFFFFF)
-        -- 0x00031694 JAL
-        S.R1 = 0x31698
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31674] = 9
-
-EsoDoom.AotBlocks[0x31698] = function(S)
-        -- 0x00031698 LW
-        S.R10 = S.mem[(S.R8 + (136))] or 0
-        -- 0x0003169c JAL
-        S.R1 = 0x316a0
-        S.pc = 0x2d534
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x31698] = 2
-
-EsoDoom.AotBlocks[0x316a0] = function(S)
-        -- 0x000316a0 LBU
-        do local a = S.R8 + (141); local m = a % 4
-          S.R15 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x000316a4 LBU
-        do local a = S.R8 + (140); local m = a % 4
-          S.R14 = math.floor((S.mem[a-m] or 0) / S.SHIFT8[m+1]) % 256 end
-        -- 0x000316a8 LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x000316ac SLLI
-        S.R15 = BitAnd((S.R15 * 256), 0xFFFFFFFF)
-        -- 0x000316b0 OR
-        S.R15 = BitAnd(EsoDoom.BitOr(S.R15, S.R14), 0xFFFFFFFF)
-        -- 0x000316b4 SLLI
-        S.R22 = BitAnd((S.R15 * 65536), 0xFFFFFFFF)
-        -- 0x000316b8 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000316bc SRAI
-        S.R22 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R22, 16), 0xFFFFFFFF)
-        -- 0x000316c0 ADDI
-        S.R10 = BitAnd((S.R20 + (0)), 0xFFFFFFFF)
-        -- 0x000316c4 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x000316c8 SB
-        do local a = S.R2 + (15)
-          local v = S.R22; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low = old % 0x100
-            local upper = math.floor(old / 0x10000) * 0x10000
-            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            local low16 = old % 0x10000
-            local top = math.floor(old / 0x1000000) * 0x1000000
-            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
-          else
-            local base = a - 3; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
-          end end
-        -- 0x000316cc JAL
-        S.R1 = 0x316d0
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x316a0] = 12
-
-EsoDoom.AotBlocks[0x316d0] = function(S)
-        -- 0x000316d0 LW
-        S.R14 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x000316d4 OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R14), 0xFFFFFFFF)
-        -- 0x000316d8 BEQ
-        if S.R10 == S.R0 then S.pc = 0x31ad0 else S.pc = 0x316dc end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x316d0] = 3
-
-EsoDoom.AotBlocks[0x316dc] = function(S)
-        -- 0x000316dc LW
-        S.R13 = S.mem[(S.R3 + (-272))] or 0
-        -- 0x000316e0 ADDI
-        S.R12 = BitAnd((S.R0 + (1)), 0xFFFFFFFF)
-        -- 0x000316e4 SRAI
-        S.R15 = BitAnd(EsoDoom.BitArithmeticRightShift(S.R22, 8), 0xFFFFFFFF)
-        -- 0x000316e8 ADDI
-        S.R11 = BitAnd((S.R12 + (0)), 0xFFFFFFFF)
-        -- 0x000316ec ADDI
-        S.R10 = BitAnd((S.R20 + (0)), 0xFFFFFFFF)
-        -- 0x000316f0 SB
-        do local a = S.R2 + (15)
-          local v = S.R15; local m = a % 4
-          if m == 0 then
-            local old = S.mem[a] or 0
-            S.mem[a] = (old - (old % 0x100)) + (v % 0x100)
-          elseif m == 1 then
-            local base = a - 1; local old = S.mem[base] or 0
-            local low = old % 0x100
-            local upper = math.floor(old / 0x10000) * 0x10000
-            S.mem[base] = low + upper + ((v % 0x100) * 0x100)
-          elseif m == 2 then
-            local base = a - 2; local old = S.mem[base] or 0
-            local low16 = old % 0x10000
-            local top = math.floor(old / 0x1000000) * 0x1000000
-            S.mem[base] = low16 + top + ((v % 0x100) * 0x10000)
-          else
-            local base = a - 3; local old = S.mem[base] or 0
-            S.mem[base] = (old % 0x1000000) + ((v % 0x100) * 0x1000000)
-          end end
-        -- 0x000316f4 JAL
-        S.R1 = 0x316f8
-        S.pc = 0x52fd4
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x316dc] = 7
-
-EsoDoom.AotBlocks[0x316f8] = function(S)
-        -- 0x000316f8 LW
-        S.R15 = S.mem[(S.R3 + (-276))] or 0
-        -- 0x000316fc OR
-        S.R10 = BitAnd(EsoDoom.BitOr(S.R10, S.R15), 0xFFFFFFFF)
-        -- 0x00031700 BEQ
-        if S.R10 == S.R0 then S.pc = 0x31a5c else S.pc = 0x31704 end
-        return
-end
-EsoDoom.AotBlockInsnCounts[0x316f8] = 3
 

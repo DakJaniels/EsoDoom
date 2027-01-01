@@ -323,12 +323,22 @@ void I_GetEvent(void)
         int mouseDeltaY = DG_GetMouseDeltaY();
         int mouseButtons = DG_GetMouseButtons();
 
-        if (mouseDeltaX != 0 || mouseDeltaY != 0 || mouseButtons != lastMouseButtons)
+        // Consume host mouse motion so Lua deltas do not accumulate.
+        // Doom applies mousex/mousey as turn, strafe, and walk in G_BuildTiccmd.
+        // This ESO port keeps mouse buttons and leaves movement on the keyboard.
+        (void)mouseDeltaX;
+        (void)mouseDeltaY;
+
+        // mousebfire = 0, mousebstrafe = 1, mousebforward = 2.
+        // Keep fire and the strafe modifier. Drop middle-button walk.
+        mouseButtons &= 3;
+
+        if (mouseButtons != lastMouseButtons)
         {
             event.type = ev_mouse;
             event.data1 = mouseButtons;
-            event.data2 = mouseDeltaX;
-            event.data3 = -mouseDeltaY;
+            event.data2 = 0;
+            event.data3 = 0;
             D_PostEvent(&event);
             lastMouseButtons = mouseButtons;
         }

@@ -52,6 +52,48 @@ def port_core(source_text: str) -> str:
     )
     source_text = source_text.replace("print(", "EsoDoom.Print(")
     source_text = source_text.replace("debugprofilestop()", "GetGameTimeMilliseconds()")
+    source_text = source_text.replace(
+        """function RVEMU_Resume(CPU)
+    --EsoDoom.Print("resume", CPU.counter)
+    if CPU.is_stopped ~= 1 then
+        CPU.is_running = 1
+        CPU:Run()
+    end
+end""",
+        """function RVEMU_Resume(CPU)
+    --EsoDoom.Print("resume", CPU.counter)
+    if CPU.is_stopped == 1 then
+        return
+    end
+    EsoDoom.EndCpuWait()
+    CPU.hostRunActive = true
+    while CPU.is_stopped ~= 1 do
+        CPU.pendingImmediateResume = false
+        CPU.is_running = 1
+        CPU:Run()
+        if not CPU.pendingImmediateResume then
+            break
+        end
+    end
+    CPU.hostRunActive = false
+end
+
+function EsoDoom.ResumeCpuSoon(cpu, delayMilliseconds)
+    delayMilliseconds = delayMilliseconds or 0
+    if delayMilliseconds <= 0 and cpu.hostRunActive then
+        cpu.pendingImmediateResume = true
+        return
+    end
+    if delayMilliseconds <= 0 and not cpu.hostRunActive then
+        RVEMU_Resume(cpu)
+        return
+    end
+    EsoDoom.BeginCpuWait()
+    zo_callLater(function()
+        RVEMU_Resume(cpu)
+    end, delayMilliseconds)
+end""",
+    )
     return source_text
 
 

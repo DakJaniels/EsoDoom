@@ -17,8 +17,6 @@ The first load can take a while because the Doom image and AOT chunk are large.
 ## Commands
 
 - `/esodoom bench` — canvas renderer timing
-- `/esodoom bench texture` — 320x200 texture-grid timing
-- `/esodoom bench composite` — texture-composite timing
 - `/esodoom cpu` — Lua work budget probe
 - `/esodoom keys` — keyboard capture probe
 - `/esodoom test` — RV32 test pattern
@@ -39,9 +37,7 @@ Click the Doom window so it can receive keys. Starting Doom opens the window in 
 | Run | Hold `Shift` |
 | Fire | `Ctrl` or left mouse button |
 | Use / open | `Space` |
-| Strafe | Hold right mouse button, then move the mouse or use `A` / `D` |
-| Move forward with mouse | Middle mouse button |
-| Look / turn with mouse | Move the cursor over the Doom screen |
+| Strafe | Hold right mouse button, then use `A` / `D` |
 | Weapons | `1` through `8` |
 | Menu | `Esc` |
 | Menu select | `Enter` |

@@ -4,7 +4,71 @@ EsoDoom.AotBlocks = EsoDoom.AotBlocks or {}
 EsoDoom.AotBlockInsnCounts = EsoDoom.AotBlockInsnCounts or {}
 local BitAnd = BitAnd
 
-EsoDoom.AotBlocks[0x4018c] = function(S)
+EsoDoom.AotBlocks[0x4010c] = function(S)
+        -- 0x0004010c SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R13, 2), 0xFFFFFFFF)
+        -- 0x00040110 SLLI
+        S.R13 = BitAnd((S.R13 * 1073741824), 0xFFFFFFFF)
+        -- 0x00040114 ADD
+        S.R28 = BitAnd((S.R28 + S.R11), 0xFFFFFFFF)
+        -- 0x00040118 ADD
+        S.R13 = BitAnd((S.R13 + S.R9), 0xFFFFFFFF)
+        -- 0x0004011c SRLI
+        S.R11 = BitAnd(EsoDoom.BitRShift(S.R12, 31), 0xFFFFFFFF)
+        -- 0x00040120 SLLI
+        S.R12 = BitAnd((S.R12 * 2), 0xFFFFFFFF)
+        -- 0x00040124 ADD
+        S.R12 = BitAnd((S.R12 + S.R11), 0xFFFFFFFF)
+        -- 0x00040128 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R17, S.R13), 0xFFFFFFFF)
+        -- 0x0004012c ADD
+        S.R9 = BitAnd((S.R12 + S.R15), 0xFFFFFFFF)
+        -- 0x00040130 AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R14)
+        -- 0x00040134 ADD
+        S.R9 = BitAnd((S.R9 + S.R10), 0xFFFFFFFF)
+        -- 0x00040138 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R6), 0xFFFFFFFF)
+        -- 0x0004013c XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R17), 0xFFFFFFFF)
+        -- 0x00040140 ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
+        -- 0x00040144 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R7), 0xFFFFFFFF)
+        -- 0x00040148 SLLI
+        S.R9 = BitAnd((S.R28 * 32), 0xFFFFFFFF)
+        -- 0x0004014c SRLI
+        S.R10 = BitAnd(EsoDoom.BitRShift(S.R28, 27), 0xFFFFFFFF)
+        -- 0x00040150 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R19), 0xFFFFFFFF)
+        -- 0x00040154 ADD
+        S.R10 = BitAnd((S.R10 + S.R9), 0xFFFFFFFF)
+        -- 0x00040158 SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R14, 2), 0xFFFFFFFF)
+        -- 0x0004015c SLLI
+        S.R14 = BitAnd((S.R14 * 1073741824), 0xFFFFFFFF)
+        -- 0x00040160 ADD
+        S.R10 = BitAnd((S.R10 + S.R11), 0xFFFFFFFF)
+        -- 0x00040164 ADD
+        S.R14 = BitAnd((S.R14 + S.R9), 0xFFFFFFFF)
+        -- 0x00040168 SRLI
+        S.R11 = BitAnd(EsoDoom.BitRShift(S.R30, 31), 0xFFFFFFFF)
+        -- 0x0004016c SLLI
+        S.R30 = BitAnd((S.R30 * 2), 0xFFFFFFFF)
+        -- 0x00040170 ADD
+        S.R30 = BitAnd((S.R30 + S.R11), 0xFFFFFFFF)
+        -- 0x00040174 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R13, S.R14), 0xFFFFFFFF)
+        -- 0x00040178 ADD
+        S.R9 = BitAnd((S.R30 + S.R15), 0xFFFFFFFF)
+        -- 0x0004017c AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R28)
+        -- 0x00040180 ADD
+        S.R9 = BitAnd((S.R9 + S.R17), 0xFFFFFFFF)
+        -- 0x00040184 XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R16), 0xFFFFFFFF)
+        -- 0x00040188 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R13), 0xFFFFFFFF)
         -- 0x0004018c ADD
         S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
         -- 0x00040190 XOR
@@ -2365,9 +2429,71 @@ EsoDoom.AotBlocks[0x4018c] = function(S)
         do local t = S.R1 + (0); S.pc = t - t % 2 end
         return
 end
-EsoDoom.AotBlockInsnCounts[0x4018c] = 1179
+EsoDoom.AotBlockInsnCounts[0x4010c] = 1211
 
-EsoDoom.AotBlocks[0x40190] = function(S)
+EsoDoom.AotBlocks[0x40114] = function(S)
+        -- 0x00040114 ADD
+        S.R28 = BitAnd((S.R28 + S.R11), 0xFFFFFFFF)
+        -- 0x00040118 ADD
+        S.R13 = BitAnd((S.R13 + S.R9), 0xFFFFFFFF)
+        -- 0x0004011c SRLI
+        S.R11 = BitAnd(EsoDoom.BitRShift(S.R12, 31), 0xFFFFFFFF)
+        -- 0x00040120 SLLI
+        S.R12 = BitAnd((S.R12 * 2), 0xFFFFFFFF)
+        -- 0x00040124 ADD
+        S.R12 = BitAnd((S.R12 + S.R11), 0xFFFFFFFF)
+        -- 0x00040128 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R17, S.R13), 0xFFFFFFFF)
+        -- 0x0004012c ADD
+        S.R9 = BitAnd((S.R12 + S.R15), 0xFFFFFFFF)
+        -- 0x00040130 AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R14)
+        -- 0x00040134 ADD
+        S.R9 = BitAnd((S.R9 + S.R10), 0xFFFFFFFF)
+        -- 0x00040138 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R6), 0xFFFFFFFF)
+        -- 0x0004013c XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R17), 0xFFFFFFFF)
+        -- 0x00040140 ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
+        -- 0x00040144 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R7), 0xFFFFFFFF)
+        -- 0x00040148 SLLI
+        S.R9 = BitAnd((S.R28 * 32), 0xFFFFFFFF)
+        -- 0x0004014c SRLI
+        S.R10 = BitAnd(EsoDoom.BitRShift(S.R28, 27), 0xFFFFFFFF)
+        -- 0x00040150 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R19), 0xFFFFFFFF)
+        -- 0x00040154 ADD
+        S.R10 = BitAnd((S.R10 + S.R9), 0xFFFFFFFF)
+        -- 0x00040158 SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R14, 2), 0xFFFFFFFF)
+        -- 0x0004015c SLLI
+        S.R14 = BitAnd((S.R14 * 1073741824), 0xFFFFFFFF)
+        -- 0x00040160 ADD
+        S.R10 = BitAnd((S.R10 + S.R11), 0xFFFFFFFF)
+        -- 0x00040164 ADD
+        S.R14 = BitAnd((S.R14 + S.R9), 0xFFFFFFFF)
+        -- 0x00040168 SRLI
+        S.R11 = BitAnd(EsoDoom.BitRShift(S.R30, 31), 0xFFFFFFFF)
+        -- 0x0004016c SLLI
+        S.R30 = BitAnd((S.R30 * 2), 0xFFFFFFFF)
+        -- 0x00040170 ADD
+        S.R30 = BitAnd((S.R30 + S.R11), 0xFFFFFFFF)
+        -- 0x00040174 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R13, S.R14), 0xFFFFFFFF)
+        -- 0x00040178 ADD
+        S.R9 = BitAnd((S.R30 + S.R15), 0xFFFFFFFF)
+        -- 0x0004017c AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R28)
+        -- 0x00040180 ADD
+        S.R9 = BitAnd((S.R9 + S.R17), 0xFFFFFFFF)
+        -- 0x00040184 XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R16), 0xFFFFFFFF)
+        -- 0x00040188 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R13), 0xFFFFFFFF)
+        -- 0x0004018c ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
         -- 0x00040190 XOR
         S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R22), 0xFFFFFFFF)
         -- 0x00040194 SLLI
@@ -4726,9 +4852,67 @@ EsoDoom.AotBlocks[0x40190] = function(S)
         do local t = S.R1 + (0); S.pc = t - t % 2 end
         return
 end
-EsoDoom.AotBlockInsnCounts[0x40190] = 1178
+EsoDoom.AotBlockInsnCounts[0x40114] = 1209
 
-EsoDoom.AotBlocks[0x4019c] = function(S)
+EsoDoom.AotBlocks[0x40128] = function(S)
+        -- 0x00040128 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R17, S.R13), 0xFFFFFFFF)
+        -- 0x0004012c ADD
+        S.R9 = BitAnd((S.R12 + S.R15), 0xFFFFFFFF)
+        -- 0x00040130 AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R14)
+        -- 0x00040134 ADD
+        S.R9 = BitAnd((S.R9 + S.R10), 0xFFFFFFFF)
+        -- 0x00040138 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R6), 0xFFFFFFFF)
+        -- 0x0004013c XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R17), 0xFFFFFFFF)
+        -- 0x00040140 ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
+        -- 0x00040144 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R7), 0xFFFFFFFF)
+        -- 0x00040148 SLLI
+        S.R9 = BitAnd((S.R28 * 32), 0xFFFFFFFF)
+        -- 0x0004014c SRLI
+        S.R10 = BitAnd(EsoDoom.BitRShift(S.R28, 27), 0xFFFFFFFF)
+        -- 0x00040150 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R19), 0xFFFFFFFF)
+        -- 0x00040154 ADD
+        S.R10 = BitAnd((S.R10 + S.R9), 0xFFFFFFFF)
+        -- 0x00040158 SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R14, 2), 0xFFFFFFFF)
+        -- 0x0004015c SLLI
+        S.R14 = BitAnd((S.R14 * 1073741824), 0xFFFFFFFF)
+        -- 0x00040160 ADD
+        S.R10 = BitAnd((S.R10 + S.R11), 0xFFFFFFFF)
+        -- 0x00040164 ADD
+        S.R14 = BitAnd((S.R14 + S.R9), 0xFFFFFFFF)
+        -- 0x00040168 SRLI
+        S.R11 = BitAnd(EsoDoom.BitRShift(S.R30, 31), 0xFFFFFFFF)
+        -- 0x0004016c SLLI
+        S.R30 = BitAnd((S.R30 * 2), 0xFFFFFFFF)
+        -- 0x00040170 ADD
+        S.R30 = BitAnd((S.R30 + S.R11), 0xFFFFFFFF)
+        -- 0x00040174 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R13, S.R14), 0xFFFFFFFF)
+        -- 0x00040178 ADD
+        S.R9 = BitAnd((S.R30 + S.R15), 0xFFFFFFFF)
+        -- 0x0004017c AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R28)
+        -- 0x00040180 ADD
+        S.R9 = BitAnd((S.R9 + S.R17), 0xFFFFFFFF)
+        -- 0x00040184 XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R16), 0xFFFFFFFF)
+        -- 0x00040188 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R13), 0xFFFFFFFF)
+        -- 0x0004018c ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
+        -- 0x00040190 XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R22), 0xFFFFFFFF)
+        -- 0x00040194 SLLI
+        S.R9 = BitAnd((S.R10 * 32), 0xFFFFFFFF)
+        -- 0x00040198 SRLI
+        S.R17 = BitAnd(EsoDoom.BitRShift(S.R10, 27), 0xFFFFFFFF)
         -- 0x0004019c XOR
         S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R31), 0xFFFFFFFF)
         -- 0x000401a0 ADD
@@ -7081,9 +7265,67 @@ EsoDoom.AotBlocks[0x4019c] = function(S)
         do local t = S.R1 + (0); S.pc = t - t % 2 end
         return
 end
-EsoDoom.AotBlockInsnCounts[0x4019c] = 1175
+EsoDoom.AotBlockInsnCounts[0x40128] = 1204
 
-EsoDoom.AotBlocks[0x401a0] = function(S)
+EsoDoom.AotBlocks[0x4012c] = function(S)
+        -- 0x0004012c ADD
+        S.R9 = BitAnd((S.R12 + S.R15), 0xFFFFFFFF)
+        -- 0x00040130 AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R14)
+        -- 0x00040134 ADD
+        S.R9 = BitAnd((S.R9 + S.R10), 0xFFFFFFFF)
+        -- 0x00040138 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R6), 0xFFFFFFFF)
+        -- 0x0004013c XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R17), 0xFFFFFFFF)
+        -- 0x00040140 ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
+        -- 0x00040144 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R7), 0xFFFFFFFF)
+        -- 0x00040148 SLLI
+        S.R9 = BitAnd((S.R28 * 32), 0xFFFFFFFF)
+        -- 0x0004014c SRLI
+        S.R10 = BitAnd(EsoDoom.BitRShift(S.R28, 27), 0xFFFFFFFF)
+        -- 0x00040150 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R19), 0xFFFFFFFF)
+        -- 0x00040154 ADD
+        S.R10 = BitAnd((S.R10 + S.R9), 0xFFFFFFFF)
+        -- 0x00040158 SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R14, 2), 0xFFFFFFFF)
+        -- 0x0004015c SLLI
+        S.R14 = BitAnd((S.R14 * 1073741824), 0xFFFFFFFF)
+        -- 0x00040160 ADD
+        S.R10 = BitAnd((S.R10 + S.R11), 0xFFFFFFFF)
+        -- 0x00040164 ADD
+        S.R14 = BitAnd((S.R14 + S.R9), 0xFFFFFFFF)
+        -- 0x00040168 SRLI
+        S.R11 = BitAnd(EsoDoom.BitRShift(S.R30, 31), 0xFFFFFFFF)
+        -- 0x0004016c SLLI
+        S.R30 = BitAnd((S.R30 * 2), 0xFFFFFFFF)
+        -- 0x00040170 ADD
+        S.R30 = BitAnd((S.R30 + S.R11), 0xFFFFFFFF)
+        -- 0x00040174 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R13, S.R14), 0xFFFFFFFF)
+        -- 0x00040178 ADD
+        S.R9 = BitAnd((S.R30 + S.R15), 0xFFFFFFFF)
+        -- 0x0004017c AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R28)
+        -- 0x00040180 ADD
+        S.R9 = BitAnd((S.R9 + S.R17), 0xFFFFFFFF)
+        -- 0x00040184 XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R16), 0xFFFFFFFF)
+        -- 0x00040188 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R13), 0xFFFFFFFF)
+        -- 0x0004018c ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
+        -- 0x00040190 XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R22), 0xFFFFFFFF)
+        -- 0x00040194 SLLI
+        S.R9 = BitAnd((S.R10 * 32), 0xFFFFFFFF)
+        -- 0x00040198 SRLI
+        S.R17 = BitAnd(EsoDoom.BitRShift(S.R10, 27), 0xFFFFFFFF)
+        -- 0x0004019c XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R31), 0xFFFFFFFF)
         -- 0x000401a0 ADD
         S.R17 = BitAnd((S.R17 + S.R9), 0xFFFFFFFF)
         -- 0x000401a4 SRLI
@@ -9434,9 +9676,67 @@ EsoDoom.AotBlocks[0x401a0] = function(S)
         do local t = S.R1 + (0); S.pc = t - t % 2 end
         return
 end
-EsoDoom.AotBlockInsnCounts[0x401a0] = 1174
+EsoDoom.AotBlockInsnCounts[0x4012c] = 1203
 
-EsoDoom.AotBlocks[0x401b0] = function(S)
+EsoDoom.AotBlocks[0x4013c] = function(S)
+        -- 0x0004013c XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R17), 0xFFFFFFFF)
+        -- 0x00040140 ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
+        -- 0x00040144 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R7), 0xFFFFFFFF)
+        -- 0x00040148 SLLI
+        S.R9 = BitAnd((S.R28 * 32), 0xFFFFFFFF)
+        -- 0x0004014c SRLI
+        S.R10 = BitAnd(EsoDoom.BitRShift(S.R28, 27), 0xFFFFFFFF)
+        -- 0x00040150 XOR
+        S.R30 = BitAnd(EsoDoom.BitXor(S.R30, S.R19), 0xFFFFFFFF)
+        -- 0x00040154 ADD
+        S.R10 = BitAnd((S.R10 + S.R9), 0xFFFFFFFF)
+        -- 0x00040158 SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R14, 2), 0xFFFFFFFF)
+        -- 0x0004015c SLLI
+        S.R14 = BitAnd((S.R14 * 1073741824), 0xFFFFFFFF)
+        -- 0x00040160 ADD
+        S.R10 = BitAnd((S.R10 + S.R11), 0xFFFFFFFF)
+        -- 0x00040164 ADD
+        S.R14 = BitAnd((S.R14 + S.R9), 0xFFFFFFFF)
+        -- 0x00040168 SRLI
+        S.R11 = BitAnd(EsoDoom.BitRShift(S.R30, 31), 0xFFFFFFFF)
+        -- 0x0004016c SLLI
+        S.R30 = BitAnd((S.R30 * 2), 0xFFFFFFFF)
+        -- 0x00040170 ADD
+        S.R30 = BitAnd((S.R30 + S.R11), 0xFFFFFFFF)
+        -- 0x00040174 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R13, S.R14), 0xFFFFFFFF)
+        -- 0x00040178 ADD
+        S.R9 = BitAnd((S.R30 + S.R15), 0xFFFFFFFF)
+        -- 0x0004017c AND
+        S.R11 = EsoDoom.BitAnd(S.R11, S.R28)
+        -- 0x00040180 ADD
+        S.R9 = BitAnd((S.R9 + S.R17), 0xFFFFFFFF)
+        -- 0x00040184 XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R16), 0xFFFFFFFF)
+        -- 0x00040188 XOR
+        S.R11 = BitAnd(EsoDoom.BitXor(S.R11, S.R13), 0xFFFFFFFF)
+        -- 0x0004018c ADD
+        S.R11 = BitAnd((S.R11 + S.R9), 0xFFFFFFFF)
+        -- 0x00040190 XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R22), 0xFFFFFFFF)
+        -- 0x00040194 SLLI
+        S.R9 = BitAnd((S.R10 * 32), 0xFFFFFFFF)
+        -- 0x00040198 SRLI
+        S.R17 = BitAnd(EsoDoom.BitRShift(S.R10, 27), 0xFFFFFFFF)
+        -- 0x0004019c XOR
+        S.R29 = BitAnd(EsoDoom.BitXor(S.R29, S.R31), 0xFFFFFFFF)
+        -- 0x000401a0 ADD
+        S.R17 = BitAnd((S.R17 + S.R9), 0xFFFFFFFF)
+        -- 0x000401a4 SRLI
+        S.R9 = BitAnd(EsoDoom.BitRShift(S.R28, 2), 0xFFFFFFFF)
+        -- 0x000401a8 SLLI
+        S.R28 = BitAnd((S.R28 * 1073741824), 0xFFFFFFFF)
+        -- 0x000401ac ADD
+        S.R17 = BitAnd((S.R17 + S.R11), 0xFFFFFFFF)
         -- 0x000401b0 ADD
         S.R28 = BitAnd((S.R28 + S.R9), 0xFFFFFFFF)
         -- 0x000401b4 SRLI
@@ -11779,5 +12079,5 @@ EsoDoom.AotBlocks[0x401b0] = function(S)
         do local t = S.R1 + (0); S.pc = t - t % 2 end
         return
 end
-EsoDoom.AotBlockInsnCounts[0x401b0] = 1170
+EsoDoom.AotBlockInsnCounts[0x4013c] = 1199
 

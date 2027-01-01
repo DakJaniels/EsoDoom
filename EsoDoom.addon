@@ -135,6 +135,8 @@ Programs/Aot/AotChunk39.lua
 Programs/Aot/AotChunk40.lua
 Programs/Aot/AotChunk41.lua
 Programs/Aot/AotChunk42.lua
+Programs/Aot/AotChunk43.lua
+Programs/Aot/AotChunk44.lua
 Programs/DoomAot.lua
 
 EsoDoom.xml
