@@ -4,10 +4,10 @@
             <Dimensions x="680" y="460" />
             <Anchor point="CENTER" relativeTo="GuiRoot" />
             <OnKeyDown>
-                EsoDoom.OnDoomKeyDown(key)
+                return EsoDoom.OnDoomKeyDown(key)
             </OnKeyDown>
             <OnKeyUp>
-                EsoDoom.OnDoomKeyUp(key)
+                return EsoDoom.OnDoomKeyUp(key)
             </OnKeyUp>
             <Controls>
                 <Button name="$(parent)Close" inherits="ZO_CloseButton">

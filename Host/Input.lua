@@ -132,14 +132,18 @@ function EsoDoom.OnDoomKeyDown(keyCode)
     if keyIdentifier ~= nil then
         EsoDoom.pressedKeys[keyIdentifier] = true
         EsoDoom.stickyKeys[keyIdentifier] = true
+        return true
     end
+    return false
 end
 
 function EsoDoom.OnDoomKeyUp(keyCode)
     local keyIdentifier = EsoDoom.KEY_IDENTIFIER_BY_KEYCODE[keyCode]
     if keyIdentifier ~= nil then
         EsoDoom.pressedKeys[keyIdentifier] = false
+        return true
     end
+    return false
 end
 
 function EsoDoom.ConsumeKeyPressed(keyIdentifier)

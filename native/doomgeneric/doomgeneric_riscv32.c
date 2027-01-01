@@ -20,6 +20,7 @@
 #define SYS_WOW_get_mouse_delta_x 112
 #define SYS_WOW_get_mouse_delta_y 113
 #define SYS_WOW_get_mouse_buttons 114
+#define SYS_WOW_draw_line         115
 
 #define KEYQUEUE_SIZE 16
 
@@ -442,14 +443,31 @@ void DG_CopyRect(int srcx, int srcy, uint8_t *source, int width, int height, int
 void DG_DrawPixel(int x, int y, uint8_t color) {
 #ifdef ENABLE_WOW_API
     asm volatile (
-        "mv a0, %0\n"  
-        "mv a1, %1\n"  
-        "mv a2, %2\n"  
-        "li a7, %3\n"  
-        "ecall\n"      
-        : 
-        : "r" (x), "r" (y), "r" (color), "i" (SYS_WOW_draw_pixel)  
-        : "a0", "a1", "a2", "a7"  
+        "mv a0, %0\n"
+        "mv a1, %1\n"
+        "mv a2, %2\n"
+        "li a7, %3\n"
+        "ecall\n"
+        :
+        : "r" (x), "r" (y), "r" (color), "i" (SYS_WOW_draw_pixel)
+        : "a0", "a1", "a2", "a7"
+    );
+#endif
+}
+
+void DG_DrawLine(int x0, int y0, int x1, int y1, uint8_t color) {
+#ifdef ENABLE_WOW_API
+    asm volatile (
+        "mv a0, %0\n"
+        "mv a1, %1\n"
+        "mv a2, %2\n"
+        "mv a3, %3\n"
+        "mv a4, %4\n"
+        "li a7, %5\n"
+        "ecall\n"
+        :
+        : "r" (x0), "r" (y0), "r" (x1), "r" (y1), "r" (color), "i" (SYS_WOW_draw_line)
+        : "a0", "a1", "a2", "a3", "a4", "a7"
     );
 #endif
 }
@@ -457,16 +475,16 @@ void DG_DrawPixel(int x, int y, uint8_t color) {
 void DG_DrawRect(int xmin, int xmax, int ymin, int ymax, uint8_t color) {
 #ifdef ENABLE_WOW_API
     asm volatile (
-        "mv a0, %0\n"  
-        "mv a1, %1\n"  
-        "mv a2, %2\n"  
-        "mv a3, %3\n"  
-        "mv a4, %4\n"  
-        "li a7, %5\n"  
-        "ecall\n"      
-        : 
-        : "r" (xmin), "r" (xmax), "r" (ymin), "r" (ymax), "r" (color), "i" (SYS_WOW_draw_rect)  
-        : "a0", "a1", "a2", "a3", "a4", "a7"  
+        "mv a0, %0\n"
+        "mv a1, %1\n"
+        "mv a2, %2\n"
+        "mv a3, %3\n"
+        "mv a4, %4\n"
+        "li a7, %5\n"
+        "ecall\n"
+        :
+        : "r" (xmin), "r" (xmax), "r" (ymin), "r" (ymax), "r" (color), "i" (SYS_WOW_draw_rect)
+        : "a0", "a1", "a2", "a3", "a4", "a7"
     );
 #endif
 }

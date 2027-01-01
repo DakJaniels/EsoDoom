@@ -1,5 +1,94 @@
 EsoDoom = EsoDoom or {}
 
+function EsoDoom.DrawGuestScreenLine(cpu, gameState, startX, startY, endX, endY, paletteIndex)
+    if startX == nil or startY == nil or endX == nil or endY == nil or paletteIndex == nil then
+        return
+    end
+    startX = math.floor(startX)
+    startY = math.floor(startY)
+    endX = math.floor(endX)
+    endY = math.floor(endY)
+    paletteIndex = math.floor(paletteIndex)
+    local deltaX = endX - startX
+    local deltaY = endY - startY
+    local stepX = 1
+    local stepY = 1
+    if deltaX < 0 then
+        stepX = -1
+        deltaX = -deltaX
+    end
+    if deltaY < 0 then
+        stepY = -1
+        deltaY = -deltaY
+    end
+    local doubleDeltaX = 2 * deltaX
+    local doubleDeltaY = 2 * deltaY
+    local pixelX = startX
+    local pixelY = startY
+    local framebuffer = gameState.framebuffer
+    local remainingSteps = 640
+
+    local function WriteLinePixel(linePixelX, linePixelY)
+        if linePixelX >= 0 and linePixelY >= 0 and linePixelX < 320 and linePixelY < 200 then
+            framebuffer[linePixelX + linePixelY * 320] = paletteIndex
+        end
+    end
+
+    if doubleDeltaX > doubleDeltaY then
+        local errorTerm = doubleDeltaY - deltaX
+        while remainingSteps > 0 do
+            WriteLinePixel(pixelX, pixelY)
+            if pixelX == endX then
+                return
+            end
+            if errorTerm >= 0 then
+                pixelY = pixelY + stepY
+                errorTerm = errorTerm - doubleDeltaX
+            end
+            pixelX = pixelX + stepX
+            errorTerm = errorTerm + doubleDeltaY
+            remainingSteps = remainingSteps - 1
+        end
+    else
+        local errorTerm = doubleDeltaX - deltaY
+        while remainingSteps > 0 do
+            WriteLinePixel(pixelX, pixelY)
+            if pixelY == endY then
+                return
+            end
+            if errorTerm >= 0 then
+                pixelX = pixelX + stepX
+                errorTerm = errorTerm - doubleDeltaY
+            end
+            pixelY = pixelY + stepY
+            errorTerm = errorTerm + doubleDeltaX
+            remainingSteps = remainingSteps - 1
+        end
+    end
+end
+
+function EsoDoom.FillGuestScreenRect(cpu, screenBufferAddress, minX, maxX, minY, maxY, paletteIndex)
+    local writeByte = cpu.memory.writeByte
+    local writeDword = cpu.memory.writeDword
+    local packedColor = paletteIndex * 16843009
+    for pixelY = minY, maxY do
+        local pixelX = minX
+        local rowAddress = screenBufferAddress + pixelY * 320
+        while pixelX <= maxX and ((rowAddress + pixelX) % 4) ~= 0 do
+            writeByte(rowAddress + pixelX, paletteIndex)
+            pixelX = pixelX + 1
+        end
+        while (pixelX + 3) <= maxX do
+            writeDword(rowAddress + pixelX, packedColor)
+            pixelX = pixelX + 4
+        end
+        while pixelX <= maxX do
+            writeByte(rowAddress + pixelX, paletteIndex)
+            pixelX = pixelX + 1
+        end
+    end
+end
+
 function EsoDoom.HandleEcall(gameState)
     return function(cpu, syscallNumber)
         local registers = cpu.registers
@@ -49,11 +138,13 @@ function EsoDoom.HandleEcall(gameState)
             gameState.drawPatchSyscallTotal = (gameState.drawPatchSyscallTotal or 0) + (gameState.drawPatchSyscallCount or 0)
             gameState.memcpySyscallTotal = (gameState.memcpySyscallTotal or 0) + (gameState.memcpySyscallCount or 0)
             gameState.keyPollSyscallTotal = (gameState.keyPollSyscallTotal or 0) + (gameState.keyPollSyscallCount or 0)
+            gameState.drawLineSyscallTotal = (gameState.drawLineSyscallTotal or 0) + (gameState.drawLineSyscallCount or 0)
             gameState.drawColumnSyscallCount = 0
             gameState.drawSpanSyscallCount = 0
             gameState.drawPatchSyscallCount = 0
             gameState.memcpySyscallCount = 0
             gameState.keyPollSyscallCount = 0
+            gameState.drawLineSyscallCount = 0
             EsoDoom.cpuSliceCount = 0
             EsoDoom.ResetCpuTiming()
             local function FinishFrame()
@@ -79,13 +170,19 @@ function EsoDoom.HandleEcall(gameState)
             end
             if framebufferAddress and framebufferAddress ~= 0 then
                 gameState.screenBufferAddress = framebufferAddress
-                local copyStartMilliseconds = GetGameTimeMilliseconds()
-                EsoDoom.CopyMemoryToFramebufferSliced(cpu, framebufferAddress, function()
-                    gameState.lastCopyMilliseconds = GetGameTimeMilliseconds() - copyStartMilliseconds
-                    gameState.copyMillisecondsTotal = (gameState.copyMillisecondsTotal or 0) + gameState.lastCopyMilliseconds
+                if gameState.usedLuaDrawSyscalls then
+                    gameState.lastCopyMilliseconds = 0
                     gameState.usedLuaDrawSyscalls = false
                     BlitFrame()
-                end)
+                else
+                    local copyStartMilliseconds = GetGameTimeMilliseconds()
+                    EsoDoom.CopyMemoryToFramebufferSliced(cpu, framebufferAddress, function()
+                        gameState.lastCopyMilliseconds = GetGameTimeMilliseconds() - copyStartMilliseconds
+                        gameState.copyMillisecondsTotal = (gameState.copyMillisecondsTotal or 0) + gameState.lastCopyMilliseconds
+                        gameState.usedLuaDrawSyscalls = false
+                        BlitFrame()
+                    end)
+                end
             else
                 gameState.usedLuaDrawSyscalls = false
                 BlitFrame()
@@ -241,10 +338,8 @@ function EsoDoom.HandleEcall(gameState)
             local pixelX = registers[10]
             local pixelY = registers[11]
             local paletteIndex = registers[12]
-            local screenPixelIndex = pixelX + pixelY * 320
-            gameState.framebuffer[screenPixelIndex] = paletteIndex
-            if gameState.screenBufferAddress ~= nil then
-                cpu.memory.writeByte(gameState.screenBufferAddress + screenPixelIndex, paletteIndex)
+            if pixelX >= 0 and pixelY >= 0 and pixelX < 320 and pixelY < 200 then
+                gameState.framebuffer[pixelX + pixelY * 320] = paletteIndex
             end
             gameState.usedLuaDrawSyscalls = true
         elseif syscallNumber == 110 then
@@ -253,16 +348,27 @@ function EsoDoom.HandleEcall(gameState)
             local minY = registers[12]
             local maxY = registers[13]
             local paletteIndex = registers[14]
-            local writeByte = cpu.memory.writeByte
+            if minX < 0 then
+                minX = 0
+            end
+            if minY < 0 then
+                minY = 0
+            end
+            if maxX > 319 then
+                maxX = 319
+            end
+            if maxY > 199 then
+                maxY = 199
+            end
             for pixelY = minY, maxY do
                 for pixelX = minX, maxX do
-                    local screenPixelIndex = pixelX + pixelY * 320
-                    gameState.framebuffer[screenPixelIndex] = paletteIndex
-                    if gameState.screenBufferAddress ~= nil then
-                        writeByte(gameState.screenBufferAddress + screenPixelIndex, paletteIndex)
-                    end
+                    gameState.framebuffer[pixelX + pixelY * 320] = paletteIndex
                 end
             end
+            gameState.usedLuaDrawSyscalls = true
+        elseif syscallNumber == 115 then
+            gameState.drawLineSyscallCount = (gameState.drawLineSyscallCount or 0) + 1
+            EsoDoom.DrawGuestScreenLine(cpu, gameState, registers[10], registers[11], registers[12], registers[13], registers[14])
             gameState.usedLuaDrawSyscalls = true
         elseif syscallNumber == 111 then
             gameState.memcpySyscallCount = (gameState.memcpySyscallCount or 0) + 1

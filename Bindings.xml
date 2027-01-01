@@ -1,0 +1,12 @@
+<Bindings>
+    <Layer name="EsoDoom" allowFallthrough="true">
+        <Category>
+            <Action name="ESODOOM_INTERCEPT_TOGGLE_GAME_CAMERA_UI_MODE" hideAction="true" rebindable="false" inheritsBindFrom="TOGGLE_GAME_CAMERA_UI_MODE">
+                <Down>return true</Down>
+            </Action>
+            <Action name="ESODOOM_INTERCEPT_UI_SHORTCUT_EXIT" hideAction="true" rebindable="false" inheritsBindFrom="UI_SHORTCUT_EXIT">
+                <Down>return true</Down>
+            </Action>
+        </Category>
+    </Layer>
+</Bindings>

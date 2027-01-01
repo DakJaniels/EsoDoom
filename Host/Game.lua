@@ -42,7 +42,7 @@ function EsoDoom.CreateGameState()
             end
             local countedFrames = math.max(intervalFrames, 1)
             EsoDoom.Print(string.format(
-                "frames=%d elapsed=%.2fs averageFps=%.3f intervalFps=%.3f copyMs=%.1f blitMs=%.1f cpuMs=%.1f cpuWorkMs=%.1f cpuWaitMs=%.1f slices=%.1f sleeps=%.1f columns=%.1f spans=%.1f patches=%.1f memcpys=%.1f keys=%.1f rects=%d luaHeapMb=%.1f",
+                "frames=%d elapsed=%.2fs averageFps=%.3f intervalFps=%.3f copyMs=%.1f blitMs=%.1f cpuMs=%.1f cpuWorkMs=%.1f cpuWaitMs=%.1f slices=%.1f sleeps=%.1f columns=%.1f spans=%.1f patches=%.1f memcpys=%.1f keys=%.1f lines=%.1f rects=%d luaHeapMb=%.1f",
                 self.frameCount,
                 elapsedSeconds,
                 averageFps,
@@ -59,6 +59,7 @@ function EsoDoom.CreateGameState()
                 (self.drawPatchSyscallTotal or 0) / countedFrames,
                 (self.memcpySyscallTotal or 0) / countedFrames,
                 (self.keyPollSyscallTotal or 0) / countedFrames,
+                (self.drawLineSyscallTotal or 0) / countedFrames,
                 EsoDoom.lastCanvasDirtySpanCount or 0,
                 collectgarbage("count") / 1024
             ))
@@ -75,6 +76,7 @@ function EsoDoom.CreateGameState()
             self.drawPatchSyscallTotal = 0
             self.memcpySyscallTotal = 0
             self.keyPollSyscallTotal = 0
+            self.drawLineSyscallTotal = 0
             self.lastStatsMilliseconds = currentMilliseconds
             self.lastGarbageCollectMilliseconds = currentMilliseconds
         end
@@ -190,11 +192,13 @@ function EsoDoom.CreateGameState()
         self.drawPatchSyscallTotal = 0
         self.memcpySyscallTotal = 0
         self.keyPollSyscallTotal = 0
+        self.drawLineSyscallTotal = 0
         self.drawColumnSyscallCount = 0
         self.drawSpanSyscallCount = 0
         self.drawPatchSyscallCount = 0
         self.memcpySyscallCount = 0
         self.keyPollSyscallCount = 0
+        self.drawLineSyscallCount = 0
         EsoDoom.cpuSliceCount = 0
         EsoDoom.ResetCpuTiming()
         self.loadFunctions = loadFunctions

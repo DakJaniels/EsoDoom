@@ -1,0 +1,14 @@
+CompileFlags:
+  CompilationDatabase: .
+  Add:
+    - --target=riscv32-unknown-elf
+    - -std=gnu11
+    - -DNORMALUNIX
+    - -DLINUX
+    - -DSNDSERV
+    - -D_DEFAULT_SOURCE
+    - -DCMAP256
+    - -Ibuild/doom-src
+    - -Inative/doomgeneric
+    - -include
+    - doomgeneric.h

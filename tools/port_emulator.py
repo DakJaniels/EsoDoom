@@ -196,6 +196,10 @@ def main() -> None:
                 execute_index = existing_fpu_text.find(execute_marker)
                 if execute_index >= 0:
                     source_text = source_text + "\n" + existing_fpu_text[execute_index:]
+        source_text = source_text.replace(
+            "RVEMU_set_unsign_32(math.floor(RVEMU_set_sign_32(op1) / RVEMU_set_sign_32(op2)), 32)",
+            "RVEMU_set_unsign_32(math.floor(RVEMU_set_sign_32(op1) / RVEMU_set_sign_32(op2)))",
+        )
         source_text = source_text.replace("print(", "EsoDoom.Print(")
         header = "-- Ported from vladvis/risc-v-wow-emu (MIT) for ESO Lua 5.1.\n"
         (OUTPUT_DIR / file_name).write_text(header + source_text, encoding="utf-8")

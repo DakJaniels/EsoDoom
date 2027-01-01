@@ -136,10 +136,10 @@ Programs/Aot/AotChunk40.lua
 Programs/Aot/AotChunk41.lua
 Programs/Aot/AotChunk42.lua
 Programs/Aot/AotChunk43.lua
-Programs/Aot/AotChunk44.lua
 Programs/DoomAot.lua
 
 EsoDoom.xml
+Bindings.xml
 EsoDoom.lua
 
 ; This Add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates.

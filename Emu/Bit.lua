@@ -16,8 +16,13 @@ function EsoDoom.BitAnd(valueA, valueB)
     return BitAnd(valueA, valueB)
 end
 
-function EsoDoom.BitOr(valueA, valueB)
-    return BitOr(valueA, valueB)
+function EsoDoom.BitOr(...)
+    local argumentCount = select("#", ...)
+    local result = select(1, ...)
+    for argumentIndex = 2, argumentCount do
+        result = BitOr(result, select(argumentIndex, ...))
+    end
+    return result
 end
 
 function EsoDoom.BitXor(valueA, valueB)

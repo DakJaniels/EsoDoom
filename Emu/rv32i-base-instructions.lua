@@ -548,7 +548,7 @@ function RVEMU_BaseInstructions_OP(CPU, rd, funct3, rs1, rs2, funct7)
                     if op2 == 0 then
                         result = 0xFFFFFFFF
                     else
-                        result = RVEMU_set_unsign_32(math.floor(RVEMU_set_sign_32(op1) / RVEMU_set_sign_32(op2)), 32)
+                        result = RVEMU_set_unsign_32(math.floor(RVEMU_set_sign_32(op1) / RVEMU_set_sign_32(op2)))
                     end
                     registers[rd] = (result)
                     
