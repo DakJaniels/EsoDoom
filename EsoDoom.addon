@@ -1,6 +1,6 @@
 ## Title: EsoDoom
 ## Author: @dack_janiels
-## Version: 0.1.0
+## Version: 0.1.1
 ## APIVersion: 101051 101052
 ## AddOnVersion: 100
 ## Description: Runs real Doom inside Elder Scrolls Online through a RISC-V emulator.
